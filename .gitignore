@@ -228,3 +228,6 @@ Docs/*
 # Backend temporary downloads and uploaded resumes are runtime data.
 /Backend/temp_download/
 /Backend/uploads/
+
+# Prepared V2 datasets (derived from local/external datasets)
+Datasets/Processed/V2_Prepared/
