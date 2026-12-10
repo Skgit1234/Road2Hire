@@ -121,6 +121,13 @@ class ReportGenerator:
             else "Not provided"
         )
 
+        overall_cov = gap.get("overall_skill_coverage_score")
+        essential_cov = gap.get("essential_skill_coverage_score")
+        optional_cov = gap.get("optional_skill_coverage_score")
+        overall_str = f"{overall_cov*100:.1f}%" if overall_cov is not None else "N/A"
+        essential_str = f"{essential_cov*100:.1f}%" if essential_cov is not None else "N/A"
+        optional_str = f"{optional_cov*100:.1f}%" if optional_cov is not None else "N/A"
+
         lines: list[str] = [
             f"# Road2Hire — Career Readiness & Skill Gap Intelligence Report",
             "",
@@ -136,9 +143,9 @@ class ReportGenerator:
             "",
             f"- **Resume Processing:** Successfully extracted **{res.page_count} page(s)** with **{len(res.extracted_skills)} technical skills** verified.",
             f"- **Target Occupation:** **{sel_occ.occupation_label}** (Initial Match Overlap Score: `{sel_occ.match_score}`)",
-            f"- **Overall Skill Coverage:** **`{gap.get('overall_skill_coverage_score', 0.0)*100:.1f}%`** "
-            f"(Essential: `{gap.get('essential_skill_coverage_score', 0.0)*100:.1f}%`, "
-            f"Optional: `{gap.get('optional_skill_coverage_score', 0.0)*100:.1f}%`)",
+            f"- **Overall Skill Coverage:** **`{overall_str}`** "
+            f"(Essential: `{essential_str}`, "
+            f"Optional: `{optional_str}`)",
         ]
 
         if readiness:
@@ -172,6 +179,10 @@ class ReportGenerator:
             secs = ", ".join(s.get("source_sections", []))
             lines.append(f"| **{s_name}** | {esco_name} | `{m_type}` | {secs} |")
 
+        overall_pct = f"{overall_cov*100:.2f}%" if overall_cov is not None else "N/A"
+        essential_pct = f"{essential_cov*100:.2f}%" if essential_cov is not None else "N/A"
+        optional_pct = f"{optional_cov*100:.2f}%" if optional_cov is not None else "N/A"
+
         lines.extend([
             "",
             "---",
@@ -182,9 +193,9 @@ class ReportGenerator:
             "",
             "| Metric | Score | Formula / Notes |",
             "|:---|:---:|:---|",
-            f"| **Overall Skill Coverage** | **`{gap.get('overall_skill_coverage_score', 0.0)*100:.2f}%`** | $0.75 \\times \\text{{Essential}} + 0.25 \\times \\text{{Optional}}$ |",
-            f"| **Essential Skill Coverage** | **`{gap.get('essential_skill_coverage_score', 0.0)*100:.2f}%`** | Matched essential credits / total essential requirements |",
-            f"| **Optional Skill Coverage** | **`{gap.get('optional_skill_coverage_score', 0.0)*100:.2f}%`** | Matched optional credits / total optional requirements |",
+            f"| **Overall Skill Coverage** | **`{overall_pct}`** | $0.75 \\times \\text{{Essential}} + 0.25 \\times \\text{{Optional}}$ |",
+            f"| **Essential Skill Coverage** | **`{essential_pct}`** | Matched essential credits / total essential requirements |",
+            f"| **Optional Skill Coverage** | **`{optional_pct}`** | Matched optional credits / total optional requirements |",
             "",
             "#### Matched & Partially Matched Skills",
             "",
@@ -193,17 +204,17 @@ class ReportGenerator:
         ])
 
         for m in gap.get("matched_skills", []):
-            sk = m.get("occupation_skill") or m.get("candidate_skill")
-            tier = m.get("match_tier", 1)
-            m_type = m.get("match_type", "exact_uri")
-            credit = m.get("credit", 1.0)
+            sk = m.get("target_skill") or m.get("occupation_skill") or m.get("candidate_skill")
+            tier = m.get("tier") or m.get("match_tier", 1)
+            m_type = m.get("graph_relationship") or m.get("match_type") or "exact_uri"
+            credit = m.get("credit_assigned") if m.get("credit_assigned") is not None else m.get("credit", 1.0)
             lines.append(f"| **{sk}** | Tier {tier} | `{m_type}` | `{credit:.2f}` |")
 
         for m in gap.get("partially_matched_skills", []):
-            sk = m.get("occupation_skill") or m.get("candidate_skill")
-            tier = m.get("match_tier", 3)
-            m_type = m.get("match_type", "semantic_similarity")
-            credit = m.get("credit", 0.5)
+            sk = m.get("target_skill") or m.get("occupation_skill") or m.get("candidate_skill")
+            tier = m.get("tier") or m.get("match_tier", 3)
+            m_type = m.get("graph_relationship") or m.get("match_type") or "semantic_similarity"
+            credit = m.get("credit_assigned") if m.get("credit_assigned") is not None else m.get("credit", 0.5)
             lines.append(f"| **{sk}** (Partial) | Tier {tier} | `{m_type}` | `{credit:.2f}` |")
 
         if not gap.get("matched_skills") and not gap.get("partially_matched_skills"):

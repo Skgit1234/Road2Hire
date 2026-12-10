@@ -188,8 +188,19 @@
             "required": ["skill", "ESCO_Skill_Id", "ESCO_Skill_Name"],
             "properties": {
               "skill": { "type": "string" },
-              "ESCO_Skill_Id": { "type": "string", "format": "uri" },
-              "ESCO_Skill_Name": { "type": "string" },
+              "ESCO_Skill_Id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "format": "uri",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*://\\S+$"
+                  },
+                  { "type": "string", "maxLength": 0 },
+                  { "type": "null" }
+                ]
+              },
+              "ESCO_Skill_Name": { "type": ["string", "null"] },
               "ESCO_Skill_Type": { "type": ["string", "null"] },
               "ESCO_Reuse_Level": { "type": ["string", "null"] },
               "ESCO_Mapping_Type": { "type": ["string", "null"] },
@@ -260,7 +271,7 @@
           "maximum": 1.0
         },
         "optional_skill_coverage_score": {
-          "type": "number",
+          "type": ["number", "null"],
           "minimum": 0.0,
           "maximum": 1.0
         },
@@ -269,7 +280,16 @@
           "items": {
             "type": "object",
             "properties": {
+              "tier": { "type": "string" },
               "candidate_skill": { "type": "string" },
+              "candidate_uri": { "type": ["string", "null"] },
+              "target_skill": { "type": "string" },
+              "target_uri": { "type": "string" },
+              "target_skill_type": { "type": "string" },
+              "graph_relationship": { "type": ["string", "null"] },
+              "similarity_score": { "type": ["number", "null"] },
+              "credit_assigned": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "explanation": { "type": "string" },
               "occupation_skill": { "type": "string" },
               "match_tier": { "type": "integer", "enum": [1, 2, 3] },
               "match_type": { "type": "string" },
@@ -284,12 +304,20 @@
           "items": {
             "type": "object",
             "properties": {
+              "tier": { "type": "string" },
               "candidate_skill": { "type": "string" },
+              "candidate_uri": { "type": ["string", "null"] },
+              "target_skill": { "type": "string" },
+              "target_uri": { "type": "string" },
+              "target_skill_type": { "type": "string" },
+              "graph_relationship": { "type": ["string", "null"] },
+              "similarity_score": { "type": ["number", "null"] },
+              "credit_assigned": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "explanation": { "type": "string" },
               "occupation_skill": { "type": "string" },
               "match_tier": { "type": "integer", "enum": [2, 3] },
               "match_type": { "type": "string" },
               "credit": { "type": "number" },
-              "similarity_score": { "type": "number" },
               "skill_uri": { "type": "string" },
               "skill_type": { "type": "string" }
             }

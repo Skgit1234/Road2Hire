@@ -253,3 +253,184 @@ class TestEdgeCasesAndDefensiveHandling:
         assert model_id_1 == model_id_2
         assert shared_pipeline.model._taxonomy is not None
         assert len(shared_pipeline.model.esco_vocab) > 90000
+
+    def test_roadmap_phase3_uses_target_skill_and_target_uri(self):
+        """Phase 3 roadmap items must target the missing/partial ESCO skill, not candidate_skill."""
+        roadmap_gen = RoadmapGenerator()
+        gap = {
+            "missing_essential_skills": [],
+            "missing_optional_skills": [],
+            "partially_matched_skills": [
+                {
+                    "tier": "semantic",
+                    "candidate_skill": "Python",
+                    "target_skill": "Scala",
+                    "target_uri": "http://data.europa.eu/esco/skill/scala-test",
+                    "target_skill_type": "essential",
+                    "graph_relationship": "semantic_related",
+                    "similarity_score": 0.72,
+                    "credit_assigned": 0.36,
+                }
+            ],
+        }
+        roadmap = roadmap_gen.generate_roadmap(
+            gap_report=gap,
+            target_occupation_title="Data Engineer",
+            target_occupation_uri="http://data.europa.eu/esco/occupation/sample",
+        )
+        phase3_items = roadmap.phases[2].items
+        assert len(phase3_items) == 1
+        assert phase3_items[0].skill_name == "Scala"
+        assert phase3_items[0].esco_uri == "http://data.europa.eu/esco/skill/scala-test"
+
+    def test_report_and_cli_handle_none_optional_coverage_and_canonical_keys(
+        self, tmp_path: Path, capsys
+    ):
+        """ReportGenerator and CLI must not crash when optional_skill_coverage_score is None."""
+        from AI.Pipeline import cli
+        from AI.Pipeline.report_generator import ReportGenerator
+        from AI.Pipeline.pipeline_schema import SelectedOccupation
+
+        res = UnifiedPipelineResult(
+            pipeline_version="3.0.0",
+            timestamp="2026-12-10T10:00:00",
+            source_file="sample.pdf",
+            page_count=1,
+            extraction_status="success",
+            candidate_profile={"candidate": {"name": "Test Candidate"}},
+            extracted_skills=[],
+            esco_mappings=[],
+            occupation_matches=[],
+            selected_occupation=SelectedOccupation(
+                occupation_uri="http://data.europa.eu/esco/occupation/test",
+                occupation_label="test role",
+                match_score=1,
+                essential_matched=1,
+                optional_matched=0,
+                supporting_skills=["Python"],
+                resolution_source="direct_uri",
+            ),
+            skill_gap_analysis={
+                "overall_skill_coverage_score": 0.75,
+                "essential_skill_coverage_score": 0.75,
+                "optional_skill_coverage_score": None,
+                "matched_skills": [
+                    {
+                        "tier": "graph",
+                        "candidate_skill": "FastAPI",
+                        "target_skill": "web frameworks",
+                        "target_uri": "http://data.europa.eu/esco/skill/wf",
+                        "graph_relationship": "narrower_skill",
+                        "credit_assigned": 0.75,
+                    }
+                ],
+                "partially_matched_skills": [],
+                "missing_essential_skills": [],
+                "missing_optional_skills": [],
+            },
+            personalized_graph_summary={"total_nodes": 2, "total_edges": 1},
+            readiness_prediction=None,
+            shap_explanation=None,
+            learning_roadmap=None,
+        )
+
+        reporter = ReportGenerator(base_output_dir=tmp_path)
+        paths = reporter.save_reports(res, output_dir=tmp_path, output_format="both")
+        assert Path(paths["json"]).exists()
+        md_text = Path(paths["markdown"]).read_text(encoding="utf-8")
+        assert "N/A" in md_text
+        assert "web frameworks" in md_text
+        assert "Tier graph" in md_text
+        assert "`narrower_skill`" in md_text
+        assert "`0.75`" in md_text
+
+        cli.print_summary(res)
+        captured = capsys.readouterr()
+        assert "Optional Coverage:   N/A" in captured.out
+
+    def test_zero_coverage_zero_credit_and_legacy_keys_preserved(
+        self, tmp_path: Path, capsys
+    ):
+        """Zero numeric coverage/credit must not become N/A/default, and legacy keys still work."""
+        from AI.Pipeline import cli
+        from AI.Pipeline.report_generator import ReportGenerator
+        from AI.Pipeline.pipeline_schema import SelectedOccupation
+
+        roadmap_gen = RoadmapGenerator()
+        legacy_gap = {
+            "overall_skill_coverage_score": 0.0,
+            "essential_skill_coverage_score": 0.0,
+            "optional_skill_coverage_score": 0.0,
+            "matched_skills": [
+                {
+                    "candidate_skill": "LegacyCand",
+                    "occupation_skill": "LegacyTarget",
+                    "match_tier": 2,
+                    "match_type": "related",
+                    "credit": 0.0,
+                    "skill_uri": "http://data.europa.eu/esco/skill/legacy-matched",
+                }
+            ],
+            "partially_matched_skills": [
+                {
+                    "candidate_skill": "LegacyPartialCand",
+                    "occupation_skill": "LegacyPartialTarget",
+                    "match_tier": 3,
+                    "match_type": "semantic_similarity",
+                    "credit": 0.0,
+                    "similarity_score": 0.65,
+                    "skill_uri": "http://data.europa.eu/esco/skill/legacy-partial",
+                }
+            ],
+            "missing_essential_skills": [],
+            "missing_optional_skills": [],
+        }
+
+        roadmap = roadmap_gen.generate_roadmap(
+            gap_report=legacy_gap,
+            target_occupation_title="Legacy Role",
+            target_occupation_uri="http://data.europa.eu/esco/occupation/legacy",
+        )
+        assert roadmap.phases[2].items[0].skill_name == "LegacyPartialTarget"
+        assert (
+            roadmap.phases[2].items[0].esco_uri
+            == "http://data.europa.eu/esco/skill/legacy-partial"
+        )
+
+        res = UnifiedPipelineResult(
+            pipeline_version="3.0.0",
+            timestamp="2026-12-10T10:00:00",
+            source_file="sample.pdf",
+            page_count=1,
+            extraction_status="success",
+            candidate_profile={"candidate": {"name": "Zero Tester"}},
+            extracted_skills=[],
+            esco_mappings=[],
+            occupation_matches=[],
+            selected_occupation=SelectedOccupation(
+                occupation_uri="http://data.europa.eu/esco/occupation/legacy",
+                occupation_label="Legacy Role",
+                match_score=0,
+                essential_matched=0,
+                optional_matched=0,
+                supporting_skills=[],
+                resolution_source="direct_uri",
+            ),
+            skill_gap_analysis=legacy_gap,
+            personalized_graph_summary={"total_nodes": 1, "total_edges": 0},
+            readiness_prediction=None,
+            shap_explanation=None,
+            learning_roadmap=roadmap,
+        )
+
+        reporter = ReportGenerator(base_output_dir=tmp_path)
+        paths = reporter.save_reports(res, output_dir=tmp_path, output_format="both")
+        md_text = Path(paths["markdown"]).read_text(encoding="utf-8")
+        assert "0.00%" in md_text
+        assert "LegacyTarget" in md_text
+        assert "Tier 2" in md_text
+        assert "`0.00`" in md_text
+
+        cli.print_summary(res)
+        captured = capsys.readouterr()
+        assert "Optional Coverage:   0.0%" in captured.out

@@ -231,10 +231,13 @@ def print_summary(result: UnifiedPipelineResult) -> None:
     print(f" Target Occupation:   {occ.occupation_label}")
     print(f" ESCO Concept URI:    {occ.occupation_uri}")
     print("-" * 70)
+    overall_cov = gap.get("overall_skill_coverage_score")
+    essential_cov = gap.get("essential_skill_coverage_score")
+    optional_cov = gap.get("optional_skill_coverage_score")
     print(f" Extracted Skills:    {len(result.extracted_skills)} technical skills verified")
-    print(f" Overall Coverage:    {gap.get('overall_skill_coverage_score', 0.0)*100:.1f}%")
-    print(f" Essential Coverage:  {gap.get('essential_skill_coverage_score', 0.0)*100:.1f}%")
-    print(f" Optional Coverage:   {gap.get('optional_skill_coverage_score', 0.0)*100:.1f}%")
+    print(f" Overall Coverage:    {f'{overall_cov*100:.1f}%' if overall_cov is not None else 'N/A'}")
+    print(f" Essential Coverage:  {f'{essential_cov*100:.1f}%' if essential_cov is not None else 'N/A'}")
+    print(f" Optional Coverage:   {f'{optional_cov*100:.1f}%' if optional_cov is not None else 'N/A'}")
     print("-" * 70)
 
     if readiness:
