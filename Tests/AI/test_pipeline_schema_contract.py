@@ -372,3 +372,41 @@ class TestPipelineFailureSafety:
             )
 
 
+class TestStrictSchemaAndNullabilityRegressions:
+    """Regression checks for unmapped ESCO IDs and nullable optional coverage."""
+
+    def test_output_schema_allows_null_optional_coverage_and_unmapped_esco_id(
+        self, sample_result: UnifiedPipelineResult
+    ):
+        schema = json.loads(OUTPUT_SCHEMA_PATH.read_text(encoding="utf-8"))
+        canon = json.loads(json.dumps(sample_result.to_canonical_dict()))
+        canon["skill_gap"]["optional_skill_coverage_score"] = None
+        canon["skills"]["esco_mappings"].append(
+            {
+                "skill": "CustomFrameworkXYZ",
+                "ESCO_Skill_Id": "",
+                "ESCO_Skill_Name": "",
+                "ESCO_Skill_Type": "",
+                "ESCO_Reuse_Level": "",
+                "ESCO_Mapping_Type": "unmapped",
+            }
+        )
+
+        validator = Draft7Validator(
+            schema, format_checker=Draft7Validator.FORMAT_CHECKER
+        )
+        validator.validate(canon)
+
+        # Nullable ESCO_Skill_Id / ESCO_Skill_Name also accepted
+        canon_null = json.loads(json.dumps(canon))
+        canon_null["skills"]["esco_mappings"][-1]["ESCO_Skill_Id"] = None
+        canon_null["skills"]["esco_mappings"][-1]["ESCO_Skill_Name"] = None
+        validator.validate(canon_null)
+
+        # Malformed non-empty ESCO_Skill_Id must be rejected
+        canon_bad = json.loads(json.dumps(canon))
+        canon_bad["skills"]["esco_mappings"][-1]["ESCO_Skill_Id"] = "not-a-valid-uri"
+        with pytest.raises(ValidationError):
+            validator.validate(canon_bad)
+
+

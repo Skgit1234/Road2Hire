@@ -123,8 +123,13 @@ class RoadmapGenerator:
         # Phase 3: Practical Application & Projects (Partially Matched Skills to Deepen)
         p3_items: list[RoadmapItem] = []
         for raw in partially_matched[:max_items_per_phase]:
-            s_name = raw.get("occupation_skill") or raw.get("candidate_skill") or ""
-            s_uri = raw.get("skill_uri") or ""
+            s_name = (
+                raw.get("target_skill")
+                or raw.get("occupation_skill")
+                or raw.get("candidate_skill")
+                or ""
+            )
+            s_uri = raw.get("target_uri") or raw.get("skill_uri") or ""
             if not s_name or s_name.casefold() in seen_names:
                 continue
             seen_names.add(s_name.casefold())
