@@ -231,3 +231,4 @@ Docs/*
 
 # Prepared V2 datasets (derived from local/external datasets)
 Datasets/Processed/V2_Prepared/
+Datasets/Processed/V2_Final/
