@@ -12,10 +12,12 @@ import openpyxl
 
 from AI.Dataset_Preparation.annotation_importer import (
     compute_cohens_kappa,
+    generate_reviewer_workbooks,
     import_and_validate_annotations,
 )
 from AI.Dataset_Preparation.training_dataset_builder import (
     INITIAL_TRAINING_FEATURE_NAMES,
+    build_group_kfold_cv_splits,
     build_training_ready_dataset,
     split_readiness_dataset_2d,
 )
@@ -166,3 +168,19 @@ def test_training_ready_builder_pending_guard_and_deterministic_outputs(tmp_path
     assert feat_lines[0]["initial_9_feature_names"] == list(INITIAL_TRAINING_FEATURE_NAMES)
     assert "ood_distance_feature" not in INITIAL_TRAINING_FEATURE_NAMES
     assert not (set(feat_lines[0]["features"].keys()) & LEAKAGE_FORBIDDEN_KEYS)
+
+
+def test_reviewer_workbook_split_and_multi_workbook_import(tmp_path: Path) -> None:
+    wb_path = tmp_path / "readiness_annotation.xlsx"
+    _build_synthetic_workbook(wb_path)
+    rev_dir = tmp_path / "reviewers"
+    summary = generate_reviewer_workbooks(wb_path, rev_dir)
+    assert set(summary.keys()) == {"reviewer_1", "reviewer_2", "reviewer_3"}
+    paths = [Path(summary[k]["path"]) for k in ("reviewer_1", "reviewer_2", "reviewer_3")]
+    merged_report = import_and_validate_annotations(paths)
+    assert merged_report["quality_summary"]["validated_count"] == 13
+    assert merged_report["agreement_metrics"]["overlap_labeled_count"] == 3
+
+    gkf = build_group_kfold_cv_splits(merged_report["validated_records"], n_splits=5, seed=42)
+    assert gkf["retained_total"] == 13
+    assert sum(gkf["fold_sizes"].values()) == 13

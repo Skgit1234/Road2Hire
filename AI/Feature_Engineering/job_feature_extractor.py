@@ -249,8 +249,27 @@ def extract_job_readiness_features(
             diff = _EDU_ORDINAL[cand_edu_lvl] - _EDU_ORDINAL[req_edu_lvl]
             edu_match = 1.0 if diff >= 0 else (0.5 if diff == -1 else 0.0)
 
-    # Seniority alignment
+    # Seniority alignment (check explicit candidate seniority, then explicit title keywords)
     cand_sen = str(candidate_profile.get("seniority") or "").strip().casefold()
+    if cand_sen not in _SENIORITY_ORDINAL:
+        title_blob = " ".join(
+            [str(r) for r in (candidate_profile.get("previous_roles") or [])]
+            + [
+                str(e.get("title") or "")
+                for e in (candidate_profile.get("work_experience") or candidate_profile.get("experience") or [])
+                if isinstance(e, dict)
+            ]
+        ).casefold()
+        for lvl, kws in (
+            ("lead", ("lead", "principal", "staff", "architect")),
+            ("senior", ("senior", "sr.", "sr ")),
+            ("mid", ("mid-level", "mid level", "intermediate")),
+            ("junior", ("junior", "jr.", "jr ")),
+            ("entry", ("entry-level", "entry level", "intern", "graduate", "fresher")),
+        ):
+            if any(k in title_blob for k in kws):
+                cand_sen = lvl
+                break
     jd_sen = str(job_requirements.get("seniority") or "").strip().casefold()
     if cand_sen in _SENIORITY_ORDINAL and jd_sen in _SENIORITY_ORDINAL:
         s_diff = _SENIORITY_ORDINAL[cand_sen] - _SENIORITY_ORDINAL[jd_sen]

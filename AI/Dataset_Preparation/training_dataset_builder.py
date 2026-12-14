@@ -63,28 +63,146 @@ def split_readiness_dataset_2d(
 
     c_groups = sorted({_cand_group(str(r["candidate_id"])) for r in records})
     j_groups = sorted({_job_group(str(r["job_id"])) for r in records})
-    rng.shuffle(c_groups)
-    rng.shuffle(j_groups)
 
-    def _assign(groups: list[str]) -> dict[str, str]:
-        n = len(groups)
-        t_end = max(1, int(round(n * train_ratio))) if n >= 3 else n
-        v_end = t_end + (max(1, int(round(n * val_ratio))) if n >= 3 else 0)
-        if n >= 3 and v_end >= n:
-            v_end = n - 1
-            t_end = min(t_end, v_end - 1)
-        out: dict[str, str] = {}
-        for idx, grp in enumerate(groups):
-            if idx < t_end:
-                out[grp] = "train"
-            elif idx < v_end:
-                out[grp] = "val"
+    # Build bipartite adjacency over candidate_groups and job_groups
+    c_to_j: dict[str, set[str]] = {c: set() for c in c_groups}
+    j_to_c: dict[str, set[str]] = {j: set() for j in j_groups}
+    edge_counts: dict[tuple[str, str], int] = {}
+    for rec in records:
+        cg = _cand_group(str(rec["candidate_id"]))
+        jg = _job_group(str(rec["job_id"]))
+        c_to_j[cg].add(jg)
+        j_to_c[jg].add(cg)
+        edge_counts[(cg, jg)] = edge_counts.get((cg, jg), 0) + 1
+
+    # Connected components
+    seen_c: set[str] = set()
+    seen_j: set[str] = set()
+    components: list[tuple[set[str], set[str], int]] = []
+    for cg in c_groups:
+        if cg in seen_c:
+            continue
+        comp_c, comp_j = set(), set()
+        stack: list[tuple[str, str]] = [("c", cg)]
+        seen_c.add(cg)
+        while stack:
+            kind, node = stack.pop()
+            if kind == "c":
+                comp_c.add(node)
+                for jn in sorted(c_to_j[node]):
+                    if jn not in seen_j:
+                        seen_j.add(jn)
+                        stack.append(("j", jn))
             else:
-                out[grp] = "test"
-        return out
+                comp_j.add(node)
+                for cn in sorted(j_to_c[node]):
+                    if cn not in seen_c:
+                        seen_c.add(cn)
+                        stack.append(("c", cn))
+        comp_edges = sum(edge_counts[(c, j)] for c in comp_c for j in c_to_j[c] if j in comp_j)
+        components.append((comp_c, comp_j, comp_edges))
 
-    c_assign = _assign(c_groups)
-    j_assign = _assign(j_groups)
+    c_assign: dict[str, str] = {}
+    j_assign: dict[str, str] = {}
+
+    total_edges = len(records)
+    target_val = max(1, int(round(total_edges * val_ratio))) if total_edges >= 6 else 0
+    target_test = max(1, int(round(total_edges * test_ratio))) if total_edges >= 6 else 0
+    assigned_counts = {"val": 0, "test": 0}
+
+    # 1. Pack small connected components whole (zero cross-partition loss!)
+    small_comps = [comp for comp in components if comp[2] <= 25]
+    rng.shuffle(small_comps)
+    small_comps.sort(key=lambda x: x[2])
+
+    for comp_c, comp_j, comp_e in small_comps:
+        if assigned_counts["val"] + comp_e <= target_val:
+            split_choice = "val"
+        elif assigned_counts["test"] + comp_e <= target_test:
+            split_choice = "test"
+        else:
+            continue
+        for c in comp_c:
+            c_assign[c] = split_choice
+        for j in comp_j:
+            j_assign[j] = split_choice
+        assigned_counts[split_choice] += comp_e
+
+    # 2. For remaining unassigned groups, grow cohesive bipartite neighborhoods for val and test
+    def _grow_split_block(split_name: str, needed: int) -> None:
+        if needed <= 0:
+            return
+        unassigned_c = sorted(c for c in c_groups if c not in c_assign)
+        if not unassigned_c:
+            return
+        # Start from lowest-degree unassigned candidate group to minimize cut edges
+        unassigned_c.sort(key=lambda c: (len(c_to_j[c]), c))
+        seed_c = unassigned_c[0]
+        blk_c: set[str] = {seed_c}
+        blk_j: set[str] = {j for j in c_to_j[seed_c] if j not in j_assign}
+        current_edges = sum(edge_counts[(c, j)] for c in blk_c for j in c_to_j[c] if j in blk_j)
+
+        while current_edges < needed:
+            # Find unassigned candidate or job that adds the most internal edges with fewest external cuts
+            best_cand = None
+            best_score = -10**9
+            for j in sorted(blk_j):
+                for cn in sorted(j_to_c[j]):
+                    if cn in c_assign or cn in blk_c:
+                        continue
+                    gain = sum(edge_counts[(cn, j2)] for j2 in c_to_j[cn] if j2 in blk_j)
+                    new_js = [j2 for j2 in c_to_j[cn] if j2 not in j_assign and j2 not in blk_j]
+                    score = gain * 3 - len(new_js)
+                    if score > best_score:
+                        best_score = score
+                        best_cand = ("c", cn)
+            for c in sorted(blk_c):
+                for jn in sorted(c_to_j[c]):
+                    if jn in j_assign or jn in blk_j:
+                        continue
+                    gain = sum(edge_counts[(c2, jn)] for c2 in j_to_c[jn] if c2 in blk_c)
+                    new_cs = [c2 for c2 in j_to_c[jn] if c2 not in c_assign and c2 not in blk_c]
+                    score = gain * 3 - len(new_cs)
+                    if score > best_score:
+                        best_score = score
+                        best_cand = ("j", jn)
+
+            if best_cand is None:
+                rem_c = [c for c in unassigned_c if c not in blk_c]
+                if not rem_c:
+                    break
+                best_cand = ("c", rem_c[0])
+
+            kind, node = best_cand
+            if kind == "c":
+                blk_c.add(node)
+                for j2 in c_to_j[node]:
+                    if j2 not in j_assign and current_edges < needed:
+                        blk_j.add(j2)
+            else:
+                blk_j.add(node)
+                for c2 in j_to_c[node]:
+                    if c2 not in c_assign and current_edges < needed:
+                        blk_c.add(c2)
+            current_edges = sum(edge_counts[(c, j)] for c in blk_c for j in c_to_j[c] if j in blk_j)
+            if len(blk_c) + len(blk_j) >= len(c_groups) + len(j_groups):
+                break
+
+        for c in blk_c:
+            c_assign[c] = split_name
+        for j in blk_j:
+            j_assign[j] = split_name
+        assigned_counts[split_name] += current_edges
+
+    if assigned_counts["val"] < target_val:
+        _grow_split_block("val", target_val - assigned_counts["val"])
+    if assigned_counts["test"] < target_test:
+        _grow_split_block("test", target_test - assigned_counts["test"])
+
+    for c in c_groups:
+        c_assign.setdefault(c, "train")
+    for j in j_groups:
+        j_assign.setdefault(j, "train")
 
     partitions: dict[str, list[dict[str, Any]]] = {"train": [], "val": [], "test": []}
     excluded_cross_partition: list[dict[str, Any]] = []
@@ -125,7 +243,7 @@ def split_readiness_dataset_2d(
         for s, rows in partitions.items()
     }
     class_distributions = {
-        s: dict(Counter(r["readiness_label"] for r in rows))
+        s: dict(Counter((r.get("readiness_label") or "unlabeled") for r in rows))
         for s, rows in partitions.items()
     }
 
@@ -323,3 +441,250 @@ def build_training_ready_dataset(
         "split_summary": split_manifest,
         "checksums_sha256": checksums,
     }
+
+
+def prepare_authorized_578_artifacts(
+    v2_final_root: Path,
+    *,
+    seed: int = 42,
+    reference_year: int = 2026,
+    matcher: HybridJobMatcher | None = None,
+) -> dict[str, Any]:
+    """Generate deterministic features and frozen 2D splits for the 578 authorized pairs."""
+    cands = {
+        c["candidate_id"]: c
+        for c in (
+            json.loads(line)
+            for line in (v2_final_root / "candidates" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    }
+    jobs = {
+        j["job_id"]: j
+        for j in (
+            json.loads(line)
+            for line in (v2_final_root / "jobs" / "job_descriptions.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+    }
+    pairs = [
+        json.loads(line)
+        for line in (v2_final_root / "readiness" / "readiness_labels.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+    match_engine = matcher or HybridJobMatcher()
+    parsed_jd_cache: dict[str, dict[str, Any]] = {}
+    feature_rows: list[dict[str, Any]] = []
+    seen_pairs: set[str] = set()
+
+    for rec in sorted(pairs, key=lambda x: str(x["pair_id"])):
+        pid = str(rec["pair_id"])
+        if pid in seen_pairs:
+            raise ValueError(f"Duplicate pair_id in readiness_labels.jsonl: {pid}")
+        seen_pairs.add(pid)
+        cid = str(rec["candidate_id"])
+        jid = str(rec["job_id"])
+        cand = cands[cid]
+        job = jobs[jid]
+
+        if jid not in parsed_jd_cache:
+            parsed_jd_cache[jid] = parse_job_description(
+                str(job.get("cleaned_job_description") or job.get("description") or ""),
+                job_id=jid,
+                job_title=job.get("job_title"),
+            )
+        jd_req = parsed_jd_cache[jid]
+        match_res = match_resume_to_job(cand, jd_req, matcher=match_engine)
+        feat_payload = extract_job_readiness_features(
+            cand, jd_req, match_res, reference_year=reference_year
+        )
+        errs = validate_feature_payload(feat_payload)
+        if errs:
+            raise ValueError(f"Feature validation failed for {pid}: {errs}")
+
+        feature_rows.append(
+            {
+                "pair_id": pid,
+                "candidate_id": cid,
+                "job_id": jid,
+                "initial_9_feature_names": list(INITIAL_TRAINING_FEATURE_NAMES),
+                "initial_9_feature_vector": [
+                    feat_payload["features"][k] for k in INITIAL_TRAINING_FEATURE_NAMES
+                ],
+                "full_20_feature_names": feat_payload["feature_names"],
+                "full_20_feature_vector": feat_payload["feature_vector"],
+                "features": feat_payload["features"],
+                "missing_feature_flags": feat_payload["missing_feature_flags"],
+            }
+        )
+
+    feat_out = v2_final_root / "features" / "readiness_578_features.jsonl"
+    _write_jsonl(feat_out, feature_rows)
+    feat_sha256 = hashlib.sha256(feat_out.read_bytes()).hexdigest()
+
+    split_res = split_readiness_dataset_2d(
+        pairs, candidates_by_id=cands, jobs_by_id=jobs, seed=seed
+    )
+    if not split_res["leakage_checks"]["passed"]:
+        raise RuntimeError(f"Split leakage detected: {split_res['leakage_checks']}")
+
+    frozen_splits = {
+        "frozen_pre_model_selection": True,
+        "strategy": split_res["strategy"],
+        "seed": seed,
+        "target_ratios": split_res["target_ratios"],
+        "actual_ratios": split_res["actual_ratios"],
+        "retained_counts": split_res["retained_counts"],
+        "excluded_cross_partition_count": split_res["excluded_cross_partition_count"],
+        "leakage_checks": split_res["leakage_checks"],
+        "pair_splits": {
+            r["pair_id"]: s
+            for s, rows in split_res["partitions"].items()
+            for r in rows
+        },
+        "excluded_pair_ids": [p["pair_id"] for p in split_res["excluded_cross_partition_pairs"]],
+    }
+    split_out = v2_final_root / "splits" / "frozen_readiness_578_splits.json"
+    _write_json(split_out, frozen_splits)
+
+    missing_counts = {
+        name: sum(1 for row in feature_rows if row["missing_feature_flags"][name])
+        for name in JOB_READINESS_FEATURE_NAMES
+    }
+    gkf = build_group_kfold_cv_splits(pairs, n_splits=5, seed=seed)
+    prov_path = export_auxiliary_provenance_manifest(v2_final_root, pairs_count=len(pairs))
+    return {
+        "feature_count": len(feature_rows),
+        "features_path": str(feat_out),
+        "features_sha256": feat_sha256,
+        "missing_value_counts": missing_counts,
+        "frozen_splits_path": str(split_out),
+        "retained_counts": split_res["retained_counts"],
+        "actual_ratios": split_res["actual_ratios"],
+        "excluded_cross_partition_count": split_res["excluded_cross_partition_count"],
+        "leakage_checks": split_res["leakage_checks"],
+        "candidate_group_kfold_5_sizes": gkf["fold_sizes"],
+        "provenance_report_path": str(prov_path),
+    }
+
+
+def build_group_kfold_cv_splits(
+    records: list[dict[str, Any]],
+    *,
+    n_splits: int = 5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Candidate-disjoint K-fold CV partitioner retaining 100% of pairs for CV comparison."""
+    rng = random.Random(seed)
+    cands = sorted({str(r["candidate_id"]) for r in records})
+    rng.shuffle(cands)
+    cand_to_fold = {cid: idx % n_splits for idx, cid in enumerate(cands)}
+    folds: dict[int, list[str]] = {k: [] for k in range(n_splits)}
+    for r in sorted(records, key=lambda x: str(x["pair_id"])):
+        folds[cand_to_fold[str(r["candidate_id"])]].append(str(r["pair_id"]))
+    return {
+        "strategy": f"candidate_disjoint_{n_splits}fold_cv",
+        "retained_total": len(records),
+        "fold_sizes": {str(k): len(v) for k, v in folds.items()},
+        "pair_to_fold": {pid: f for f, pids in folds.items() for pid in pids},
+    }
+
+
+def export_auxiliary_provenance_manifest(v2_final_root: Path, *, pairs_count: int) -> Path:
+    """Record strict separation between genuine human labels, legacy labels, and heuristics."""
+    legacy_path = v2_final_root / "legacy" / "legacy_occupation_readiness_71.jsonl"
+    legacy_count = (
+        sum(1 for l in legacy_path.read_text(encoding="utf-8").splitlines() if l.strip())
+        if legacy_path.exists()
+        else 0
+    )
+    match_path = v2_final_root / "matching" / "candidate_job_pairs.jsonl"
+    ext_heuristic_count = 0
+    if match_path.exists():
+        with match_path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if '"heuristic_external"' in line:
+                    ext_heuristic_count += 1
+
+    manifest = {
+        "human_jd_readiness_target": {
+            "path": "readiness/readiness_labels.jsonl",
+            "total_pairs": pairs_count,
+            "completed_human_labels": 0,
+            "ground_truth_status": "pending_team_review",
+        },
+        "legacy_human_occupation_readiness": {
+            "path": "legacy/legacy_occupation_readiness_71.jsonl",
+            "record_count": legacy_count,
+            "label_type": "genuine_human_occupation_conditioned",
+            "usable_for_jd_readiness_ground_truth": False,
+            "reason": "Labels reflect occupation-level readiness, not JD-specific requirements.",
+        },
+        "external_compatibility_heuristics": {
+            "path": "matching/candidate_job_pairs.jsonl",
+            "record_count": ext_heuristic_count,
+            "label_type": "heuristic_external_compatibility",
+            "usable_for_jd_readiness_ground_truth": False,
+            "reason": "Compatibility scores are heuristic retrieval/matching signals, not readiness labels.",
+        },
+    }
+    out_path = v2_final_root / "metadata" / "label_provenance_report.json"
+    _write_json(out_path, manifest)
+    return out_path
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    from AI.Dataset_Preparation.annotation_importer import import_and_validate_annotations
+
+    parser = argparse.ArgumentParser(description="Road2Hire Phase 6 Training Dataset Builder")
+    parser.add_argument("--v2-final-root", type=Path, default=Path("Datasets/Processed/V2_Final"))
+    parser.add_argument("--prepare-578", action="store_true", help="Generate 578 features and freeze 2D splits.")
+    parser.add_argument("--workbooks", type=Path, nargs="+", help="Completed annotation workbook(s) to import.")
+    parser.add_argument("--authorized", action="store_true", help="Confirm internal dataset usage authorization.")
+    parser.add_argument("--min-samples", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args(argv)
+
+    if args.prepare_578:
+        res = prepare_authorized_578_artifacts(args.v2_final_root, seed=args.seed)
+        print(json.dumps(res, indent=2))
+        return 0
+
+    if args.workbooks:
+        ann_report = import_and_validate_annotations(args.workbooks)
+        cands = {
+            c["candidate_id"]: c
+            for c in (
+                json.loads(line)
+                for line in (args.v2_final_root / "candidates" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        }
+        jobs = {
+            j["job_id"]: j
+            for j in (
+                json.loads(line)
+                for line in (args.v2_final_root / "jobs" / "job_descriptions.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            )
+        }
+        res = build_training_ready_dataset(
+            cands,
+            jobs,
+            ann_report,
+            out_root=args.v2_final_root,
+            min_samples=args.min_samples,
+            authorized=args.authorized,
+            seed=args.seed,
+        )
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("training_ready") else 1
+
+    parser.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

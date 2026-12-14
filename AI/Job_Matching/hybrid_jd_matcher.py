@@ -138,10 +138,22 @@ class HybridJobMatcher:
         if g is None or c_uri not in g or t_uri not in g:
             return None, 0.0
 
+        def _extract_rels(edge_data: Any) -> set[str]:
+            if not isinstance(edge_data, dict):
+                return set()
+            if "relation" in edge_data or "relation_type" in edge_data:
+                rel = edge_data.get("relation") or edge_data.get("relation_type")
+                return {str(rel)} if rel else set()
+            return {
+                str(d.get("relation") or d.get("relation_type"))
+                for d in edge_data.values()
+                if isinstance(d, dict) and (d.get("relation") or d.get("relation_type"))
+            }
+
         best_rel: str | None = None
         best_credit = 0.0
         if g.has_edge(c_uri, t_uri):
-            rel_names = {d.get("relation") for d in g.get_edge_data(c_uri, t_uri).values()}
+            rel_names = _extract_rels(g.get_edge_data(c_uri, t_uri))
             if "broader_skill" in rel_names and GRAPH_NARROWER_CREDIT > best_credit:
                 best_rel, best_credit = "candidate_narrower_than_target", GRAPH_NARROWER_CREDIT
             if ("related" in rel_names or "related_skill" in rel_names) and GRAPH_RELATED_CREDIT > best_credit:
@@ -149,7 +161,7 @@ class HybridJobMatcher:
             if "narrower_skill" in rel_names and GRAPH_BROADER_CREDIT > best_credit:
                 best_rel, best_credit = "candidate_broader_than_target", GRAPH_BROADER_CREDIT
         if g.has_edge(t_uri, c_uri):
-            rel_names = {d.get("relation") for d in g.get_edge_data(t_uri, c_uri).values()}
+            rel_names = _extract_rels(g.get_edge_data(t_uri, c_uri))
             if "narrower_skill" in rel_names and GRAPH_NARROWER_CREDIT > best_credit:
                 best_rel, best_credit = "candidate_narrower_than_target", GRAPH_NARROWER_CREDIT
             if ("related" in rel_names or "related_skill" in rel_names) and GRAPH_RELATED_CREDIT > best_credit:
