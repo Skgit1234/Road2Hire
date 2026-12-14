@@ -271,3 +271,18 @@ def test_10_original_synthetic_jds_against_expected_requirements(stub_env) -> No
         assert res["experience_requirements"]["min_years"] == exp_min
         assert res["experience_requirements"]["max_years"] == exp_max
         assert res["education_requirements"]["minimum_level"] == exp_edu
+
+
+def test_single_paragraph_inline_headings_years_and_degree_phrases(stub_env) -> None:
+    tax, matcher = stub_env
+    jd = (
+        "Senior Data Engineer. Qualifications: Master of Science in Computer Science. "
+        "Years of Experience: 5 to 8 years. Required Skills: Python, SQL. "
+        "Preferred Skills: Docker."
+    )
+    res = parse_job_description(jd, taxonomy=tax, matcher=matcher)
+    assert res["experience_requirements"]["min_years"] == 5.0
+    assert res["experience_requirements"]["max_years"] == 8.0
+    assert res["education_requirements"]["minimum_level"] == "Master's"
+    assert {"Python", "SQL"} <= {s["normalized_name"] for s in res["required_skills"]}
+    assert "Docker" in {s["normalized_name"] for s in res["preferred_skills"]}

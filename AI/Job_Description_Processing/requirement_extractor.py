@@ -86,20 +86,22 @@ _NEGATION_SKILL_RE = re.compile(
 
 # Experience patterns (require explicit experience/qualification context to avoid company-age phrases like "40 years of history")
 _EXP_RANGE_RE = re.compile(
-    r"\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:[a-z]+\s+){0,3}(?:experience|exp\.?|background)\b",
+    r"\b(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:[a-z]+\s+){0,3}(?:experience|exp\.?|background)\b"
+    r"|years?\s+of\s+experience\s*:\s*(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*(?:years?|yrs?)?",
     re.IGNORECASE,
 )
 _EXP_MIN_RE = re.compile(
     r"(?:\b(?:at\s+least|minimum(?:\s+of)?|min\.?)\s+)?(\d{1,2})\s*\+?\s*(?:years?|yrs?)(?:'|\s+of)?\s+(?:[a-z0-9+#./-]+\s+){0,3}(?:experience|exp\.?|background)\b"
-    r"|\b(?:at\s+least|minimum(?:\s+of)?|min\.?)\s+(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b",
+    r"|\b(?:at\s+least|minimum(?:\s+of)?|min\.?)\s+(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b"
+    r"|years?\s+of\s+experience\s*:\s*(\d{1,2})\s*\+?\s*(?:years?|yrs?)?",
     re.IGNORECASE,
 )
 
 # Education & Certifications (require dots or degree context for short abbreviations like B.E., B.S., M.S.)
 _DEGREE_LEVELS = [
-    ("PhD", re.compile(r"\b(?:ph\.?d\.?|doctorate)\b", re.IGNORECASE)),
-    ("Master's", re.compile(r"\b(?:master['’]?s|m\.s\.?|m\.sc\.?|m\.tech\.?|mba)\b", re.IGNORECASE)),
-    ("Bachelor's", re.compile(r"\b(?:bachelor['’]?s|b\.s\.|b\.sc\.?|b\.tech\.?|b\.e\.|undergraduate\s+degree)\b", re.IGNORECASE)),
+    ("PhD", re.compile(r"\b(?:ph\.?d\.?|doctorate|doctor\s+of\s+philosophy)\b", re.IGNORECASE)),
+    ("Master's", re.compile(r"\b(?:master['’]?s|master\s+of\s+[a-z]+|m\.s\.?|m\.sc\.?|m\.tech\.?|mba)\b", re.IGNORECASE)),
+    ("Bachelor's", re.compile(r"\b(?:bachelor['’]?s|bachelor\s+of\s+[a-z]+|b\.s\.|b\.sc\.?|b\.tech\.?|b\.e\.|undergraduate\s+degree)\b", re.IGNORECASE)),
     ("Associate", re.compile(r"\b(?:associate['’]?s\s+degree|diploma)\b", re.IGNORECASE)),
 ]
 _FIELD_PATTERNS = [
@@ -255,11 +257,21 @@ def _classify_segment(segment: str, section_context: str) -> str:
     return "unclassified"
 
 
+_INLINE_HEADING_BREAK_RE = re.compile(
+    r"\s+(?=(?:required(?:\s+qualifications|\s+skills|\s+experience)?|"
+    r"must[\s-]have|minimum\s+qualifications|essential(?:\s+skills|\s+requirements)?|"
+    r"preferred(?:\s+qualifications|\s+skills)?|nice[\s-]to[\s-]have|"
+    r"key\s+responsibilities|responsibilities|qualifications|certifications?)\s*:)",
+    re.IGNORECASE,
+)
+
+
 def _split_segments(text: str) -> list[tuple[str, str]]:
     """Return list of (segment_text, section_context)."""
     segments: list[tuple[str, str]] = []
     section_ctx = "unclassified"
-    for raw_line in text.splitlines():
+    normalized_text = _INLINE_HEADING_BREAK_RE.sub("\n", text)
+    for raw_line in normalized_text.splitlines():
         line = raw_line.strip()
         if not line:
             continue
@@ -282,8 +294,16 @@ def _split_segments(text: str) -> list[tuple[str, str]]:
 
         # Handle inline section prefixes like "Required: Python, SQL" or "Nice to have: Docker"
         inline_ctx = section_ctx
-        m_req = re.match(r"^(?:required(?:\s+skills)?|must[\s-]have)\s*:\s*(.+)$", cleaned_heading, re.IGNORECASE)
-        m_pref = re.match(r"^(?:preferred(?:\s+skills)?|nice[\s-]to[\s-]have|bonus)\s*:\s*(.+)$", cleaned_heading, re.IGNORECASE)
+        m_req = re.match(
+            r"^(?:required(?:\s+skills|\s+qualifications|\s+experience)?|must[\s-]have|minimum\s+qualifications|qualifications|essential(?:\s+skills)?)\s*:\s*(.+)$",
+            cleaned_heading,
+            re.IGNORECASE,
+        )
+        m_pref = re.match(
+            r"^(?:preferred(?:\s+skills|\s+qualifications)?|nice[\s-]to[\s-]have|bonus(?:\s+skills)?)\s*:\s*(.+)$",
+            cleaned_heading,
+            re.IGNORECASE,
+        )
         if m_req:
             inline_ctx = "required"
             cleaned_heading = m_req.group(1).strip()
@@ -383,8 +403,10 @@ def extract_job_requirements(
             # Experience ranges & minimums
             range_spans: list[tuple[int, int]] = []
             for m in _EXP_RANGE_RE.finditer(seg):
-                lo, hi = float(m.group(1)), float(m.group(2))
-                if lo <= hi <= 40:
+                lo_s = m.group(1) or m.group(3)
+                hi_s = m.group(2) or m.group(4)
+                lo, hi = float(lo_s), float(hi_s)
+                if lo <= hi <= 35:
                     min_years_list.append(lo)
                     max_years_list.append(hi)
                     raw_exp_mentions.append(m.group(0))
@@ -392,7 +414,7 @@ def extract_job_requirements(
             for m in _EXP_MIN_RE.finditer(seg):
                 if any(s <= m.start() and m.end() <= e for s, e in range_spans):
                     continue
-                raw_num = m.group(1) or m.group(2)
+                raw_num = m.group(1) or m.group(2) or m.group(3)
                 val = float(raw_num)
                 if 0 < val <= 20:
                     min_years_list.append(val)
@@ -460,7 +482,7 @@ def extract_job_requirements(
 
         # Skill-specific experience (e.g., "3+ years of Python experience")
         for m in _EXP_MIN_RE.finditer(seg):
-            raw_num = m.group(1) or m.group(2)
+            raw_num = m.group(1) or m.group(2) or m.group(3)
             yrs = float(raw_num)
             if yrs <= 0 or yrs > 20:
                 continue
