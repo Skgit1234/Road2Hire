@@ -1,0 +1,129 @@
+{
+  "classes": [
+    "Developing",
+    "Job Ready",
+    "Not Ready"
+  ],
+  "dataset_version": "2.0.0",
+  "dependency_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1"
+  },
+  "experimental": true,
+  "feature_names": [
+    "essential_skill_coverage",
+    "optional_skill_coverage",
+    "missing_essential_count",
+    "missing_optional_count",
+    "total_candidate_skills",
+    "semantic_similarity_score",
+    "graph_proximity_score",
+    "exact_match_count",
+    "experience_years",
+    "experience_gap",
+    "domain_match"
+  ],
+  "frozen_test_untouched_count": 87,
+  "known_limitations": [
+    "Trained on experimental weak-supervision pseudo-labels; metrics reflect agreement with heuristic LFs, not human ground truth.",
+    "Frozen test set remains untouched until Phase 8 after human annotation completes."
+  ],
+  "label_provenance": "experimental_weak_supervision",
+  "model_name": "random_forest",
+  "production_active": false,
+  "random_seed": 42,
+  "split_file": "Datasets/Processed/V2_Final/splits/frozen_readiness_578_splits.json",
+  "train_sample_count": 150,
+  "val_sample_count": 28,
+  "validation_metrics": {
+    "overfitting_macro_f1_gap": 0.0196,
+    "train": {
+      "accuracy": 0.98,
+      "balanced_accuracy": 0.9873,
+      "confusion_matrix": [
+        [
+          76,
+          3,
+          0
+        ],
+        [
+          0,
+          56,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "macro_f1": 0.9849,
+      "per_class": {
+        "Developing": {
+          "f1": 0.9739,
+          "precision": 0.9492,
+          "recall": 1.0,
+          "support": 56
+        },
+        "Job Ready": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 15
+        },
+        "Not Ready": {
+          "f1": 0.9806,
+          "precision": 1.0,
+          "recall": 0.962,
+          "support": 79
+        }
+      },
+      "weighted_f1": 0.9801
+    },
+    "train_time_sec": 0.1621,
+    "val": {
+      "accuracy": 0.9643,
+      "balanced_accuracy": 0.9524,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "macro_f1": 0.9653,
+      "per_class": {
+        "Developing": {
+          "f1": 0.9231,
+          "precision": 1.0,
+          "recall": 0.8571,
+          "support": 7
+        },
+        "Job Ready": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        },
+        "Not Ready": {
+          "f1": 0.973,
+          "precision": 0.9474,
+          "recall": 1.0,
+          "support": 18
+        }
+      },
+      "weighted_f1": 0.9634
+    }
+  }
+}

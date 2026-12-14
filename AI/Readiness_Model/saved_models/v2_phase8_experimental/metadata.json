@@ -1,0 +1,119 @@
+{
+  "ablation_summary": {
+    "all_11_features": {
+      "cv_macro_f1_mean": 0.9307,
+      "cv_macro_f1_std": 0.0746,
+      "feature_count": 11
+    },
+    "dense_zero_missing_only": {
+      "cv_macro_f1_mean": 0.7074,
+      "cv_macro_f1_std": 0.0752,
+      "feature_count": 7
+    },
+    "without_domain_match": {
+      "cv_macro_f1_mean": 0.9405,
+      "cv_macro_f1_std": 0.0753,
+      "feature_count": 10
+    },
+    "without_experience_gap": {
+      "cv_macro_f1_mean": 0.8815,
+      "cv_macro_f1_std": 0.1097,
+      "feature_count": 10
+    },
+    "without_lf_skill_coverage": {
+      "cv_macro_f1_mean": 0.8208,
+      "cv_macro_f1_std": 0.083,
+      "feature_count": 9
+    }
+  },
+  "classes": [
+    "Not Ready",
+    "Developing",
+    "Job Ready"
+  ],
+  "cv_macro_f1_mean": 0.9952,
+  "cv_macro_f1_std": 0.0096,
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5, group=candidate_id)",
+  "dependency_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1"
+  },
+  "experimental": true,
+  "feature_names": [
+    "essential_skill_coverage",
+    "optional_skill_coverage",
+    "missing_essential_count",
+    "missing_optional_count",
+    "total_candidate_skills",
+    "semantic_similarity_score",
+    "graph_proximity_score",
+    "exact_match_count",
+    "experience_years",
+    "experience_gap",
+    "domain_match"
+  ],
+  "frozen_test_untouched_count": 87,
+  "hyperparameters": {
+    "l2_regularization": 0.1,
+    "learning_rate": 0.03,
+    "max_iter": 200,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 5
+  },
+  "label_provenance": "experimental_weak_supervision",
+  "model_name": "tuned_hist_gradient_boosting",
+  "overfitting_macro_f1_gap": 0.0,
+  "phase": "phase_8_optimized_experimental",
+  "production_active": false,
+  "random_seed": 42,
+  "reliability_config": {
+    "calibrated": false,
+    "min_completeness": 0.55,
+    "min_margin": 0.15,
+    "min_max_prob": 0.55
+  },
+  "validation_metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        3
+      ]
+    ],
+    "macro_f1": 1.0,
+    "per_class": {
+      "Developing": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 7
+      },
+      "Job Ready": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 3
+      },
+      "Not Ready": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 18
+      }
+    },
+    "weighted_f1": 1.0
+  }
+}
