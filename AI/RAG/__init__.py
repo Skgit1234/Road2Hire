@@ -16,6 +16,7 @@ from AI.RAG.document_processor import (
 from AI.RAG.knowledge_base_builder import (
     CURATED_CAREER_PATHWAYS,
     CURATED_OFFICIAL_DOCS,
+    DEFAULT_CATALOGS_DIR,
     DEFAULT_KB_OUTPUT_DIR,
     build_knowledge_base,
     classify_rag_domain,
@@ -34,6 +35,7 @@ from AI.RAG.knowledge_schema import (
 __all__ = [
     "CURATED_CAREER_PATHWAYS",
     "CURATED_OFFICIAL_DOCS",
+    "DEFAULT_CATALOGS_DIR",
     "DEFAULT_KB_OUTPUT_DIR",
     "DEFAULT_MAX_CHUNK_TOKENS",
     "DEFAULT_MINILM_MODEL_NAME",

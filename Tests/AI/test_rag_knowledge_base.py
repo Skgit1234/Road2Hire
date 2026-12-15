@@ -221,6 +221,7 @@ def test_learning_resources_csv_filters_unverified_rows(tmp_path: Path) -> None:
         output_dir=out,
         include_esco=False,
         learning_resources_csv=csv_path,
+        catalogs_dir=tmp_path / "no_catalogs",
         use_minilm_tokenizer=False,
     )
     assert res["stats"]["learning_resources_csv"] == {
@@ -229,3 +230,85 @@ def test_learning_resources_csv_filters_unverified_rows(tmp_path: Path) -> None:
         "unverified_rows": 1,
     }
     assert res["stats"]["processing"]["excluded_unverified"] == 1
+
+
+def test_phase11b_catalog_enrichment_dedup_url_and_url_verified_filter(tmp_path: Path) -> None:
+    cat_dir = tmp_path / "catalogs"
+    cat_dir.mkdir()
+    (cat_dir / "official_docs.json").write_text(
+        json.dumps(
+            [
+                _sample_doc(
+                    title="Python Docs A",
+                    source_ref="https://docs.python.org/3/",
+                    metadata={"url_verified": True, "content_origin": "external_official"},
+                ),
+                _sample_doc(
+                    title="Python Docs Duplicate URL",
+                    source_ref="https://docs.python.org/3",
+                    metadata={"url_verified": True, "content_origin": "external_official"},
+                ),
+                _sample_doc(
+                    title="Broken URL Resource",
+                    source_ref="https://example.com/missing-404",
+                    metadata={"url_verified": False, "content_origin": "external_official"},
+                ),
+            ]
+        ),
+        encoding="utf-8",
+    )
+    (cat_dir / "project_recommendations.json").write_text(
+        json.dumps(
+            [
+                _sample_doc(
+                    title="Portfolio Project: FastAPI Service",
+                    source_ref="road2hire://projects/sw/01",
+                    source_type="project_recommendation",
+                    domain="software_development",
+                    skills=["FastAPI", "Python"],
+                    license="Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+                    metadata={"content_origin": "synthesized_guidance", "difficulty": "beginner"},
+                )
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    out = tmp_path / "kb_11b"
+    res = build_knowledge_base(
+        output_dir=out,
+        include_esco=False,
+        catalogs_dir=cat_dir,
+        learning_resources_csv=tmp_path / "missing.csv",
+        use_minilm_tokenizer=False,
+    )
+    proc = res["stats"]["processing"]
+    assert proc["duplicate_urls_removed"] == 1
+    assert proc["excluded_unverified"] == 1
+    assert "project_recommendation" in res["stats"]["documents_by_source_type"]
+
+
+def test_phase11b_real_catalogs_cover_all_six_domains_and_zero_duplicate_urls() -> None:
+    from AI.RAG import DEFAULT_CATALOGS_DIR
+
+    expected_domains = {
+        "software_development",
+        "ai_ml",
+        "data_science_analytics",
+        "cloud_devops",
+        "cybersecurity",
+        "qa_testing",
+    }
+    seen_urls: set[str] = set()
+    domains_found: set[str] = set()
+    for p in sorted(DEFAULT_CATALOGS_DIR.glob("*.json")):
+        items = json.loads(p.read_text(encoding="utf-8"))
+        for it in items:
+            assert validate_knowledge_document({**it, "doc_id": make_doc_id(it["source_type"], it["source_ref"], it["title"])}) == []
+            domains_found.add(it["domain"])
+            ref = str(it["source_ref"]).strip()
+            if ref.startswith(("https://", "http://")):
+                norm = ref.rstrip("/").casefold()
+                assert norm not in seen_urls, f"Duplicate URL in catalogs: {ref}"
+                seen_urls.add(norm)
+    assert expected_domains <= domains_found

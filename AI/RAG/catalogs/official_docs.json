@@ -1,0 +1,2052 @@
+[
+  {
+    "title": "Python 3 Official Documentation Index",
+    "text": "Official Python 3 documentation portal covering tutorials, library reference, and language reference.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Tutorial: Data Structures",
+    "text": "Official Python tutorial on lists, tuples, sets, dictionaries, and comprehensions.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/tutorial/datastructures.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Tutorial: Modules and Packages",
+    "text": "Official Python guide to modules, package structure, and import resolution.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/tutorial/modules.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Tutorial: Errors and Exceptions",
+    "text": "Official Python guide to exception handling, raising errors, and custom exceptions.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/tutorial/errors.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Tutorial: Classes and OOP",
+    "text": "Official Python tutorial on object-oriented programming, inheritance, and iterators.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/tutorial/classes.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: typing",
+    "text": "Official Python reference for static type hints, generics, protocols, and TypeVar.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/typing.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: pathlib",
+    "text": "Official Python reference for object-oriented filesystem path handling.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/pathlib.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: json",
+    "text": "Official Python reference for JSON encoding, decoding, and streaming.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/json.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: asyncio",
+    "text": "Official Python reference for asynchronous I/O, coroutines, tasks, and event loops.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/asyncio.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "advanced",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: unittest",
+    "text": "Official Python unit testing framework reference covering TestCase, assertions, and mocking.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/unittest.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: logging",
+    "text": "Official Python logging facility reference for handlers, formatters, and log levels.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/logging.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: sqlite3",
+    "text": "Official Python DB-API 2.0 interface for embedded SQLite SQL databases.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/sqlite3.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: subprocess",
+    "text": "Official Python reference for spawning and managing external processes safely.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/subprocess.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Standard Library: concurrent.futures",
+    "text": "Official Python reference for ThreadPoolExecutor and ProcessPoolExecutor concurrency.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://docs.python.org/3/library/concurrent.futures.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Python Packaging User Guide",
+    "text": "Official PyPA guide to virtual environments, pyproject.toml, wheels, and package distribution.",
+    "source_name": "Python Software Foundation",
+    "source_ref": "https://packaging.python.org/en/latest/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Python Software Foundation",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: JavaScript Guide",
+    "text": "MDN official guide to JavaScript syntax, functions, closures, promises, and modules.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: JavaScript Reference",
+    "text": "MDN reference for built-in JavaScript objects, expressions, statements, and operators.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: Fetch API",
+    "text": "MDN documentation for making asynchronous HTTP requests in web applications.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: HTTP Overview",
+    "text": "MDN overview of HTTP protocol, status codes, headers, methods, and statelessness.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: HTTP Methods",
+    "text": "MDN reference for GET, POST, PUT, PATCH, DELETE, and idempotency semantics.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: HTTP Status Codes",
+    "text": "MDN reference for 2xx, 3xx, 4xx, and 5xx HTTP response status codes.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: CORS",
+    "text": "MDN documentation on Cross-Origin Resource Sharing headers and preflight requests.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "REST API",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: HTML Reference",
+    "text": "MDN documentation for semantic HTML elements, forms, and accessibility.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: CSS Reference",
+    "text": "MDN documentation for CSS selectors, Flexbox, Grid, and responsive design.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "MDN Web Docs: Web Security",
+    "text": "MDN guide to browser security, CSP, HTTPS, SameSite cookies, and XSS mitigation.",
+    "source_name": "MDN Web Docs",
+    "source_ref": "https://developer.mozilla.org/en-US/docs/Web/Security",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-2.5",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "MDN Web Docs",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI Documentation Home",
+    "text": "FastAPI official documentation covering Python REST APIs, Pydantic validation, and OpenAPI.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Python",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI: Request Body and Pydantic",
+    "text": "FastAPI guide to declaring JSON request bodies with Pydantic models and validation.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/tutorial/body/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI: Dependencies",
+    "text": "FastAPI guide to dependency injection for auth, database sessions, and shared logic.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/tutorial/dependencies/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI: Security and OAuth2",
+    "text": "FastAPI guide to OAuth2, JWT bearer tokens, and endpoint authentication.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/tutorial/security/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI: Testing with TestClient",
+    "text": "FastAPI guide to writing automated API integration tests with pytest and TestClient.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PostgreSQL Official Documentation",
+    "text": "PostgreSQL documentation portal for SQL syntax, administration, and internals.",
+    "source_name": "PostgreSQL",
+    "source_ref": "https://www.postgresql.org/docs/",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PostgreSQL License",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PostgreSQL",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PostgreSQL: SQL SELECT and Joins",
+    "text": "PostgreSQL official tutorial on relational joins, filtering, and aggregation.",
+    "source_name": "PostgreSQL",
+    "source_ref": "https://www.postgresql.org/docs/current/tutorial-join.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PostgreSQL License",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PostgreSQL",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PostgreSQL: Indexes",
+    "text": "PostgreSQL documentation on B-tree, GIN, GiST indexes, and query performance.",
+    "source_name": "PostgreSQL",
+    "source_ref": "https://www.postgresql.org/docs/current/indexes.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PostgreSQL License",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PostgreSQL",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PostgreSQL: JSON and JSONB Types",
+    "text": "PostgreSQL reference for storing and indexing semi-structured JSONB documents.",
+    "source_name": "PostgreSQL",
+    "source_ref": "https://www.postgresql.org/docs/current/datatype-json.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PostgreSQL License",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PostgreSQL",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Git Reference Manual",
+    "text": "Git official documentation covering commits, branches, merges, and remotes.",
+    "source_name": "Git SCM",
+    "source_ref": "https://git-scm.com/doc",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "GPL-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Git SCM",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Git: Branching and Merging",
+    "text": "Pro Git book chapter on branch creation, merging, and conflict resolution.",
+    "source_name": "Git SCM",
+    "source_ref": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-NC-SA-3.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Git SCM",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "TypeScript Official Handbook",
+    "text": "Official TypeScript handbook covering static types, interfaces, and generics.",
+    "source_name": "TypeScript",
+    "source_ref": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "TypeScript",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "React Official Documentation",
+    "text": "Official React documentation covering components, state, effects, and hooks.",
+    "source_name": "React",
+    "source_ref": "https://react.dev/learn",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "React",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "React",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Node.js Official Documentation",
+    "text": "Official Node.js documentation covering asynchronous runtime APIs and modules.",
+    "source_name": "Node.js",
+    "source_ref": "https://nodejs.org/en/docs",
+    "source_type": "official_documentation",
+    "domain": "software_development",
+    "skills": [
+      "Node.js",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Node.js",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Scikit-learn User Guide",
+    "text": "Scikit-learn user guide covering supervised/unsupervised learning, pipelines, and metrics.",
+    "source_name": "Scikit-learn",
+    "source_ref": "https://scikit-learn.org/stable/user_guide.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Scikit-learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Scikit-learn: Cross-Validation",
+    "text": "Scikit-learn guide to k-fold, stratified, and group-aware cross-validation without leakage.",
+    "source_name": "Scikit-learn",
+    "source_ref": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Scikit-learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Scikit-learn: Ensemble Methods",
+    "text": "Scikit-learn reference for Random Forest, Gradient Boosting, and HistGradientBoostingClassifier.",
+    "source_name": "Scikit-learn",
+    "source_ref": "https://scikit-learn.org/stable/modules/ensemble.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Scikit-learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Scikit-learn: Model Evaluation Metrics",
+    "text": "Scikit-learn reference for F1, precision, recall, ROC-AUC, and confusion matrices.",
+    "source_name": "Scikit-learn",
+    "source_ref": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Scikit-learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Scikit-learn: Pipelines and Composite Estimators",
+    "text": "Scikit-learn guide to ColumnTransformer, Pipeline, and leakage-safe preprocessing.",
+    "source_name": "Scikit-learn",
+    "source_ref": "https://scikit-learn.org/stable/modules/compose.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Scikit-learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PyTorch Official Documentation",
+    "text": "PyTorch documentation for tensors, autograd, torch.nn, and DataLoader.",
+    "source_name": "PyTorch",
+    "source_ref": "https://pytorch.org/docs/stable/index.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PyTorch",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PyTorch: torch.nn Reference",
+    "text": "PyTorch reference for neural network layers, loss functions, and activations.",
+    "source_name": "PyTorch",
+    "source_ref": "https://pytorch.org/docs/stable/nn.html",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PyTorch",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "SHAP Official Documentation",
+    "text": "SHAP documentation for TreeExplainer, additive feature attributions, and model explainability.",
+    "source_name": "SHAP",
+    "source_ref": "https://shap.readthedocs.io/en/latest/",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "SHAP",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Hugging Face Transformers Documentation",
+    "text": "Transformers library documentation for tokenizers, pretrained encoders, and inference.",
+    "source_name": "Hugging Face",
+    "source_ref": "https://huggingface.co/docs/transformers/index",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "NLP",
+      "Deep Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Hugging Face",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Sentence-Transformers Documentation",
+    "text": "Sentence-Transformers documentation for dense text embeddings and semantic similarity.",
+    "source_name": "Sentence-Transformers",
+    "source_ref": "https://www.sbert.net/",
+    "source_type": "official_documentation",
+    "domain": "ai_ml",
+    "skills": [
+      "NLP",
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Sentence-Transformers",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pandas Official User Guide",
+    "text": "Pandas user guide for DataFrame manipulation, groupby, merging, and missing data.",
+    "source_name": "Pandas",
+    "source_ref": "https://pandas.pydata.org/docs/user_guide/index.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pandas",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pandas: Working with Missing Data",
+    "text": "Pandas documentation on NaN handling, imputation, and null-safe aggregations.",
+    "source_name": "Pandas",
+    "source_ref": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pandas",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pandas: GroupBy Split-Apply-Combine",
+    "text": "Pandas guide to grouped aggregations, transformations, and filtering.",
+    "source_name": "Pandas",
+    "source_ref": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pandas",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "NumPy Official User Guide",
+    "text": "NumPy user guide covering ndarray creation, indexing, broadcasting, and vectorization.",
+    "source_name": "NumPy",
+    "source_ref": "https://numpy.org/doc/stable/user/index.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "NumPy",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "NumPy",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "NumPy: Broadcasting",
+    "text": "NumPy documentation explaining array shape alignment and vectorized arithmetic.",
+    "source_name": "NumPy",
+    "source_ref": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "NumPy",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "NumPy",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Matplotlib Official Documentation",
+    "text": "Matplotlib user guide for creating publication-quality charts and plots in Python.",
+    "source_name": "Matplotlib",
+    "source_ref": "https://matplotlib.org/stable/users/index.html",
+    "source_type": "official_documentation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "PSF-based",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Matplotlib",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Docker Official Documentation",
+    "text": "Docker documentation portal covering images, containers, volumes, and Compose.",
+    "source_name": "Docker",
+    "source_ref": "https://docs.docker.com/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Docker",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Docker: Dockerfile Reference",
+    "text": "Official Dockerfile instruction reference for reproducible container builds.",
+    "source_name": "Docker",
+    "source_ref": "https://docs.docker.com/reference/dockerfile/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Docker",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Docker Compose Documentation",
+    "text": "Official Docker Compose guide for multi-container local and CI environments.",
+    "source_name": "Docker",
+    "source_ref": "https://docs.docker.com/compose/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Docker",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kubernetes Official Documentation",
+    "text": "Kubernetes documentation covering cluster architecture, workloads, and networking.",
+    "source_name": "CNCF Kubernetes",
+    "source_ref": "https://kubernetes.io/docs/home/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "CNCF Kubernetes",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kubernetes: Pods",
+    "text": "Kubernetes documentation explaining Pod lifecycle, containers, and probes.",
+    "source_name": "CNCF Kubernetes",
+    "source_ref": "https://kubernetes.io/docs/concepts/workloads/pods/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "CNCF Kubernetes",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kubernetes: Deployments",
+    "text": "Kubernetes documentation on declarative updates, rollbacks, and ReplicaSets.",
+    "source_name": "CNCF Kubernetes",
+    "source_ref": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "CNCF Kubernetes",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kubernetes: Services and Networking",
+    "text": "Kubernetes documentation on ClusterIP, NodePort, LoadBalancer, and service discovery.",
+    "source_name": "CNCF Kubernetes",
+    "source_ref": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "CNCF Kubernetes",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Terraform Official Documentation",
+    "text": "Terraform documentation covering HCL syntax, providers, modules, and state.",
+    "source_name": "HashiCorp",
+    "source_ref": "https://developer.hashicorp.com/terraform/docs",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform",
+      "AWS"
+    ],
+    "esco_uris": [],
+    "license": "MPL-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "HashiCorp",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Terraform: State Management",
+    "text": "Terraform documentation on remote state, locking, and drift detection.",
+    "source_name": "HashiCorp",
+    "source_ref": "https://developer.hashicorp.com/terraform/language/state",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform"
+    ],
+    "esco_uris": [],
+    "license": "MPL-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "HashiCorp",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "GitHub Actions Documentation",
+    "text": "Official GitHub Actions documentation for CI/CD workflows, runners, and secrets.",
+    "source_name": "GitHub",
+    "source_ref": "https://docs.github.com/en/actions",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "CI/CD",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "GitHub",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: Azure Architecture Center",
+    "text": "Microsoft Learn official cloud architecture patterns and best practices for Azure.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/azure/architecture/",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Azure",
+      "Cloud"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: Azure Container Apps",
+    "text": "Microsoft Learn documentation for running serverless containers on Azure.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/azure/container-apps/overview",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Azure",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Ansible Official Documentation",
+    "text": "Ansible documentation covering playbooks, inventories, roles, and idempotent automation.",
+    "source_name": "Ansible",
+    "source_ref": "https://docs.ansible.com/ansible/latest/index.html",
+    "source_type": "official_documentation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Ansible",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "GPL-3.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Ansible",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "OWASP Top 10 Web Application Security Risks",
+    "text": "OWASP standard awareness document for critical web application security risks.",
+    "source_name": "OWASP",
+    "source_ref": "https://owasp.org/www-project-top-ten/",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "OWASP",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "OWASP Cheat Sheet Series",
+    "text": "OWASP concise security implementation guides for auth, SQLi, XSS, and secrets.",
+    "source_name": "OWASP",
+    "source_ref": "https://cheatsheetseries.owasp.org/",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "OWASP",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "OWASP API Security Top 10",
+    "text": "OWASP project focused on REST/GraphQL API vulnerabilities and mitigations.",
+    "source_name": "OWASP",
+    "source_ref": "https://owasp.org/API-Security/",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "OWASP",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "OWASP Application Security Verification Standard (ASVS)",
+    "text": "OWASP framework of security requirements and controls for web applications.",
+    "source_name": "OWASP",
+    "source_ref": "https://owasp.org/www-project-application-security-verification-standard/",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-SA-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "OWASP",
+      "difficulty": "advanced",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "NIST Cybersecurity Framework",
+    "text": "NIST CSF guidance on Govern, Identify, Protect, Detect, Respond, and Recover.",
+    "source_name": "NIST",
+    "source_ref": "https://www.nist.gov/cyberframework",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Public Domain (US Government)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "NIST",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "NIST National Vulnerability Database (NVD)",
+    "text": "US Government repository of standards-based vulnerability management data and CVEs.",
+    "source_name": "NIST",
+    "source_ref": "https://nvd.nist.gov/",
+    "source_type": "official_documentation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Public Domain (US Government)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "NIST",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pytest Official Documentation",
+    "text": "Pytest documentation covering test discovery, fixtures, parametrization, and plugins.",
+    "source_name": "Pytest",
+    "source_ref": "https://docs.pytest.org/en/stable/",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pytest",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pytest: Fixtures Reference",
+    "text": "Pytest guide to modular test setup, teardown, scopes, and dependency injection.",
+    "source_name": "Pytest",
+    "source_ref": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pytest",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Pytest: Parametrizing Fixtures and Tests",
+    "text": "Pytest guide to data-driven testing with @pytest.mark.parametrize.",
+    "source_name": "Pytest",
+    "source_ref": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Pytest",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Playwright Python Documentation",
+    "text": "Playwright Python guide for reliable cross-browser end-to-end UI testing.",
+    "source_name": "Microsoft Playwright",
+    "source_ref": "https://playwright.dev/python/docs/intro",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Playwright",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Playwright: Locators and Assertions",
+    "text": "Playwright guide to resilient auto-waiting locators and web-first assertions.",
+    "source_name": "Microsoft Playwright",
+    "source_ref": "https://playwright.dev/python/docs/locators",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Playwright",
+      "difficulty": "intermediate",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Selenium Official Documentation",
+    "text": "Selenium WebDriver documentation covering browser automation and Grid.",
+    "source_name": "Selenium",
+    "source_ref": "https://www.selenium.dev/documentation/",
+    "source_type": "official_documentation",
+    "domain": "qa_testing",
+    "skills": [
+      "Selenium",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Selenium",
+      "difficulty": "beginner",
+      "resource_type": "documentation",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_official",
+      "http_status": 200
+    }
+  }
+]

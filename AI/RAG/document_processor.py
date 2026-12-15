@@ -239,6 +239,11 @@ def process_documents(
             stats["excluded_unverified"] += 1
             continue
 
+        meta = doc.get("metadata")
+        if isinstance(meta, dict) and meta.get("url_verified") is False:
+            stats["excluded_unverified"] += 1
+            continue
+
         if not is_license_reusable(doc.get("license")):
             stats["excluded_license"] += 1
             continue
@@ -280,6 +285,8 @@ def process_documents(
                 "license": doc["license"],
                 "verification_status": doc["verification_status"],
             }
+            if isinstance(doc.get("metadata"), dict):
+                chunk["metadata"] = dict(doc["metadata"])
             if validate_knowledge_chunk(chunk):
                 continue
             all_chunks.append(chunk)

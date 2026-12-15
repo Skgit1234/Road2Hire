@@ -22,6 +22,7 @@ from AI.Skill_Extraction.esco_taxonomy import ESCOTaxonomy, get_esco_taxonomy
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KB_OUTPUT_DIR = PROJECT_ROOT / "Datasets" / "Knowledge_Base"
+DEFAULT_CATALOGS_DIR = Path(__file__).resolve().parent / "catalogs"
 DEFAULT_LEARNING_RESOURCES_CSV = (
     PROJECT_ROOT / "Datasets" / "Learning_Resources" / "Processed" / "Learning_Resources.csv"
 )
@@ -589,22 +590,61 @@ def _write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
             fp.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
 
 
+def _load_json_catalogs(
+    catalogs_dir: Path | None,
+) -> tuple[list[dict[str, Any]], dict[str, int], set[str]]:
+    """Load curated JSON catalogs from catalogs_dir, returning docs, file counts, and loaded filenames."""
+    if catalogs_dir is None or not catalogs_dir.is_dir():
+        return [], {}, set()
+    docs: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    loaded_names: set[str] = set()
+    for p in sorted(catalogs_dir.glob("*.json")):
+        try:
+            items = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(items, list):
+            continue
+        loaded_names.add(p.name)
+        counts[p.stem] = len(items)
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            copy_doc = dict(item)
+            if (
+                not copy_doc.get("doc_id")
+                and copy_doc.get("source_type")
+                and copy_doc.get("source_ref")
+                and copy_doc.get("title")
+            ):
+                copy_doc["doc_id"] = make_doc_id(
+                    str(copy_doc["source_type"]),
+                    str(copy_doc["source_ref"]),
+                    str(copy_doc["title"]),
+                )
+            docs.append(copy_doc)
+    return docs, counts, loaded_names
+
+
 def build_knowledge_base(
     *,
     output_dir: Path | str = DEFAULT_KB_OUTPUT_DIR,
     taxonomy: ESCOTaxonomy | None = None,
     learning_resources_csv: Path | str | None = DEFAULT_LEARNING_RESOURCES_CSV,
+    catalogs_dir: Path | str | None = DEFAULT_CATALOGS_DIR,
     include_esco: bool = True,
     max_chunk_tokens: int = DEFAULT_MAX_CHUNK_TOKENS,
     overlap_tokens: int = DEFAULT_OVERLAP_TOKENS,
     use_minilm_tokenizer: bool = True,
 ) -> dict[str, Any]:
-    """Build the Phase 11 RAG knowledge base deterministically under output_dir."""
+    """Build the Phase 11/11B RAG knowledge base deterministically under output_dir."""
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     raw_docs: list[dict[str, Any]] = []
     lr_path = Path(learning_resources_csv) if learning_resources_csv is not None else None
+    cat_path = Path(catalogs_dir) if catalogs_dir is not None else None
 
     if include_esco:
         try:
@@ -617,27 +657,48 @@ def build_knowledge_base(
     lr_docs, lr_summary = _load_learning_resource_documents(lr_path)
     raw_docs.extend(lr_docs)
 
-    for doc in CURATED_OFFICIAL_DOCS:
-        copy_doc = dict(doc)
-        copy_doc["doc_id"] = make_doc_id(copy_doc["source_type"], copy_doc["source_ref"], copy_doc["title"])
-        raw_docs.append(copy_doc)
+    catalog_docs, catalog_counts, loaded_catalog_names = _load_json_catalogs(cat_path)
+    raw_docs.extend(catalog_docs)
 
-    for doc in CURATED_CAREER_PATHWAYS:
-        copy_doc = dict(doc)
-        copy_doc["doc_id"] = make_doc_id(copy_doc["source_type"], copy_doc["source_ref"], copy_doc["title"])
-        raw_docs.append(copy_doc)
+    if "official_docs.json" not in loaded_catalog_names:
+        for doc in CURATED_OFFICIAL_DOCS:
+            copy_doc = dict(doc)
+            copy_doc["doc_id"] = make_doc_id(copy_doc["source_type"], copy_doc["source_ref"], copy_doc["title"])
+            raw_docs.append(copy_doc)
+
+    if "career_pathways.json" not in loaded_catalog_names:
+        for doc in CURATED_CAREER_PATHWAYS:
+            copy_doc = dict(doc)
+            copy_doc["doc_id"] = make_doc_id(copy_doc["source_type"], copy_doc["source_ref"], copy_doc["title"])
+            raw_docs.append(copy_doc)
+
+    # Deduplicate external HTTP URLs before processing (keeping first verified occurrence)
+    seen_urls: set[str] = set()
+    url_deduped_docs: list[dict[str, Any]] = []
+    duplicate_urls_removed = 0
+    for doc in raw_docs:
+        ref = str(doc.get("source_ref") or "").strip()
+        if ref.startswith(("https://", "http://")):
+            ref_key = ref.rstrip("/").casefold()
+            if ref_key in seen_urls:
+                duplicate_urls_removed += 1
+                continue
+            seen_urls.add(ref_key)
+        url_deduped_docs.append(doc)
 
     tokenizer = get_minilm_tokenizer(local_files_only=True) if use_minilm_tokenizer else None
     trusted_docs, chunks, proc_stats = process_documents(
-        raw_docs,
+        url_deduped_docs,
         max_tokens=max_chunk_tokens,
         overlap_tokens=overlap_tokens,
         tokenizer=tokenizer,
     )
+    proc_stats["duplicate_urls_removed"] = duplicate_urls_removed
 
     domain_dist = dict(sorted(Counter(d["domain"] for d in trusted_docs).items()))
     source_type_dist = dict(sorted(Counter(d["source_type"] for d in trusted_docs).items()))
     chunk_domain_dist = dict(sorted(Counter(c["domain"] for c in chunks).items()))
+    chunk_source_type_dist = dict(sorted(Counter(c["source_type"] for c in chunks).items()))
 
     docs_path = out_dir / "documents.jsonl"
     chunks_path = out_dir / "chunks.jsonl"
@@ -667,17 +728,9 @@ def build_knowledge_base(
                 "excluded_unverified_rows": lr_summary["unverified_rows"],
             },
             {
-                "source_name": "Curated Official Technical Documentation",
-                "source_type": "official_documentation",
-                "count": len(CURATED_OFFICIAL_DOCS),
-                "verification_status": "verified",
-            },
-            {
-                "source_name": "Road2Hire Career Pathways (ESCO-Derived)",
-                "source_type": "career_pathway",
-                "count": len(CURATED_CAREER_PATHWAYS),
-                "license": ROAD2HIRE_PATHWAY_LICENSE,
-                "verification_status": "verified",
+                "source_name": "Curated Phase 11B JSON Catalogs",
+                "catalogs_dir": str(cat_path) if cat_path else None,
+                "catalog_record_counts": catalog_counts,
             },
         ],
     }
@@ -690,9 +743,11 @@ def build_knowledge_base(
         "schema_version": RAG_KB_SCHEMA_VERSION,
         "processing": proc_stats,
         "learning_resources_csv": lr_summary,
+        "catalog_input_counts": catalog_counts,
         "documents_by_domain": domain_dist,
         "documents_by_source_type": source_type_dist,
         "chunks_by_domain": chunk_domain_dist,
+        "chunks_by_source_type": chunk_source_type_dist,
         "max_chunk_tokens": max_chunk_tokens,
         "overlap_tokens": overlap_tokens,
         "tokenizer_used": DEFAULT_MINILM_MODEL_NAME if tokenizer is not None else "wordpiece_approx_fallback",
@@ -704,7 +759,7 @@ def build_knowledge_base(
 
     metadata = {
         "schema_version": RAG_KB_SCHEMA_VERSION,
-        "kb_version": "1.0.0",
+        "kb_version": "1.1.0",
         "files": {
             "documents.jsonl": {"sha256": _sha256_file(docs_path), "record_count": len(trusted_docs)},
             "chunks.jsonl": {"sha256": _sha256_file(chunks_path), "record_count": len(chunks)},

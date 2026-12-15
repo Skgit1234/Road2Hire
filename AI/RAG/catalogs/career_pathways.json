@@ -1,0 +1,674 @@
+[
+  {
+    "title": "Career Pathway (Beginner Foundations): Software Engineering",
+    "text": "Entry pathway for Software Engineering: master core fundamentals (Python, SQL, Git), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/software_development/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): Software Engineering",
+    "text": "Intermediate pathway for Software Engineering: combine Python, SQL, Git, FastAPI with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/software_development/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): Software Engineering",
+    "text": "Advanced pathway for Software Engineering: design scalable, observable, and secure systems using Python, SQL, Git, FastAPI, PostgreSQL, Docker, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/software_development/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): Software Engineering",
+    "text": "Transition pathway into Software Engineering from adjacent technical roles: bridge core skill gaps (Python, SQL, Git, FastAPI) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/software_development/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Beginner Foundations): AI & Machine Learning",
+    "text": "Entry pathway for AI & Machine Learning: master core fundamentals (Python, Scikit-learn, PyTorch), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/ai_ml/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): AI & Machine Learning",
+    "text": "Intermediate pathway for AI & Machine Learning: combine Python, Scikit-learn, PyTorch, Machine Learning with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/ai_ml/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): AI & Machine Learning",
+    "text": "Advanced pathway for AI & Machine Learning: design scalable, observable, and secure systems using Python, Scikit-learn, PyTorch, Machine Learning, Deep Learning, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/ai_ml/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): AI & Machine Learning",
+    "text": "Transition pathway into AI & Machine Learning from adjacent technical roles: bridge core skill gaps (Python, Scikit-learn, PyTorch, Machine Learning) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/ai_ml/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "PyTorch",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Beginner Foundations): Data Science & Analytics",
+    "text": "Entry pathway for Data Science & Analytics: master core fundamentals (SQL, Python, Pandas), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/data_science_analytics/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): Data Science & Analytics",
+    "text": "Intermediate pathway for Data Science & Analytics: combine SQL, Python, Pandas, NumPy with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/data_science_analytics/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): Data Science & Analytics",
+    "text": "Advanced pathway for Data Science & Analytics: design scalable, observable, and secure systems using SQL, Python, Pandas, NumPy, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/data_science_analytics/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): Data Science & Analytics",
+    "text": "Transition pathway into Data Science & Analytics from adjacent technical roles: bridge core skill gaps (SQL, Python, Pandas, NumPy) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/data_science_analytics/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Beginner Foundations): Cloud & DevOps Engineering",
+    "text": "Entry pathway for Cloud & DevOps Engineering: master core fundamentals (Linux, Git, Docker), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cloud_devops/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "Git",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): Cloud & DevOps Engineering",
+    "text": "Intermediate pathway for Cloud & DevOps Engineering: combine Linux, Git, Docker, Kubernetes with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cloud_devops/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "Git",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): Cloud & DevOps Engineering",
+    "text": "Advanced pathway for Cloud & DevOps Engineering: design scalable, observable, and secure systems using Linux, Git, Docker, Kubernetes, Terraform, CI/CD, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cloud_devops/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "Git",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): Cloud & DevOps Engineering",
+    "text": "Transition pathway into Cloud & DevOps Engineering from adjacent technical roles: bridge core skill gaps (Linux, Git, Docker, Kubernetes) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cloud_devops/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "Git",
+      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Beginner Foundations): Cybersecurity Engineering",
+    "text": "Entry pathway for Cybersecurity Engineering: master core fundamentals (Cybersecurity, Linux, SQL), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cybersecurity/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Linux",
+      "SQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): Cybersecurity Engineering",
+    "text": "Intermediate pathway for Cybersecurity Engineering: combine Cybersecurity, Linux, SQL, Python with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cybersecurity/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Linux",
+      "SQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): Cybersecurity Engineering",
+    "text": "Advanced pathway for Cybersecurity Engineering: design scalable, observable, and secure systems using Cybersecurity, Linux, SQL, Python, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cybersecurity/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Linux",
+      "SQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): Cybersecurity Engineering",
+    "text": "Transition pathway into Cybersecurity Engineering from adjacent technical roles: bridge core skill gaps (Cybersecurity, Linux, SQL, Python) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/cybersecurity/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Linux",
+      "SQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Beginner Foundations): QA & Test Automation",
+    "text": "Entry pathway for QA & Test Automation: master core fundamentals (Pytest, Playwright, Selenium), build small verified scripts/exercises, and practice version control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/qa_testing/beginner_foundations",
+    "source_type": "career_pathway",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright",
+      "Selenium",
+      "Python",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Intermediate Production Skills): QA & Test Automation",
+    "text": "Intermediate pathway for QA & Test Automation: combine Pytest, Playwright, Selenium, Python with automated testing, structured error handling, and reproducible workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/qa_testing/intermediate_production_skills",
+    "source_type": "career_pathway",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright",
+      "Selenium",
+      "Python",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Advanced Architecture & Reliability): QA & Test Automation",
+    "text": "Advanced pathway for QA & Test Automation: design scalable, observable, and secure systems using Pytest, Playwright, Selenium, Python, CI/CD, performance profiling, and trade-off analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/qa_testing/advanced_architecture_&_reliability",
+    "source_type": "career_pathway",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright",
+      "Selenium",
+      "Python",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Career Pathway (Career Transition Roadmap): QA & Test Automation",
+    "text": "Transition pathway into QA & Test Automation from adjacent technical roles: bridge core skill gaps (Pytest, Playwright, Selenium, Python) through targeted projects rather than passive tutorials.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://pathways/qa_testing/career_transition_roadmap",
+    "source_type": "career_pathway",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright",
+      "Selenium",
+      "Python",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "pathway",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  }
+]
