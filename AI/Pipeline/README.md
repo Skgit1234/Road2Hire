@@ -159,3 +159,25 @@ python -m AI.Pipeline.cli Tests/AI/sample_resume.pdf --interactive
 # Specify custom output directory and format
 python -m AI.Pipeline.cli Tests/AI/sample_resume.pdf --occupation "software developer" --output-dir "MyReports" --format markdown
 ```
+
+---
+
+## 5. Phase 10: Job-Specific Pipeline (`analyze_resume_for_job`)
+
+Alongside `process_resume()` (occupation-based), `AI.Pipeline` exposes the job-specific interface:
+
+```python
+from AI.Pipeline import analyze_resume_for_job
+
+result = analyze_resume_for_job(
+    resume_input="path/to/resume.pdf",
+    job_description="Senior Backend Engineer\nRequired: Python, SQL...\nPreferred: Docker.",
+    enable_experimental_readiness=False,  # Disabled by default; explicit opt-in required
+)
+```
+
+### Key Contract Guarantees
+- **Model governance:** `enable_experimental_readiness=False` by default. Experimental `HistGradientBoostingClassifier` (`AI/Readiness_Model/saved_models/v2_phase8_experimental/`) is never activated automatically and never substitutes the legacy occupation model.
+- **Graceful degradation:** Skill matching, knowledge graph visualization data (`knowledge_graph`), and personalized job-specific learning roadmaps (`learning_roadmap`) are returned even when ML prediction is disabled, abstained (`should_abstain=True`), or missing local `model.joblib`.
+- **Error handling:** Invalid/missing/non-PDF/empty resumes raise `ResumeValidationError`; empty/invalid job descriptions return `{"status": "error", "error": {"error_code": "INVALID_JOB_DESCRIPTION", ...}}`.
+- **Frontend display rules:** Never display `class_probabilities` as hiring probabilities; surface `warnings`, `limitations`, and `readiness_prediction.abstention_reasons` whenever `should_abstain=True`.
