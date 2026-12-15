@@ -108,6 +108,7 @@ def test_missing_information_distinct_from_genuine_zero() -> None:
     assert res["features"]["optional_skill_coverage"] is None
     assert res["features"]["certification_match"] is None
     assert res["features"]["ood_distance_feature"] is None
+    assert not any("Phase 7" in w for w in res.get("extraction_warnings", []))
     assert res["missing_feature_flags"]["experience_years"] is True
 
     # Genuine 0.0 experience and empty certifications list -> 0.0, not None

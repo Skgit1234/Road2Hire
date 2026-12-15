@@ -286,3 +286,74 @@ def test_single_paragraph_inline_headings_years_and_degree_phrases(stub_env) -> 
     assert res["education_requirements"]["minimum_level"] == "Master's"
     assert {"Python", "SQL"} <= {s["normalized_name"] for s in res["required_skills"]}
     assert "Docker" in {s["normalized_name"] for s in res["preferred_skills"]}
+
+
+def test_concatenated_headings_title_skills_seniority_and_roadmap_capstone(stub_env) -> None:
+    from AI.Job_Matching import match_resume_to_job
+    from AI.Pipeline.roadmap_generator import RoadmapGenerator
+
+    tax, matcher = stub_env
+    jd = (
+        "Job Title: Senior DevOps Engineer"
+        "Responsibilities:Analyze cloud infrastructure and manage Kubernetes clusters."
+        "Qualifications:Experience with Docker, Kubernetes, AWS, Python and SQL."
+        "Preferred Qualifications:Experience with Go or CustomInternalFramework."
+    )
+    res = parse_job_description(jd, job_id="jd_concat", taxonomy=tax, matcher=matcher)
+    assert validate_jd_output(res) == []
+    assert res["job_title"] == "Senior DevOps Engineer"
+    assert res["domain"] == "cloud_devops"
+    assert res["seniority"] == "senior"
+    assert res["responsibilities"] == ["Analyze cloud infrastructure and manage Kubernetes clusters."]
+
+    req_names = {s["normalized_name"] for s in res["required_skills"]}
+    pref_names = {s["normalized_name"] for s in res["preferred_skills"]}
+    assert {"Docker", "Kubernetes", "AWS", "Python", "SQL"} <= req_names
+    assert {"Go", "CustomInternalFramework"} <= pref_names
+
+    # Verify clean job_title propagates into the learning roadmap capstone (not the full JD)
+    cand = {"candidate_id": "c_concat", "skills": [{"skill": "Python"}]}
+    match = match_resume_to_job(cand, res, matcher=None)
+    roadmap = RoadmapGenerator().generate_job_roadmap(match, res)
+    assert roadmap["job_title"] == "Senior DevOps Engineer"
+    capstone_stage = roadmap["stages"][-1]
+    assert "Senior DevOps Engineer" in capstone_stage["title"]
+    assert "Responsibilities:" not in capstone_stage["title"]
+
+
+def test_poorly_formatted_jd_no_spaces_after_colons_or_commas(stub_env) -> None:
+    tax, matcher = stub_env
+    jd = (
+        "Backend Python Developer"
+        "Required Skills:Python,SQL,FastAPI"
+        "Preferred Skills:Docker,AWS"
+        "Education:Bachelor's degree in Computer Science"
+    )
+    res = parse_job_description(jd, job_id="jd_poor", taxonomy=tax, matcher=matcher)
+    assert validate_jd_output(res) == []
+    assert res["job_title"] == "Backend Python Developer"
+    assert {"Python", "SQL", "FastAPI"} <= {s["normalized_name"] for s in res["required_skills"]}
+    assert {"Docker", "AWS"} <= {s["normalized_name"] for s in res["preferred_skills"]}
+    assert res["education_requirements"]["minimum_level"] == "Bachelor's"
+
+
+def test_normal_multiline_jd_preserves_title_seniority_and_classification(stub_env) -> None:
+    tax, matcher = stub_env
+    jd = """
+    Title: Mid-Level Software Engineer
+
+    Responsibilities:
+    - Build REST APIs in Python and FastAPI.
+
+    Qualifications:
+    - 3+ years of experience with Python and SQL.
+
+    Nice to have:
+    - Docker and Kubernetes.
+    """
+    res = parse_job_description(jd, job_id="jd_multiline", taxonomy=tax, matcher=matcher)
+    assert validate_jd_output(res) == []
+    assert res["job_title"] == "Mid-Level Software Engineer"
+    assert res["seniority"] == "mid"
+    assert {"Python", "SQL"} <= {s["normalized_name"] for s in res["required_skills"]}
+    assert {"Docker", "Kubernetes"} <= {s["normalized_name"] for s in res["preferred_skills"]}
