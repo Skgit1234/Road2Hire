@@ -296,9 +296,9 @@ def extract_job_readiness_features(
         )
         cert_match = round(matched_certs / len(jd_certs), 4)
 
-    # OOD distance is computed only after Phase 7 fits training centroid
+    # ood_distance_feature remains null in the 20-feature schema; Phase 9 OOD detection
+    # runs separately via JobSpecificOODDetector (reported under `ood_diagnostics`).
     ood_distance: float | None = None
-    warnings.append("ood_distance_feature is null until Phase 7 fits training-split centroid.")
 
     features: dict[str, float | int | None] = {
         "essential_skill_coverage": round(float(req_cov), 4) if req_cov is not None else None,

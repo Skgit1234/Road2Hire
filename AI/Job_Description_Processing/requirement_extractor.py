@@ -145,7 +145,15 @@ def _infer_title(text: str, explicit_title: str | None) -> str | None:
         m = re.match(r"^(?:job\s+title|title|role|position)\s*:\s*(.+)$", line, re.IGNORECASE)
         if m:
             return m.group(1).strip()
-        if len(line) <= 80 and not line.endswith(".") and not _REQUIRED_HEADING_RE.match(line):
+        if (
+            len(line) <= 80
+            and not line.endswith(".")
+            and not _REQUIRED_HEADING_RE.match(line)
+            and not _PREFERRED_HEADING_RE.match(line)
+            and not _RESP_HEADING_RE.match(line)
+            and not _EDU_HEADING_RE.match(line)
+            and not _CERT_HEADING_RE.match(line)
+        ):
             return line
         break
     return None
@@ -257,20 +265,60 @@ def _classify_segment(segment: str, section_context: str) -> str:
     return "unclassified"
 
 
+_HEADING_NAMES_PATTERN = (
+    r"(?:job\s+title|title|role|position|"
+    r"job\s+summary|summary|role\s+overview|overview|about\s+the\s+role|about\s+us|"
+    r"key\s+responsibilities|responsibilities|duties|what\s+you['’]?ll\s+do|your\s+role|day[\s-]to[\s-]day|"
+    r"required\s+qualifications|required\s+skills|required\s+experience|required|"
+    r"requirements|minimum\s+qualifications|basic\s+qualifications|"
+    r"essential\s+skills|essential\s+requirements|essential|must[\s-]have|what\s+you\s+bring|qualifications|"
+    r"preferred\s+qualifications|preferred\s+skills|preferred\s+experience|preferred|"
+    r"nice[\s-]to[\s-]have|bonus\s+skills|bonus\s+points|bonus|desirable\s+skills|desirable|optional\s+skills|optional|"
+    r"education|academic\s+requirements|certifications?|licenses?)"
+)
+
+_WHITESPACE_HEADING_NAMES_PATTERN = (
+    r"(?:job\s+summary|role\s+overview|about\s+the\s+role|about\s+us|"
+    r"key\s+responsibilities|responsibilities|what\s+you['’]?ll\s+do|your\s+role|day[\s-]to[\s-]day|"
+    r"required\s+qualifications|required\s+skills|required\s+experience|required|"
+    r"requirements|minimum\s+qualifications|basic\s+qualifications|"
+    r"essential\s+skills|essential\s+requirements|must[\s-]have|what\s+you\s+bring|qualifications|"
+    r"preferred\s+qualifications|preferred\s+skills|preferred\s+experience|preferred|"
+    r"nice[\s-]to[\s-]have|bonus\s+skills|bonus\s+points|desirable\s+skills|optional\s+skills|"
+    r"education|academic\s+requirements|certifications?|licenses?)"
+)
+
 _INLINE_HEADING_BREAK_RE = re.compile(
-    r"\s+(?=(?:required(?:\s+qualifications|\s+skills|\s+experience)?|"
-    r"must[\s-]have|minimum\s+qualifications|essential(?:\s+skills|\s+requirements)?|"
-    r"preferred(?:\s+qualifications|\s+skills)?|nice[\s-]to[\s-]have|"
-    r"key\s+responsibilities|responsibilities|qualifications|certifications?)\s*:)",
+    rf"(?:(?<!experience)(?<!preferred)(?<!required)(?<!minimum)(?<!basic)(?<!key)[ \t]+(?={_WHITESPACE_HEADING_NAMES_PATTERN}\s*:)"
+    rf"|(?:(?<=[.;,!?)\]])|(?<=[a-z0-9])(?=[A-Z]))(?={_HEADING_NAMES_PATTERN}\s*:))",
     re.IGNORECASE,
 )
+
+_INLINE_TITLE_PREFIX_RE = re.compile(r"^(?:job\s+title|title|role|position)\s*:\s*(.+)$", re.IGNORECASE)
+_INLINE_SUMMARY_PREFIX_RE = re.compile(
+    r"^(?:job\s+summary|summary|role\s+overview|overview|about\s+the\s+role|about\s+us)\s*:\s*(.+)$",
+    re.IGNORECASE,
+)
+_INLINE_RESP_PREFIX_RE = re.compile(
+    r"^(?:key\s+responsibilities|responsibilities|duties|what\s+you['’]?ll\s+do|your\s+role|day[\s-]to[\s-]day)\s*:\s*(.+)$",
+    re.IGNORECASE,
+)
+_INLINE_EDU_PREFIX_RE = re.compile(r"^(?:education|academic\s+requirements)\s*:\s*(.+)$", re.IGNORECASE)
+_INLINE_CERT_PREFIX_RE = re.compile(r"^(?:certifications?|licenses?)\s*:\s*(.+)$", re.IGNORECASE)
+
+
+def _normalize_jd_text(text: str) -> str:
+    """Normalize line endings, whitespace, and concatenated section headings."""
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    normalized = normalized.replace("\u00a0", " ").replace("\u200b", "")
+    return _INLINE_HEADING_BREAK_RE.sub("\n", normalized)
 
 
 def _split_segments(text: str) -> list[tuple[str, str]]:
     """Return list of (segment_text, section_context)."""
     segments: list[tuple[str, str]] = []
     section_ctx = "unclassified"
-    normalized_text = _INLINE_HEADING_BREAK_RE.sub("\n", text)
+    normalized_text = _normalize_jd_text(text)
     for raw_line in normalized_text.splitlines():
         line = raw_line.strip()
         if not line:
@@ -292,24 +340,51 @@ def _split_segments(text: str) -> list[tuple[str, str]]:
             section_ctx = "certifications"
             continue
 
-        # Handle inline section prefixes like "Required: Python, SQL" or "Nice to have: Docker"
+        # Handle inline section prefixes like "Required: Python, SQL", "Qualifications:Experience...", etc.
         inline_ctx = section_ctx
         m_req = re.match(
-            r"^(?:required(?:\s+skills|\s+qualifications|\s+experience)?|must[\s-]have|minimum\s+qualifications|qualifications|essential(?:\s+skills)?)\s*:\s*(.+)$",
+            r"^(?:required(?:\s+skills|\s+qualifications|\s+experience)?|must[\s-]have|minimum\s+qualifications|basic\s+qualifications|qualifications|requirements|essential(?:\s+skills|\s+requirements)?|what\s+you\s+bring)\s*:\s*(.+)$",
             cleaned_heading,
             re.IGNORECASE,
         )
         m_pref = re.match(
-            r"^(?:preferred(?:\s+skills|\s+qualifications)?|nice[\s-]to[\s-]have|bonus(?:\s+skills)?)\s*:\s*(.+)$",
+            r"^(?:preferred(?:\s+skills|\s+qualifications|\s+experience)?|nice[\s-]to[\s-]have|bonus(?:\s+skills|\s+points)?|desirable(?:\s+skills)?|optional(?:\s+skills)?)\s*:\s*(.+)$",
             cleaned_heading,
             re.IGNORECASE,
         )
+        m_resp = _INLINE_RESP_PREFIX_RE.match(cleaned_heading)
+        m_edu = _INLINE_EDU_PREFIX_RE.match(cleaned_heading)
+        m_cert = _INLINE_CERT_PREFIX_RE.match(cleaned_heading)
+        m_sum = _INLINE_SUMMARY_PREFIX_RE.match(cleaned_heading)
+        m_title = _INLINE_TITLE_PREFIX_RE.match(cleaned_heading)
+
         if m_req:
             inline_ctx = "required"
+            section_ctx = "required"
             cleaned_heading = m_req.group(1).strip()
         elif m_pref:
             inline_ctx = "preferred"
+            section_ctx = "preferred"
             cleaned_heading = m_pref.group(1).strip()
+        elif m_resp:
+            inline_ctx = "responsibilities"
+            section_ctx = "responsibilities"
+            cleaned_heading = m_resp.group(1).strip()
+        elif m_edu:
+            inline_ctx = "education"
+            section_ctx = "education"
+            cleaned_heading = m_edu.group(1).strip()
+        elif m_cert:
+            inline_ctx = "certifications"
+            section_ctx = "certifications"
+            cleaned_heading = m_cert.group(1).strip()
+        elif m_sum:
+            inline_ctx = "unclassified"
+            section_ctx = "unclassified"
+            cleaned_heading = m_sum.group(1).strip()
+        elif m_title:
+            inline_ctx = "unclassified"
+            cleaned_heading = m_title.group(1).strip()
 
         # Split long paragraphs into sentences while preserving bullet lines intact
         if line.startswith(("•", "-", "*")):
@@ -359,16 +434,17 @@ def extract_job_requirements(
     resolved_tax = taxonomy if taxonomy is not None else get_esco_taxonomy()
     resolved_matcher = matcher if matcher is not None else _build_jd_matcher(resolved_tax)
 
-    inferred_title = _infer_title(job_description, job_title)
+    normalized_jd = _normalize_jd_text(job_description)
+    inferred_title = _infer_title(normalized_jd, job_title)
     out = build_empty_jd_output(
         job_id=job_id,
         job_title=inferred_title,
         extraction_status="completed",
     )
-    out["domain"] = _infer_domain(inferred_title, job_description)
-    out["seniority"] = _infer_seniority(inferred_title, job_description)
+    out["domain"] = _infer_domain(inferred_title, normalized_jd)
+    out["seniority"] = _infer_seniority(inferred_title, normalized_jd)
 
-    segments = _split_segments(job_description)
+    segments = _split_segments(normalized_jd)
     skill_records: dict[str, dict[str, Any]] = {}
     alt_groups: list[dict[str, Any]] = []
     alt_skill_names: set[str] = set()
