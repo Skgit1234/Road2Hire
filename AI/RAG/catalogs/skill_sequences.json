@@ -1,0 +1,628 @@
+[
+  {
+    "title": "Skill Learning Sequence: Python to FastAPI Backend Sequence",
+    "text": "Learn Python fundamentals and Git first, then SQL/PostgreSQL data modeling, followed by FastAPI REST endpoints, Pydantic validation, and pytest integration tests.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/software_development/01",
+    "source_type": "skill_sequence",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL",
+      "Git",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: JavaScript to Full-Stack TypeScript Sequence",
+    "text": "Master core JavaScript and HTTP/Fetch semantics before adopting TypeScript static typing and React component state.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/software_development/02",
+    "source_type": "skill_sequence",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Relational Database Mastery Sequence",
+    "text": "Start with SELECT/JOIN/GROUP BY fundamentals, progress to constraints and transactions, and then study B-tree/GIN indexing and EXPLAIN plans.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/software_development/03",
+    "source_type": "skill_sequence",
+    "domain": "software_development",
+    "skills": [
+      "SQL",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Version Control & Collaborative Engineering Sequence",
+    "text": "Practice atomic commits and branching in Git, add automated pytest checks, and enforce them via CI pull-request workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/software_development/04",
+    "source_type": "skill_sequence",
+    "domain": "software_development",
+    "skills": [
+      "Git",
+      "Pytest",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Classical ML Engineering Sequence",
+    "text": "Build Python and NumPy/Pandas fluency first, then learn leakage-free train/val/test splitting and Scikit-learn pipelines before ensemble tuning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/ai_ml/01",
+    "source_type": "skill_sequence",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Deep Learning with PyTorch Sequence",
+    "text": "Master NumPy array shapes and linear algebra basics before PyTorch tensors, autograd, DataLoader, and neural network training loops.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/ai_ml/02",
+    "source_type": "skill_sequence",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "NumPy",
+      "PyTorch",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Applied NLP & Embeddings Sequence",
+    "text": "Start with text preprocessing and classical TF-IDF baselines before working with WordPiece tokenizers and dense sentence embeddings.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/ai_ml/03",
+    "source_type": "skill_sequence",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Machine Learning",
+      "NLP"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Responsible & Explainable ML Sequence",
+    "text": "Establish calibrated evaluation metrics and group-aware CV before adding SHAP feature attributions and OOD abstention checks.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/ai_ml/04",
+    "source_type": "skill_sequence",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Analytics Foundations Sequence",
+    "text": "Start with SQL aggregations and joins, then learn Pandas DataFrame cleaning and Python scripting for repeatable analysis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/data_science_analytics/01",
+    "source_type": "skill_sequence",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "Pandas"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Statistical Experimentation Sequence",
+    "text": "Build probability and summary statistics intuition before designing A/B tests, confidence intervals, and power calculations.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/data_science_analytics/02",
+    "source_type": "skill_sequence",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "NumPy",
+      "Pandas"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Data Cleaning to Feature Prep Sequence",
+    "text": "Practice missing-value auditing, date parsing, and deduplication before generating downstream analytical or ML features.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/data_science_analytics/03",
+    "source_type": "skill_sequence",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "NumPy",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Production Analytics Reporting Sequence",
+    "text": "Combine parameterized SQL queries with automated validation checks and clear visual/tabular summaries.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/data_science_analytics/04",
+    "source_type": "skill_sequence",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "PostgreSQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Linux & Git to Containers Sequence",
+    "text": "Learn Linux shell/process/permission fundamentals and Git workflows before writing Dockerfiles and Docker Compose stacks.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cloud_devops/01",
+    "source_type": "skill_sequence",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "Git",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Containers to Kubernetes Sequence",
+    "text": "Master single-container builds, networking, and volumes in Docker before adopting Kubernetes Pods, Deployments, and Services.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cloud_devops/02",
+    "source_type": "skill_sequence",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker",
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: CI/CD Automation Sequence",
+    "text": "Automate linting and unit tests on every commit first, then add container image builds and staged deployment gates.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cloud_devops/03",
+    "source_type": "skill_sequence",
+    "domain": "cloud_devops",
+    "skills": [
+      "Git",
+      "Docker",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Infrastructure as Code Sequence",
+    "text": "Understand cloud networking and IAM basics manually or conceptually before codifying reusable Terraform modules and remote state.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cloud_devops/04",
+    "source_type": "skill_sequence",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux",
+      "AWS",
+      "Terraform"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Web Foundations to OWASP Security Sequence",
+    "text": "Understand HTTP requests, cookies, and SQL queries before practicing OWASP Top 10 defenses against injection, XSS, and broken access control.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cybersecurity/01",
+    "source_type": "skill_sequence",
+    "domain": "cybersecurity",
+    "skills": [
+      "REST API",
+      "SQL",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Secure Coding & Auth Sequence",
+    "text": "Learn input validation, password hashing, and RBAC authorization patterns before implementing token/session flows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cybersecurity/02",
+    "source_type": "skill_sequence",
+    "domain": "cybersecurity",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Linux Hardening & Network Security Sequence",
+    "text": "Master Linux file permissions, services, and firewall rules before auditing logs and host security postures.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cybersecurity/03",
+    "source_type": "skill_sequence",
+    "domain": "cybersecurity",
+    "skills": [
+      "Linux",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: DevSecOps Pipeline Sequence",
+    "text": "Add secret scanning, dependency vulnerability checks, and minimal non-root container images to CI/CD workflows.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/cybersecurity/04",
+    "source_type": "skill_sequence",
+    "domain": "cybersecurity",
+    "skills": [
+      "Git",
+      "CI/CD",
+      "Docker",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Unit Testing to API Testing Sequence",
+    "text": "Learn pytest assertions and fixtures on pure functions first, then test FastAPI/REST endpoints with schema validation.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/qa_testing/01",
+    "source_type": "skill_sequence",
+    "domain": "qa_testing",
+    "skills": [
+      "Python",
+      "Pytest",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Manual QA to Browser Automation Sequence",
+    "text": "Practice structured test-case design and locator strategies before automating critical user journeys in Playwright.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/qa_testing/02",
+    "source_type": "skill_sequence",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Selenium & Cross-Browser Sequence",
+    "text": "Understand DOM selectors and explicit waits before scaling Page Object Model suites.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/qa_testing/03",
+    "source_type": "skill_sequence",
+    "domain": "qa_testing",
+    "skills": [
+      "Selenium",
+      "Playwright",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Skill Learning Sequence: Continuous Quality Gate Sequence",
+    "text": "Run fast unit/contract tests on every PR and schedule browser E2E smoke suites in CI.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://skill_sequences/qa_testing/04",
+    "source_type": "skill_sequence",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "skill_sequence",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  }
+]

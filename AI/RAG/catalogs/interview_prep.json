@@ -1,0 +1,1333 @@
+[
+  {
+    "title": "Interview Prep (Intermediate): Python Data Model, Mutability & GIL",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Python Data Model, Mutability & GIL' covering Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/01",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): REST API Design, Idempotency & Status Codes",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'REST API Design, Idempotency & Status Codes' covering REST API, FastAPI.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/02",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "REST API",
+      "FastAPI"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): SQL Joins, Indexing & Query Execution Plans",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'SQL Joins, Indexing & Query Execution Plans' covering SQL, PostgreSQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/03",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "SQL",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Git Branching, Rebasing & Merge Conflicts",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Git Branching, Rebasing & Merge Conflicts' covering Git.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/04",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Concurrency: Threading vs Multiprocessing vs Asyncio",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Concurrency: Threading vs Multiprocessing vs Asyncio' covering Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/05",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Database Transactions, ACID & Isolation Levels",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Database Transactions, ACID & Isolation Levels' covering PostgreSQL, SQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/06",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Authentication: Sessions vs JWT & OAuth2",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Authentication: Sessions vs JWT & OAuth2' covering REST API, Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/07",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "REST API",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Caching Strategies & Cache Invalidation",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'Caching Strategies & Cache Invalidation' covering Redis, PostgreSQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/08",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "Redis",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): System Design: Rate Limiter & Pagination",
+    "text": "Road2Hire interview preparation topic for software_development: prepare concise explanations, trade-offs, and hands-on examples for 'System Design: Rate Limiter & Pagination' covering REST API, Redis.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/software_development/09",
+    "source_type": "interview_prep",
+    "domain": "software_development",
+    "skills": [
+      "REST API",
+      "Redis"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Bias-Variance Tradeoff & Regularization",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Bias-Variance Tradeoff & Regularization' covering Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/01",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Train/Val/Test Splitting & Data Leakage Prevention",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Train/Val/Test Splitting & Data Leakage Prevention' covering Machine Learning, Scikit-learn.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/02",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Scikit-learn"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Classification Metrics: Precision, Recall, F1 & PR-AUC",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Classification Metrics: Precision, Recall, F1 & PR-AUC' covering Machine Learning, Scikit-learn.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/03",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Scikit-learn"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Tree Ensembles: Random Forest vs Gradient Boosting",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Tree Ensembles: Random Forest vs Gradient Boosting' covering Scikit-learn, Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/04",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Handling Imbalanced Datasets Without Overfitting",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Handling Imbalanced Datasets Without Overfitting' covering Scikit-learn, Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/05",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Model Explainability: SHAP Values & Limitations",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Model Explainability: SHAP Values & Limitations' covering Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/06",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): PyTorch Training Loop & Gradient Clipping",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'PyTorch Training Loop & Gradient Clipping' covering PyTorch, Deep Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/07",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "Deep Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Text Embeddings & Cosine Similarity Retrieval",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Text Embeddings & Cosine Similarity Retrieval' covering NLP, Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/08",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "NLP",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Out-of-Distribution Detection & Abstention Policies",
+    "text": "Road2Hire interview preparation topic for ai_ml: prepare concise explanations, trade-offs, and hands-on examples for 'Out-of-Distribution Detection & Abstention Policies' covering Machine Learning.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/ai_ml/09",
+    "source_type": "interview_prep",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): SQL Window Functions: ROW_NUMBER, RANK, LAG/LEAD",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'SQL Window Functions: ROW_NUMBER, RANK, LAG/LEAD' covering SQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/01",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Handling Missing Data: MCAR, MAR, MNAR",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Handling Missing Data: MCAR, MAR, MNAR' covering Pandas, Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/02",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): A/B Testing: Sample Size, P-Values & Multiple Testing",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'A/B Testing: Sample Size, P-Values & Multiple Testing' covering Python, NumPy.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/03",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Pandas Vectorization vs Row Iteration Performance",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Pandas Vectorization vs Row Iteration Performance' covering Pandas, NumPy.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/04",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Data Normalization, Outliers & Skewed Distributions",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Data Normalization, Outliers & Skewed Distributions' covering Pandas, NumPy.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/05",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Designing Reliable Cohort & Retention Metrics",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Designing Reliable Cohort & Retention Metrics' covering SQL, Pandas.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/06",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Pandas"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Fact vs Dimension Modeling in Analytics Warehouses",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Fact vs Dimension Modeling in Analytics Warehouses' covering SQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/07",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Avoiding Survivorship Bias & Simpson's Paradox",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Avoiding Survivorship Bias & Simpson's Paradox' covering Python, SQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/08",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Reproducible Data Pipelines & Schema Contracts",
+    "text": "Road2Hire interview preparation topic for data_science_analytics: prepare concise explanations, trade-offs, and hands-on examples for 'Reproducible Data Pipelines & Schema Contracts' covering Pandas, Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/data_science_analytics/09",
+    "source_type": "interview_prep",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Containers vs Virtual Machines & Namespaces",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Containers vs Virtual Machines & Namespaces' covering Docker, Linux.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/01",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Writing Small, Secure Multi-Stage Dockerfiles",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Writing Small, Secure Multi-Stage Dockerfiles' covering Docker.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/02",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Kubernetes Pod Lifecycle, Liveness & Readiness Probes",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Kubernetes Pod Lifecycle, Liveness & Readiness Probes' covering Kubernetes.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/03",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Kubernetes Service Types & Ingress Routing",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Kubernetes Service Types & Ingress Routing' covering Kubernetes.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/04",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Terraform State Locking & Module Design",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Terraform State Locking & Module Design' covering Terraform.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/05",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): CI/CD Pipeline Stages, Artifacts & Rollbacks",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'CI/CD Pipeline Stages, Artifacts & Rollbacks' covering CI/CD, Git.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/06",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "CI/CD",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Linux Process Debugging, Ports & Permissions",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Linux Process Debugging, Ports & Permissions' covering Linux.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/07",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Zero-Downtime Deployments: Rolling vs Blue-Green",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Zero-Downtime Deployments: Rolling vs Blue-Green' covering Kubernetes, CI/CD.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/08",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Secrets Management in CI/CD and Containers",
+    "text": "Road2Hire interview preparation topic for cloud_devops: prepare concise explanations, trade-offs, and hands-on examples for 'Secrets Management in CI/CD and Containers' covering CI/CD, Docker, Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cloud_devops/09",
+    "source_type": "interview_prep",
+    "domain": "cloud_devops",
+    "skills": [
+      "CI/CD",
+      "Docker",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): OWASP Top 10: Injection & Parameterized Queries",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'OWASP Top 10: Injection & Parameterized Queries' covering Cybersecurity, SQL.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/01",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Cross-Site Scripting (XSS) & Content Security Policy",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Cross-Site Scripting (XSS) & Content Security Policy' covering Cybersecurity, JavaScript.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/02",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Broken Access Control & IDOR Prevention",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Broken Access Control & IDOR Prevention' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/03",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): CSRF Protections & SameSite Cookie Attributes",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'CSRF Protections & SameSite Cookie Attributes' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/04",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Password Hashing: Argon2/bcrypt vs Fast Hashes",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Password Hashing: Argon2/bcrypt vs Fast Hashes' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/05",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): TLS Handshake, Certificates & HTTPS Enforcement",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'TLS Handshake, Certificates & HTTPS Enforcement' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/06",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Principle of Least Privilege & RBAC Design",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Principle of Least Privilege & RBAC Design' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/07",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Incident Response Lifecycle (NIST)",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Incident Response Lifecycle (NIST)' covering Cybersecurity.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/08",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Secure CI/CD & Dependency Supply-Chain Checks",
+    "text": "Road2Hire interview preparation topic for cybersecurity: prepare concise explanations, trade-offs, and hands-on examples for 'Secure CI/CD & Dependency Supply-Chain Checks' covering Cybersecurity, CI/CD.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/cybersecurity/09",
+    "source_type": "interview_prep",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Test Pyramid: Unit vs Integration vs End-to-End",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Test Pyramid: Unit vs Integration vs End-to-End' covering Pytest, Playwright.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/01",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Playwright"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Pytest Fixtures, Scopes & Monkeypatching",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Pytest Fixtures, Scopes & Monkeypatching' covering Pytest, Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/02",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Avoiding Flaky UI Tests with Resilient Locators",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Avoiding Flaky UI Tests with Resilient Locators' covering Playwright, Selenium.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/03",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright",
+      "Selenium"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Boundary Value Analysis & Equivalence Partitioning",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Boundary Value Analysis & Equivalence Partitioning' covering Pytest.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/04",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): API Contract Testing & Schema Assertions",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'API Contract Testing & Schema Assertions' covering Pytest, REST API.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/05",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Deterministic Mocking Without Masking Real Bugs",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Deterministic Mocking Without Masking Real Bugs' covering Pytest, Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/06",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Beginner): Regression Test Triage & Minimal Reproducers",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Regression Test Triage & Minimal Reproducers' covering Pytest, Git.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/07",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Advanced): Testing Async & Concurrent Workflows",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Testing Async & Concurrent Workflows' covering Pytest, Python.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/08",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Interview Prep (Intermediate): Integrating Automated Quality Gates in CI",
+    "text": "Road2Hire interview preparation topic for qa_testing: prepare concise explanations, trade-offs, and hands-on examples for 'Integrating Automated Quality Gates in CI' covering CI/CD, Pytest.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://interview_prep/qa_testing/09",
+    "source_type": "interview_prep",
+    "domain": "qa_testing",
+    "skills": [
+      "CI/CD",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "interview_guide",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  }
+]

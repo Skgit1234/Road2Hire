@@ -1,0 +1,934 @@
+[
+  {
+    "title": "freeCodeCamp: Scientific Computing with Python",
+    "text": "Free interactive Python curriculum covering loops, data structures, OOP, and algorithms.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: Data Analysis with Python",
+    "text": "Free Python data analysis course using NumPy, Pandas, and Matplotlib.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/data-analysis-with-python/",
+    "source_type": "learning_resource",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "Pandas",
+      "NumPy"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: Machine Learning with Python",
+    "text": "Free curriculum introducing neural networks, NLP, and reinforcement learning in Python.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/machine-learning-with-python/",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Python",
+      "TensorFlow"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: Relational Database",
+    "text": "Free interactive curriculum covering PostgreSQL, Bash scripting, SQL, and Git.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/relational-database/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL",
+      "Git",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "beginner",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: Information Security",
+    "text": "Free curriculum covering web security, HelmetJS, penetration testing concepts, and Python security.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/information-security/",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: Quality Assurance",
+    "text": "Free curriculum covering automated testing, assertions, and backend QA.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/quality-assurance/",
+    "source_type": "learning_resource",
+    "domain": "qa_testing",
+    "skills": [
+      "JavaScript",
+      "Node.js"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "freeCodeCamp: JavaScript Algorithms and Data Structures",
+    "text": "Free interactive JavaScript curriculum covering ES6, functional programming, and algorithms.",
+    "source_name": "freeCodeCamp",
+    "source_ref": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause (freeCodeCamp Curriculum)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "freeCodeCamp",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kaggle Learn: Python",
+    "text": "Free micro-course covering Python syntax, functions, lists, loops, and libraries.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/python",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Pandas",
+    "text": "Free hands-on micro-course on Pandas DataFrames, indexing, grouping, and sorting.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/pandas",
+    "source_type": "learning_resource",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Intro to SQL",
+    "text": "Free hands-on SQL course covering SELECT, WHERE, GROUP BY, and JOINs.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/intro-to-sql",
+    "source_type": "learning_resource",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Advanced SQL",
+    "text": "Free SQL course covering analytic window functions, nested data, and query optimization.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/advanced-sql",
+    "source_type": "learning_resource",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Intro to Machine Learning",
+    "text": "Free hands-on course on decision trees, random forests, validation, and under/overfitting.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Scikit-learn",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Intermediate Machine Learning",
+    "text": "Free course covering missing values, categorical encoding, pipelines, XGBoost, and data leakage.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/intermediate-machine-learning",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Scikit-learn",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Feature Engineering",
+    "text": "Free course on mutual information, target encoding, clustering features, and PCA.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/feature-engineering",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Machine Learning Explainability",
+    "text": "Free course covering permutation importance, partial dependence plots, and SHAP values.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/machine-learning-explainability",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Intro to Deep Learning",
+    "text": "Free course introducing dense neural networks, SGD, dropout, and batch normalization.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/intro-to-deep-learning",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Deep Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "intermediate",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Kaggle Learn: Data Cleaning",
+    "text": "Free micro-course on handling missing values, scaling, dates, and character encodings.",
+    "source_name": "Kaggle Learn",
+    "source_ref": "https://www.kaggle.com/learn/data-cleaning",
+    "source_type": "learning_resource",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Kaggle Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Kaggle Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Google Machine Learning Crash Course",
+    "text": "Free interactive ML course covering linear/logistic regression, generalization, neural nets, and fairness.",
+    "source_name": "Google Developers",
+    "source_ref": "https://developers.google.com/machine-learning/crash-course",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Google Developers)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Google Developers",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Google ML: Data Preparation and Feature Engineering",
+    "text": "Free Google guide on dataset splits, normalization, outliers, and class imbalance.",
+    "source_name": "Google Developers",
+    "source_ref": "https://developers.google.com/machine-learning/data-prep",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Google Developers)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Google Developers",
+      "difficulty": "intermediate",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PyTorch Tutorials: Learn the Basics",
+    "text": "Free official PyTorch tutorial series covering tensors, datasets, transforms, and training loops.",
+    "source_name": "PyTorch",
+    "source_ref": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PyTorch",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PyTorch Tutorials: NLP from Scratch",
+    "text": "Free PyTorch tutorial on sequence modeling and text classification.",
+    "source_name": "PyTorch",
+    "source_ref": "https://pytorch.org/tutorials/intermediate/char_rnn_classification_tutorial.html",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "NLP"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PyTorch",
+      "difficulty": "intermediate",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PortSwigger Web Security Academy",
+    "text": "Free interactive web security training labs covering SQL injection, XSS, CSRF, SSRF, and auth.",
+    "source_name": "PortSwigger",
+    "source_ref": "https://portswigger.net/web-security",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "PortSwigger Free Educational Access (Metadata & Summary)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PortSwigger",
+      "difficulty": "beginner",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PortSwigger: SQL Injection Labs",
+    "text": "Free interactive labs and explanations for identifying and preventing SQL injection.",
+    "source_name": "PortSwigger",
+    "source_ref": "https://portswigger.net/web-security/sql-injection",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "PortSwigger Free Educational Access (Metadata & Summary)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PortSwigger",
+      "difficulty": "intermediate",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PortSwigger: Cross-Site Scripting (XSS)",
+    "text": "Free interactive training on reflected, stored, and DOM-based XSS vulnerabilities.",
+    "source_name": "PortSwigger",
+    "source_ref": "https://portswigger.net/web-security/cross-site-scripting",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "JavaScript"
+    ],
+    "esco_uris": [],
+    "license": "PortSwigger Free Educational Access (Metadata & Summary)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PortSwigger",
+      "difficulty": "intermediate",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "PortSwigger: Access Control Vulnerabilities",
+    "text": "Free interactive labs on broken access control, IDOR, and privilege escalation.",
+    "source_name": "PortSwigger",
+    "source_ref": "https://portswigger.net/web-security/access-control",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "PortSwigger Free Educational Access (Metadata & Summary)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "PortSwigger",
+      "difficulty": "intermediate",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "GitHub Skills: Introduction to GitHub",
+    "text": "Free interactive repository-based courses on Git, branches, pull requests, and GitHub Actions.",
+    "source_name": "GitHub Skills",
+    "source_ref": "https://skills.github.com/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "Git",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "MIT (GitHub Skills)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "GitHub Skills",
+      "difficulty": "beginner",
+      "resource_type": "interactive_lab",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Docker Getting Started Guide",
+    "text": "Free official hands-on tutorial for building, running, and sharing containerized apps.",
+    "source_name": "Docker",
+    "source_ref": "https://docs.docker.com/get-started/",
+    "source_type": "learning_resource",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Apache-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Docker",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Kubernetes Basics Interactive Tutorial",
+    "text": "Free official Kubernetes tutorial on clusters, deployments, scaling, and rolling updates.",
+    "source_name": "CNCF Kubernetes",
+    "source_ref": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "source_type": "learning_resource",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "CNCF Kubernetes",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "HashiCorp Terraform Get Started Tutorials",
+    "text": "Free official Terraform tutorials for provisioning cloud infrastructure with HCL.",
+    "source_name": "HashiCorp",
+    "source_ref": "https://developer.hashicorp.com/terraform/tutorials",
+    "source_type": "learning_resource",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform",
+      "AWS"
+    ],
+    "esco_uris": [],
+    "license": "MPL-2.0",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "HashiCorp",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: Python for Beginners",
+    "text": "Free structured learning path introducing Python fundamentals, types, and functions.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/training/paths/beginner-python/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Microsoft Learn)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: Build Machine Learning Models",
+    "text": "Free learning path covering regression, classification, clustering, and evaluation.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/training/paths/create-machine-learn-models/",
+    "source_type": "learning_resource",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Microsoft Learn)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: DevOps Foundations",
+    "text": "Free learning path on CI/CD, source control, infrastructure as code, and monitoring.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/training/paths/evolve-your-devops-practices/",
+    "source_type": "learning_resource",
+    "domain": "cloud_devops",
+    "skills": [
+      "CI/CD",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Microsoft Learn)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Microsoft Learn: Cybersecurity Architect Foundations",
+    "text": "Free learning path covering Zero Trust, shared responsibility, and defense in depth.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/training/paths/describe-security-concepts-methodologies/",
+    "source_type": "learning_resource",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Microsoft Learn)",
+    "verification_status": "unverified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": false,
+      "content_verified": false,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 404
+    }
+  },
+  {
+    "title": "Microsoft Learn: Automated Testing with Playwright",
+    "text": "Free module on writing and debugging end-to-end browser tests with Playwright.",
+    "source_name": "Microsoft Learn",
+    "source_ref": "https://learn.microsoft.com/en-us/training/modules/build-with-playwright/",
+    "source_type": "learning_resource",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright"
+    ],
+    "esco_uris": [],
+    "license": "CC-BY-4.0 (Microsoft Learn)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Microsoft Learn",
+      "difficulty": "beginner",
+      "resource_type": "course",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "FastAPI Official Tutorial - User Guide",
+    "text": "Free step-by-step tutorial building production-ready Python APIs with FastAPI.",
+    "source_name": "FastAPI",
+    "source_ref": "https://fastapi.tiangolo.com/tutorial/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Python",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "MIT",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "FastAPI",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  },
+  {
+    "title": "Django Official Tutorial",
+    "text": "Free official tutorial for building web applications and ORM models with Django.",
+    "source_name": "Django Software Foundation",
+    "source_ref": "https://docs.djangoproject.com/en/stable/intro/tutorial01/",
+    "source_type": "learning_resource",
+    "domain": "software_development",
+    "skills": [
+      "Django",
+      "Python",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "BSD-3-Clause",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Django Software Foundation",
+      "difficulty": "beginner",
+      "resource_type": "tutorial",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "external_free_resource",
+      "http_status": 200
+    }
+  }
+]

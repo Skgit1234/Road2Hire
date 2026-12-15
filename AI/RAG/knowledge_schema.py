@@ -29,6 +29,9 @@ VALID_SOURCE_TYPES: frozenset[str] = frozenset(
         "learning_resource",
         "official_documentation",
         "career_pathway",
+        "project_recommendation",
+        "interview_prep",
+        "skill_sequence",
     }
 )
 

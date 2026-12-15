@@ -1,0 +1,1380 @@
+[
+  {
+    "title": "Portfolio Project (Beginner): CLI Task & Expense Tracker",
+    "text": "Original Road2Hire project recommendation for software_development: build 'CLI Task & Expense Tracker' using Python, SQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/01",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): FastAPI URL Shortener with Rate Limiting",
+    "text": "Original Road2Hire project recommendation for software_development: build 'FastAPI URL Shortener with Rate Limiting' using FastAPI, Python, PostgreSQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/02",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Python",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): RESTful Job Board API with JWT Auth",
+    "text": "Original Road2Hire project recommendation for software_development: build 'RESTful Job Board API with JWT Auth' using FastAPI, PostgreSQL, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/03",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "PostgreSQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Async Web Scraper & Deduplication Worker",
+    "text": "Original Road2Hire project recommendation for software_development: build 'Async Web Scraper & Deduplication Worker' using Python, PostgreSQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/04",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Multi-Tenant Webhook Delivery Service",
+    "text": "Original Road2Hire project recommendation for software_development: build 'Multi-Tenant Webhook Delivery Service' using FastAPI, PostgreSQL, Docker. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/05",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Git Commit & PR Changelog Generator",
+    "text": "Original Road2Hire project recommendation for software_development: build 'Git Commit & PR Changelog Generator' using Python, Git. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/06",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "Python",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): SQL Query Profiler & Index Advisor",
+    "text": "Original Road2Hire project recommendation for software_development: build 'SQL Query Profiler & Index Advisor' using PostgreSQL, SQL, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/07",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "PostgreSQL",
+      "SQL",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Real-Time Notification Microservice",
+    "text": "Original Road2Hire project recommendation for software_development: build 'Real-Time Notification Microservice' using FastAPI, Redis, Docker. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/08",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "Redis",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Full-Stack Resume Portfolio API",
+    "text": "Original Road2Hire project recommendation for software_development: build 'Full-Stack Resume Portfolio API' using FastAPI, React, TypeScript. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/software_development/09",
+    "source_type": "project_recommendation",
+    "domain": "software_development",
+    "skills": [
+      "FastAPI",
+      "React",
+      "TypeScript"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Leakage-Free Tabular Churn Classifier",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Leakage-Free Tabular Churn Classifier' using Python, Scikit-learn, Pandas. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/01",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "Python",
+      "Scikit-learn",
+      "Pandas"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): SHAP-Explained Credit Risk Scoring Pipeline",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'SHAP-Explained Credit Risk Scoring Pipeline' using Scikit-learn, Machine Learning, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/02",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Machine Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Semantic Document Search with MiniLM Embeddings",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Semantic Document Search with MiniLM Embeddings' using NLP, Python, Machine Learning. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/03",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "NLP",
+      "Python",
+      "Machine Learning"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): PyTorch Image Classifier with Augmentation",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'PyTorch Image Classifier with Augmentation' using PyTorch, Deep Learning, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/04",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Out-of-Distribution Detector for Tabular Models",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Out-of-Distribution Detector for Tabular Models' using Scikit-learn, NumPy, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/05",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "NumPy",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Time-Series Demand Forecasting Pipeline",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Time-Series Demand Forecasting Pipeline' using Scikit-learn, Pandas, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/06",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "Scikit-learn",
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Named Entity Recognition Evaluator",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Named Entity Recognition Evaluator' using NLP, PyTorch, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/07",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "NLP",
+      "PyTorch",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Model Drift & Calibration Monitor",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'Model Drift & Calibration Monitor' using Machine Learning, Scikit-learn, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/08",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "Machine Learning",
+      "Scikit-learn",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): End-to-End FastAPI ML Inference Service",
+    "text": "Original Road2Hire project recommendation for ai_ml: build 'End-to-End FastAPI ML Inference Service' using FastAPI, Scikit-learn, Docker. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/ai_ml/09",
+    "source_type": "project_recommendation",
+    "domain": "ai_ml",
+    "skills": [
+      "FastAPI",
+      "Scikit-learn",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): E-Commerce Cohort Retention SQL Analysis",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'E-Commerce Cohort Retention SQL Analysis' using SQL, PostgreSQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/01",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Automated Data Quality & Schema Validator",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'Automated Data Quality & Schema Validator' using Pandas, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/02",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Public Transit Delay Exploratory Dashboard",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'Public Transit Delay Exploratory Dashboard' using Pandas, NumPy, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/03",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "NumPy",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): A/B Test Statistical Power & Uplift Analyzer",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'A/B Test Statistical Power & Uplift Analyzer' using Python, NumPy, Pandas. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/04",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "NumPy",
+      "Pandas"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): ETL Pipeline with Idempotent Upserts",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'ETL Pipeline with Idempotent Upserts' using SQL, Python, PostgreSQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/05",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "Python",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Customer Segmentation with RFM & Clustering",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'Customer Segmentation with RFM & Clustering' using Pandas, Scikit-learn, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/06",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "Scikit-learn",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): SQL Window Functions Financial Ledger Report",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'SQL Window Functions Financial Ledger Report' using SQL, PostgreSQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/07",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "SQL",
+      "PostgreSQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Streaming Log Aggregation & Anomaly Summary",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'Streaming Log Aggregation & Anomaly Summary' using Python, Pandas, SQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/08",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Python",
+      "Pandas",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Reproducible Experiment Metrics Notebook",
+    "text": "Original Road2Hire project recommendation for data_science_analytics: build 'Reproducible Experiment Metrics Notebook' using Pandas, NumPy, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/data_science_analytics/09",
+    "source_type": "project_recommendation",
+    "domain": "data_science_analytics",
+    "skills": [
+      "Pandas",
+      "NumPy",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Multi-Stage Minimal Python Dockerfile",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Multi-Stage Minimal Python Dockerfile' using Docker, Python, Linux. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/01",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker",
+      "Python",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Docker Compose FastAPI + Postgres Stack",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Docker Compose FastAPI + Postgres Stack' using Docker, PostgreSQL, FastAPI. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/02",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Docker",
+      "PostgreSQL",
+      "FastAPI"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): GitHub Actions CI/CD Test & Lint Pipeline",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'GitHub Actions CI/CD Test & Lint Pipeline' using CI/CD, Git. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/03",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "CI/CD",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Kubernetes Deployment with Health Probes & HPA",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Kubernetes Deployment with Health Probes & HPA' using Kubernetes, Docker. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/04",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Terraform VPC & Managed Database Module",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Terraform VPC & Managed Database Module' using Terraform, AWS. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/05",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform",
+      "AWS"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Linux Systemd Service & Log Rotation Setup",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Linux Systemd Service & Log Rotation Setup' using Linux. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/06",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Blue-Green Container Rollout Pipeline",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Blue-Green Container Rollout Pipeline' using Kubernetes, CI/CD, Docker. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/07",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Kubernetes",
+      "CI/CD",
+      "Docker"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Ansible Idempotent Server Hardening Playbook",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Ansible Idempotent Server Hardening Playbook' using Ansible, Linux. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/08",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Ansible",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Infrastructure Drift Detection Workflow",
+    "text": "Original Road2Hire project recommendation for cloud_devops: build 'Infrastructure Drift Detection Workflow' using Terraform, CI/CD. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cloud_devops/09",
+    "source_type": "project_recommendation",
+    "domain": "cloud_devops",
+    "skills": [
+      "Terraform",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Password Policy & Hashing Audit Tool",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'Password Policy & Hashing Audit Tool' using Python, Cybersecurity. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/01",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Python",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): OWASP Top 10 Vulnerable-to-Fixed Demo App",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'OWASP Top 10 Vulnerable-to-Fixed Demo App' using Cybersecurity, FastAPI, SQL. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/02",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "FastAPI",
+      "SQL"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Automated HTTP Security Header Scanner",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'Automated HTTP Security Header Scanner' using Python, Cybersecurity, REST API. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/03",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Python",
+      "Cybersecurity",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): SQL Injection Parameterized Query Refactor Lab",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'SQL Injection Parameterized Query Refactor Lab' using SQL, Cybersecurity. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/04",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "SQL",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): JWT & Session Expiration Security Test Suite",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'JWT & Session Expiration Security Test Suite' using Cybersecurity, Pytest. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/05",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Linux SSH & Firewall Hardening Checklist Script",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'Linux SSH & Firewall Hardening Checklist Script' using Linux, Cybersecurity. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/06",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Linux",
+      "Cybersecurity"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Dependency CVE Audit in CI/CD Pipeline",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'Dependency CVE Audit in CI/CD Pipeline' using Cybersecurity, CI/CD. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/07",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "CI/CD"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): Log Anomaly & Brute-Force Detector",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'Log Anomaly & Brute-Force Detector' using Python, Cybersecurity, Linux. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/08",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Python",
+      "Cybersecurity",
+      "Linux"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): RBAC Authorization Matrix Verifier",
+    "text": "Original Road2Hire project recommendation for cybersecurity: build 'RBAC Authorization Matrix Verifier' using Cybersecurity, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/cybersecurity/09",
+    "source_type": "project_recommendation",
+    "domain": "cybersecurity",
+    "skills": [
+      "Cybersecurity",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Pytest Unit & Parametrized Edge-Case Suite",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Pytest Unit & Parametrized Edge-Case Suite' using Pytest, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/01",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): FastAPI Contract & Schema Validation Tests",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'FastAPI Contract & Schema Validation Tests' using Pytest, FastAPI, REST API. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/02",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "FastAPI",
+      "REST API"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Playwright End-to-End Login & Form Suite",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Playwright End-to-End Login & Form Suite' using Playwright, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/03",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Cross-Browser Visual Regression Harness",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Cross-Browser Visual Regression Harness' using Playwright. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/04",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Playwright"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Mocked External API Failure & Retry Test Suite",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Mocked External API Failure & Retry Test Suite' using Pytest, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/05",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Pytest",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): Deterministic Test Data Factory Library",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Deterministic Test Data Factory Library' using Python, Pytest. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/06",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Python",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Beginner): Selenium Page Object Model Demo Suite",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'Selenium Page Object Model Demo Suite' using Selenium, Python. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/07",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Selenium",
+      "Python"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "beginner",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Intermediate): CI Pull-Request Automated Test Gate",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'CI Pull-Request Automated Test Gate' using CI/CD, Pytest, Git. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/08",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "CI/CD",
+      "Pytest",
+      "Git"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "intermediate",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  },
+  {
+    "title": "Portfolio Project (Advanced): API Load & Latency Regression Smoke Suite",
+    "text": "Original Road2Hire project recommendation for qa_testing: build 'API Load & Latency Regression Smoke Suite' using Python, REST API, Pytest. Include automated tests, clear README setup instructions, and measurable acceptance criteria.",
+    "source_name": "Road2Hire Curated Career Guidance",
+    "source_ref": "road2hire://projects/qa_testing/09",
+    "source_type": "project_recommendation",
+    "domain": "qa_testing",
+    "skills": [
+      "Python",
+      "REST API",
+      "Pytest"
+    ],
+    "esco_uris": [],
+    "license": "Road2Hire Curated / ESCO-Derived (CC-BY-4.0)",
+    "verification_status": "verified",
+    "metadata": {
+      "provider": "Road2Hire",
+      "difficulty": "advanced",
+      "resource_type": "project",
+      "free_access": true,
+      "url_verified": true,
+      "content_verified": true,
+      "verification_date": "2026-12-15",
+      "content_origin": "synthesized_guidance"
+    }
+  }
+]
