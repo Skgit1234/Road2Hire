@@ -232,3 +232,6 @@ Docs/*
 # Prepared V2 datasets (derived from local/external datasets)
 Datasets/Processed/V2_Prepared/
 Datasets/Processed/V2_Final/
+
+# Phase 11 generated RAG knowledge base artifacts
+Datasets/Knowledge_Base/
