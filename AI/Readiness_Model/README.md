@@ -381,4 +381,4 @@ Reported Phase 8 verification: **405 AI tests passed**, 11 synthetic scenarios p
 - Phase 9: job-specific SHAP explainability, OOD integration and personalized learning roadmap.
 - Phase 10: final pipeline integration, end-to-end verification and documentation.
 
-This README documents reported implementation through Phase 8. New model integration and independent human-labelled evaluation are not claimed as completed. The original occupation-based evaluation and SHAP results are historical and must not be compared directly with the weakly supervised job-specific metrics.
+This README documents implementation through Phase 10. Phases 9–10 added job-specific TreeSHAP explainability (`job_shap_explainer.py`), training-only OOD detection (`job_ood_detector.py`), and unified opt-in integration via `AI.Pipeline.analyze_resume_for_job(enable_experimental_readiness=False)`. Independent human-labelled evaluation and production activation remain NO-GO until human JD-readiness annotations complete. The original occupation-based evaluation and SHAP results are historical and must not be compared directly with the weakly supervised job-specific metrics.

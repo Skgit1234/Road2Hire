@@ -6,6 +6,11 @@ skill gap detection, readiness prediction, SHAP explainability, and learning roa
 
 from __future__ import annotations
 
+from AI.Pipeline.job_pipeline import (
+    JOB_PIPELINE_SCHEMA_VERSION,
+    JOB_PIPELINE_VERSION,
+    analyze_resume_for_job,
+)
 from AI.Pipeline.pipeline import (
     PipelineError,
     ResumeValidationError,
@@ -35,6 +40,9 @@ __all__ = [
     "Road2HirePipeline",
     "get_pipeline",
     "process_resume",
+    "analyze_resume_for_job",
+    "JOB_PIPELINE_SCHEMA_VERSION",
+    "JOB_PIPELINE_VERSION",
     "PipelineError",
     "ResumeValidationError",
     "OccupationSelectionError",
