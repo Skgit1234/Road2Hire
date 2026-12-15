@@ -6,7 +6,9 @@ candidate skill gaps identified against canonical ESCO occupation requirements.
 
 from __future__ import annotations
 
+import csv
 import logging
+from pathlib import Path
 from typing import Any
 
 from AI.Pipeline.pipeline_schema import LearningRoadmap, RoadmapItem, RoadmapPhase
@@ -337,4 +339,231 @@ class RoadmapGenerator:
             completion_criteria=criteria,
             resource_categories=resource_categories,
         )
+
+    @staticmethod
+    def _load_resource_catalog(resources_path: Path | None = None) -> dict[str, list[dict[str, Any]]]:
+        """Load existing learning resource catalog grouped by normalized skill name."""
+        default_path = (
+            Path(__file__).resolve().parents[2]
+            / "Datasets"
+            / "Learning_Resources"
+            / "Processed"
+            / "Learning_Resources.csv"
+        )
+        path = resources_path or default_path
+        catalog: dict[str, list[dict[str, Any]]] = {}
+        if not path.exists():
+            return catalog
+        with path.open("r", encoding="utf-8-sig", newline="") as fh:
+            for row in csv.DictReader(fh):
+                sk = str(row.get("Skill_Name") or "").strip()
+                title = str(row.get("Course_Title") or "").strip()
+                url = str(row.get("Course_URL") or "").strip()
+                if not sk or not title:
+                    continue
+                catalog.setdefault(sk.casefold(), []).append(
+                    {
+                        "resource_id": str(row.get("Resource_Id") or ""),
+                        "title": title,
+                        "provider": str(row.get("Provider") or ""),
+                        "difficulty": str(row.get("Difficulty") or ""),
+                        "duration_hours": str(row.get("Duration_Hours") or ""),
+                        "url": url or None,
+                        "verification_status": "unverified_offline",
+                    }
+                )
+        return catalog
+
+    def generate_job_roadmap(
+        self,
+        matching_result: dict[str, Any],
+        job_requirements: dict[str, Any],
+        *,
+        max_items_per_stage: int = 5,
+        resources_path: Path | None = None,
+    ) -> dict[str, Any]:
+        """Generate a prioritized, job-specific learning roadmap from Phase 3 & Phase 4 outputs."""
+        job_id = job_requirements.get("job_id") or matching_result.get("job_id")
+        job_title = job_requirements.get("job_title") or matching_result.get("job_title") or "Target Role"
+        domain = job_requirements.get("domain") or "other"
+        catalog = self._load_resource_catalog(resources_path)
+
+        missing_req = sorted(
+            list(matching_result.get("missing_required_skills") or []),
+            key=lambda x: str(x.get("requirement") or ""),
+        )
+        partial = sorted(
+            list(matching_result.get("partial_matches") or []),
+            key=lambda x: (-float(x.get("assigned_credit") or 0.0), str(x.get("target_requirement") or "")),
+        )
+        missing_pref = sorted(
+            list(matching_result.get("missing_preferred_skills") or []),
+            key=lambda x: str(x.get("requirement") or ""),
+        )
+
+        def _build_jd_item(
+            skill_name: str,
+            esco_uri: str | None,
+            status: str,
+            priority: str,
+            phase_type: str,
+            evidence: str = "",
+            sim_score: float = 0.0,
+        ) -> dict[str, Any]:
+            item = self._build_roadmap_item(
+                skill_name=skill_name,
+                esco_uri=esco_uri or "",
+                status=status,
+                priority=priority,
+                target_occupation=job_title,
+                phase_type=phase_type,
+                sim_score=sim_score,
+            )
+            matched_res = catalog.get(skill_name.casefold(), [])[:3]
+            if hasattr(item, "model_dump"):
+                item_dict = item.model_dump()
+            elif hasattr(item, "to_dict"):
+                item_dict = item.to_dict()
+            else:
+                from dataclasses import asdict, is_dataclass
+                item_dict = asdict(item) if is_dataclass(item) else dict(item)
+            return {
+                **item_dict,
+                "learning_resources": matched_res,
+                "has_verified_resources": False,
+                "source_evidence": evidence,
+            }
+
+        stages: list[dict[str, Any]] = []
+        seen: set[str] = set()
+
+        # Stage 1: Critical Required Skill Gaps
+        s1_items: list[dict[str, Any]] = []
+        for req in missing_req:
+            nm = str(req.get("requirement") or "").strip()
+            if not nm or nm.casefold() in seen:
+                continue
+            seen.add(nm.casefold())
+            s1_items.append(
+                _build_jd_item(
+                    nm,
+                    req.get("esco_uri"),
+                    "missing",
+                    "essential_core",
+                    "core_essential",
+                    str(req.get("source_evidence") or ""),
+                )
+            )
+            if len(s1_items) >= max_items_per_stage:
+                break
+        if s1_items:
+            stages.append(
+                {
+                    "stage_number": 1,
+                    "title": f"Stage 1: Critical Required Skills for {job_title}",
+                    "objective": "Close mandatory JD skill gaps before applying.",
+                    "items": s1_items,
+                }
+            )
+
+        # Stage 2: Partial & ESCO-Related Skill Strengthening
+        s2_items: list[dict[str, Any]] = []
+        for pm in partial:
+            nm = str(pm.get("target_requirement") or "").strip()
+            if not nm or nm.casefold() in seen:
+                continue
+            seen.add(nm.casefold())
+            rel = pm.get("graph_relationship") or "partial_semantic_alignment"
+            ev = f"Candidate '{pm.get('candidate_skill')}' -> '{nm}' ({rel}, credit={pm.get('assigned_credit')})"
+            s2_items.append(
+                _build_jd_item(
+                    nm,
+                    pm.get("esco_uri"),
+                    "partial",
+                    "partial_gap_upgrade",
+                    "partial_bridge",
+                    ev,
+                    float(pm.get("assigned_credit") or 0.0),
+                )
+            )
+            if len(s2_items) >= max_items_per_stage:
+                break
+        if s2_items:
+            stages.append(
+                {
+                    "stage_number": len(stages) + 1,
+                    "title": "Stage 2: Upgrade Partial & Related Skills",
+                    "objective": "Bridge partially matched or ESCO-adjacent competencies to full JD proficiency.",
+                    "items": s2_items,
+                }
+            )
+
+        # Stage 3: Preferred & Differentiating Skills
+        s3_items: list[dict[str, Any]] = []
+        for pref in missing_pref:
+            nm = str(pref.get("requirement") or "").strip()
+            if not nm or nm.casefold() in seen:
+                continue
+            seen.add(nm.casefold())
+            s3_items.append(
+                _build_jd_item(
+                    nm,
+                    pref.get("esco_uri"),
+                    "missing",
+                    "advanced_optional",
+                    "advanced_optional",
+                    str(pref.get("source_evidence") or ""),
+                )
+            )
+            if len(s3_items) >= max_items_per_stage:
+                break
+        if s3_items:
+            stages.append(
+                {
+                    "stage_number": len(stages) + 1,
+                    "title": f"Stage {len(stages) + 1}: Preferred & Differentiating Competencies",
+                    "objective": "Develop nice-to-have JD skills to strengthen candidacy.",
+                    "items": s3_items,
+                }
+            )
+
+        # Stage 4: Role-Specific Applied Project & Verification
+        focus_skills = [it["skill_name"] for st in stages for it in st["items"]][:4]
+        stages.append(
+            {
+                "stage_number": len(stages) + 1,
+                "title": f"Stage {len(stages) + 1}: {job_title} Applied Portfolio & Verification",
+                "objective": f"Demonstrate integrated {domain} execution aligned to '{job_title}'.",
+                "items": [
+                    {
+                        "skill_name": f"{job_title} Capstone",
+                        "esco_uri": None,
+                        "current_status": "milestone",
+                        "priority": "capstone_verification",
+                        "practical_project": (
+                            f"Build and test an end-to-end {domain} artifact for '{job_title}' "
+                            + (f"incorporating {', '.join(focus_skills)}." if focus_skills else "aligned to core JD responsibilities.")
+                        ),
+                        "completion_criteria": "Working repository with automated tests, architecture README, and reproducible setup.",
+                        "learning_resources": [],
+                        "has_verified_resources": False,
+                    }
+                ],
+            }
+        )
+
+        return {
+            "mode": "job_description_roadmap",
+            "job_id": job_id,
+            "job_title": job_title,
+            "domain": domain,
+            "total_stages": len(stages),
+            "total_learning_items": sum(len(s["items"]) for s in stages),
+            "stages": stages,
+            "resource_policy": {
+                "verified_online_count": 0,
+                "verification_note": "Catalog resources are marked unverified_offline; no URLs or prerequisites were fabricated.",
+            },
+            "disclaimers": ROADMAP_DISCLAIMERS,
+        }
 
