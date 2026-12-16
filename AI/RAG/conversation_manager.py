@@ -9,7 +9,9 @@ from typing import Any
 from AI.RAG.context_builder import extract_assessment_context
 
 _FOLLOWUP_PRONOUN_RE = re.compile(
-    r"\b(?:those\s+skills?|these\s+skills?|those|them|they|that\s+role|this\s+role|which\s+should\s+i\s+learn\s+first)\b",
+    r"\b(?:those\s+skills?|these\s+skills?|those|them|they|that\s+role|this\s+role|"
+    r"which\s+(?:skill\s+)?should\s+i\s+(?:learn|study)\s+first|which\s+one|that\s+skill|this\s+skill|"
+    r"learn\s+it|study\s+it|study\s+first|for\s+it)\b",
     re.IGNORECASE,
 )
 
@@ -38,6 +40,7 @@ class ConversationManager:
             "assessment_signature": self._assessment_signature(ctx),
             "history": [],
             "last_focus_skills": [],
+            "last_turn_used_assessment": False,
         }
         return sid
 
@@ -73,6 +76,7 @@ class ConversationManager:
         if clear_history_on_change and new_sig != sess["assessment_signature"]:
             sess["history"] = []
             sess["last_focus_skills"] = []
+            sess["last_turn_used_assessment"] = False
         sess["assessment_context"] = new_ctx
         sess["assessment_signature"] = new_sig
         return new_ctx
@@ -82,6 +86,7 @@ class ConversationManager:
         sess = self.get_session(session_id)
         sess["history"] = []
         sess["last_focus_skills"] = []
+        sess["last_turn_used_assessment"] = False
         if clear_assessment:
             sess["assessment_context"] = None
             sess["assessment_signature"] = None
@@ -94,6 +99,7 @@ class ConversationManager:
         assistant_message: str,
         intent: str | None = None,
         focus_skills: list[str] | None = None,
+        used_assessment_context: bool = False,
     ) -> None:
         """Append a user/assistant turn pair and enforce the bounded history window."""
         sess = self.get_session(session_id)
@@ -104,13 +110,20 @@ class ConversationManager:
             sess["history"] = sess["history"][-max_msgs:]
         if focus_skills:
             sess["last_focus_skills"] = list(dict.fromkeys(focus_skills))[:8]
+        sess["last_turn_used_assessment"] = bool(used_assessment_context)
 
     def resolve_followup(self, session_id: str, question: str) -> dict[str, Any]:
         """Resolve follow-up references using recent session turns and focus skills."""
         sess = self.get_session(session_id)
         q = " ".join((question or "").strip().split())
+        prev_used_ass = bool(sess.get("last_turn_used_assessment", False))
         if not q:
-            return {"resolved_question": q, "is_followup": False, "inherited_skills": []}
+            return {
+                "resolved_question": q,
+                "is_followup": False,
+                "inherited_skills": [],
+                "prev_turn_used_assessment": prev_used_ass,
+            }
 
         is_followup = bool(sess["history"]) and bool(_FOLLOWUP_PRONOUN_RE.search(q))
         inherited = list(sess.get("last_focus_skills") or [])
@@ -122,6 +135,7 @@ class ConversationManager:
             "resolved_question": resolved,
             "is_followup": is_followup,
             "inherited_skills": inherited if is_followup else [],
+            "prev_turn_used_assessment": prev_used_ass,
         }
 
     def format_history_for_prompt(self, session_id: str, *, max_chars: int = 900) -> str:
