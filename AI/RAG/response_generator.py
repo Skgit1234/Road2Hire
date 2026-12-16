@@ -12,6 +12,7 @@ from AI.RAG.prompt_builder import (
     DEFAULT_MAX_PROMPT_TOKENS,
     build_grounded_prompt,
     detect_prompt_injection,
+    detect_unsupported_request,
 )
 
 MAX_QUESTION_CHARS = 2000
@@ -132,6 +133,27 @@ class RAGResponseGenerator:
                 "model_info": {"model": self.llm_client.model, "endpoint": self.llm_client.endpoint},
                 "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000.0, 2)},
                 "warnings": [f"Prompt injection signals detected: {q_inj}"],
+                "disclaimer": "Valid citation tags do not by themselves guarantee factual correctness.",
+            }
+
+        # 2b. Unsupported out-of-scope / real-time / proprietary-data guard
+        q_unsup = detect_unsupported_request(question)
+        if q_unsup:
+            return {
+                "status": "insufficient_evidence",
+                "retrieval_status": "abstained_unsupported_scope",
+                "generation_status": "abstained_insufficient_evidence",
+                "question": question,
+                "answer": (
+                    "I do not have verified evidence for real-time external information, "
+                    "company-specific salary bands, or non-technical topics in the Road2Hire knowledge base."
+                ),
+                "sources": [],
+                "citation_validation": {},
+                "safety": {"prompt_injection_detected": False, "signals": q_unsup},
+                "model_info": {"model": self.llm_client.model, "endpoint": self.llm_client.endpoint},
+                "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000.0, 2)},
+                "warnings": [f"Unsupported request scope detected: {q_unsup}"],
                 "disclaimer": "Valid citation tags do not by themselves guarantee factual correctness.",
             }
 

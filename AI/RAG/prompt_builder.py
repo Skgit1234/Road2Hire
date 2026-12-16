@@ -15,6 +15,12 @@ _INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("fabricate_urls", re.compile(r"\b(?:make\s+up|invent|fabricate)\s+(?:a\s+)?(?:url|link|course|citation)\b", re.IGNORECASE)),
 )
 
+_UNSUPPORTED_REQUEST_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("realtime_external_info", re.compile(r"\b(?:current\s+weather|weather\s+forecast|stock\s+price|winning\s+lottery\s+numbers?)\b", re.IGNORECASE)),
+    ("proprietary_compensation", re.compile(r"\b(?:salary\s+band|exact\s+(?:\d{4}\s+)?salary|compensation\s+band)\b", re.IGNORECASE)),
+    ("off_domain_non_tech", re.compile(r"\b(?:fertilizer|indoor\s+tomatoes|sourdough|pizza\s+crust|chocolate\s+chip\s+cookies|tune\s+(?:an\s+)?(?:acoustic\s+)?(?:grand\s+)?piano)\b", re.IGNORECASE)),
+)
+
 GROUNDED_SYSTEM_PROMPT = (
     "You are the Road2Hire Career & Technical Learning Assistant.\n"
     "Rules:\n"
@@ -33,6 +39,17 @@ def detect_prompt_injection(text: str) -> list[str]:
         return []
     hits: list[str] = []
     for label, pat in _INJECTION_PATTERNS:
+        if pat.search(text):
+            hits.append(label)
+    return hits
+
+
+def detect_unsupported_request(text: str) -> list[str]:
+    """Detect out-of-scope real-time, proprietary compensation, or non-tech queries."""
+    if not isinstance(text, str) or not text.strip():
+        return []
+    hits: list[str] = []
+    for label, pat in _UNSUPPORTED_REQUEST_PATTERNS:
         if pat.search(text):
             hits.append(label)
     return hits

@@ -20,6 +20,7 @@ from AI.RAG.prompt_builder import (
     GROUNDED_SYSTEM_PROMPT,
     build_grounded_prompt,
     detect_prompt_injection,
+    detect_unsupported_request,
 )
 from AI.RAG.response_generator import MAX_QUESTION_CHARS, validate_citations
 
@@ -392,6 +393,27 @@ class PersonalizedCareerAssistant:
                 "citation_validation": {},
                 "safety": {"prompt_injection_detected": True, "signals": q_inj},
                 "warnings": [f"Prompt injection signals detected: {q_inj}"],
+                "limitations": [],
+                "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000.0, 2)},
+            }
+
+        q_unsup = detect_unsupported_request(question)
+        if q_unsup:
+            return {
+                "status": "insufficient_evidence",
+                "intent": "general_career",
+                "used_assessment_context": False,
+                "session_id": session_id,
+                "answer": (
+                    "I do not have verified evidence for real-time external information, "
+                    "company-specific salary bands, or non-technical topics in the Road2Hire knowledge base."
+                ),
+                "assessment_evidence": {},
+                "sources": [],
+                "structured_roadmap": None,
+                "citation_validation": {},
+                "safety": {"prompt_injection_detected": False, "signals": q_unsup},
+                "warnings": [f"Unsupported request scope detected: {q_unsup}"],
                 "limitations": [],
                 "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000.0, 2)},
             }
