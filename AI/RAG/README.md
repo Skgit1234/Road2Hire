@@ -24,6 +24,28 @@ Independent RAG knowledge base preparation module for Road2Hire.
 - `context_builder.py`: Read-only assessment context extractor (`extract_assessment_context`) with PII stripping, deterministic intent routing (`classify_intent`), and personalized retrieval query builder.
 - `conversation_manager.py`: In-memory session-isolated `ConversationManager` with bounded history, follow-up resolution, and automatic stale-history clearing on assessment change.
 - `career_assistant.py`: `PersonalizedCareerAssistant` supporting general & assessment-aware Q&A, deterministic assessment/SHAP explanations, structured personalized roadmaps, and factual consistency validation.
+- `rag_schema.py`: Unified canonical response schema (`1.0.0`), strict JSON sanitization (`NaN`/`Infinity` -> `null`), and roadmap/response validators.
+- `rag_pipeline.py`: Thread-safe `RAGPipeline`, `get_rag_pipeline()`, and `answer_career_query()` public entry points.
+- `cli.py`: Interactive terminal chatbot (`python -m AI.RAG.cli`) supporting Mode 1 (General) and Mode 2 (Personalized with Resume PDF + JD).
+- `INTEGRATION.md`: Backend (Member 2) & Frontend (Member 3) integration contract.
+
+## Terminal Chatbot Usage
+```powershell
+# Mode 1: General Career Assistant
+.\.venv\Scripts\python.exe -m AI.RAG.cli
+
+# Mode 2: Personalized Career Assistant
+.\.venv\Scripts\python.exe -m AI.RAG.cli --resume "path\to\resume.pdf"
+```
+Supported commands: `/help`, `/assessment`, `/roadmap`, `/reset`, `/newjob`, `/exit`.
+
+## Evaluation Notebook
+Open `Notebooks/Road2Hire_RAG_Evaluation.ipynb` (loads cached Phase 16 results from `Datasets/Knowledge_Base/evaluation/results/`).
+
+## Licensing & Known Limitations
+- **ESCO Data**: European Commission ESCO Open Data; non-commercial/educational attribution retained.
+- **Llama 3.2 3B**: Meta Llama 3.2 Community License Agreement (Sept 25, 2024); retain *"Built with Llama"* attribution.
+- **Known Limitations**: CPU-only `llama3.2:3b` generation takes ~16–38s per turn; independent human semantic evaluation via `human_review_template.csv` remains pending.
 
 ## Local Ollama & Llama 3.2 3B Setup
 1. Install Ollama locally and pull `llama3.2:3b` (`ollama pull llama3.2:3b`).
