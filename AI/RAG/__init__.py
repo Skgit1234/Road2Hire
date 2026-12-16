@@ -1,5 +1,17 @@
 """Road2Hire Phase 11 RAG Knowledge Base Preparation package."""
 
+from AI.RAG.career_assistant import (
+    PersonalizedCareerAssistant,
+    validate_assessment_consistency,
+)
+from AI.RAG.context_builder import (
+    VALID_ASSISTANT_INTENTS,
+    build_personalized_retrieval_query,
+    classify_intent,
+    extract_assessment_context,
+    format_assessment_context_block,
+)
+from AI.RAG.conversation_manager import ConversationManager
 from AI.RAG.document_processor import (
     DEFAULT_MAX_CHUNK_TOKENS,
     DEFAULT_MINILM_MODEL_NAME,
@@ -94,6 +106,7 @@ __all__ = [
     "BM25KeywordRetriever",
     "CURATED_CAREER_PATHWAYS",
     "CURATED_OFFICIAL_DOCS",
+    "ConversationManager",
     "DEFAULT_BATCH_SIZE",
     "DEFAULT_CATALOGS_DIR",
     "DEFAULT_CONTEXT_WINDOW",
@@ -118,17 +131,21 @@ __all__ = [
     "INDEX_SCHEMA_VERSION",
     "MAX_QUESTION_CHARS",
     "OllamaClient",
+    "PersonalizedCareerAssistant",
     "RAGResponseGenerator",
     "RAG_KB_SCHEMA_VERSION",
     "StaleIndexError",
+    "VALID_ASSISTANT_INTENTS",
     "VALID_RAG_DOMAINS",
     "VALID_RETRIEVAL_MODES",
     "VALID_SOURCE_TYPES",
     "VALID_VERIFICATION_STATUSES",
     "build_grounded_prompt",
     "build_knowledge_base",
+    "build_personalized_retrieval_query",
     "build_vector_index",
     "chunk_text",
+    "classify_intent",
     "classify_rag_domain",
     "clean_text",
     "count_tokens",
@@ -137,6 +154,8 @@ __all__ = [
     "detect_pii_signals",
     "detect_prompt_injection",
     "encode_query",
+    "extract_assessment_context",
+    "format_assessment_context_block",
     "format_chunk_for_embedding",
     "generate_chunk_embeddings",
     "generate_rag_answer",
@@ -154,6 +173,7 @@ __all__ = [
     "retrieve_knowledge",
     "search_knowledge_base",
     "tokenize_technical_text",
+    "validate_assessment_consistency",
     "validate_citations",
     "validate_embeddings",
     "validate_knowledge_chunk",
