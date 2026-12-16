@@ -273,3 +273,15 @@ def test_rag_response_generator_end_to_end_safety_and_fallbacks() -> None:
         down = gen.answer("How should I learn Python?", top_k=2)
         assert down["status"] == "llm_unavailable"
         assert len(down["sources"]) >= 1
+
+    # 6. Unsupported scope (real-time / proprietary salary / non-tech) abstains without calling LLM
+    with patch.object(client, "generate") as mock_gen:
+        for q_unsup in (
+            "What is the current weather forecast in Seattle?",
+            "Provide the exact 2028 salary band for engineers at ExampleCorp.",
+            "Which fertilizer is best for indoor tomatoes?",
+        ):
+            u_res = gen.answer(q_unsup)
+            assert u_res["status"] == "insufficient_evidence"
+            assert u_res["generation_status"] == "abstained_insufficient_evidence"
+        mock_gen.assert_not_called()

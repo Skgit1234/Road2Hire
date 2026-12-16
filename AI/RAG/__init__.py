@@ -88,6 +88,7 @@ from AI.RAG.prompt_builder import (
     GROUNDED_SYSTEM_PROMPT,
     build_grounded_prompt,
     detect_prompt_injection,
+    detect_unsupported_request,
 )
 from AI.RAG.query_processor import process_query
 from AI.RAG.response_generator import (
@@ -153,6 +154,7 @@ __all__ = [
     "deduplicate_documents",
     "detect_pii_signals",
     "detect_prompt_injection",
+    "detect_unsupported_request",
     "encode_query",
     "extract_assessment_context",
     "format_assessment_context_block",
