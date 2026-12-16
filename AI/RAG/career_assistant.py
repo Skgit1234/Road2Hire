@@ -12,6 +12,7 @@ from AI.RAG.context_builder import (
     classify_intent,
     extract_assessment_context,
     format_assessment_context_block,
+    should_use_assessment_context,
 )
 from AI.RAG.conversation_manager import ConversationManager
 from AI.RAG.hybrid_retriever import HybridRetriever, create_hybrid_retriever
@@ -23,8 +24,13 @@ from AI.RAG.prompt_builder import (
     detect_prompt_injection,
     detect_unsupported_request,
 )
+from AI.RAG.query_processor import process_query
 from AI.RAG.rag_schema import validate_structured_roadmap
-from AI.RAG.response_generator import MAX_QUESTION_CHARS, validate_citations
+from AI.RAG.response_generator import (
+    MAX_QUESTION_CHARS,
+    admits_insufficient_evidence,
+    validate_citations,
+)
 
 _WORD_NUMS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
@@ -77,13 +83,29 @@ def _parse_duration_and_study_time(question: str) -> tuple[str, str, float | Non
     return dur, study, total_hours
 
 
-def _filter_relevant_limitations(ctx: dict[str, Any] | None) -> list[str]:
-    """Filter out experimental readiness disclaimers when readiness is disabled."""
+def _filter_relevant_limitations(
+    ctx: dict[str, Any] | None,
+    *,
+    intent: str = "general_career",
+    sources: list[dict[str, Any]] | None = None,
+) -> list[str]:
+    """Return only limitations directly relevant to the current response and assessment mode."""
     if not ctx:
         return []
     limitations = list(ctx.get("limitations") or [])
-    if (ctx.get("readiness_prediction") or {}).get("enabled"):
-        return limitations
+    readiness_enabled = bool((ctx.get("readiness_prediction") or {}).get("enabled"))
+    is_assessment_intent = intent in (
+        "missing_skills",
+        "compatibility_summary",
+        "readiness_explanation",
+        "shap_explanation",
+        "roadmap_request",
+    )
+    is_readiness_intent = intent in ("readiness_explanation", "shap_explanation", "compatibility_summary")
+    has_learning_resource = intent in ("learning_resources", "roadmap_request") or any(
+        isinstance(s, dict) and s.get("source_type") == "learning_resource" for s in (sources or [])
+    )
+
     filtered: list[str] = []
     for lim in limitations:
         cf = lim.casefold()
@@ -92,9 +114,21 @@ def _filter_relevant_limitations(ctx: dict[str, Any] | None) -> list[str]:
             or "weak-supervision" in cf
             or "class probabilities" in cf
             or "uncalibrated model scores" in cf
+            or "experimental readiness" in cf
         ):
+            if readiness_enabled and is_readiness_intent:
+                filtered.append(lim)
             continue
-        filtered.append(lim)
+        if "learning_resources.csv" in cf or "unverified_offline" in cf:
+            if has_learning_resource:
+                filtered.append(lim)
+            continue
+        if "skill compatibility" in cf or "heuristic" in cf:
+            if is_assessment_intent or intent in ("project_recommendation", "interview_prep"):
+                filtered.append(lim)
+            continue
+        if is_assessment_intent:
+            filtered.append(lim)
     return filtered
 
 
@@ -716,34 +750,50 @@ class PersonalizedCareerAssistant:
         t_ctx = time.perf_counter()
         followup_info = self.conversations.resolve_followup(sid, question)
         effective_q = followup_info["resolved_question"]
-        intent = classify_intent(effective_q, has_assessment=ctx is not None)
+        raw_intent = classify_intent(effective_q, has_assessment=ctx is not None)
+        use_assessment = should_use_assessment_context(
+            question,
+            raw_intent,
+            is_followup=bool(followup_info.get("is_followup")),
+            prev_turn_used_assessment=bool(followup_info.get("prev_turn_used_assessment")),
+            has_assessment=ctx is not None,
+            ctx=ctx,
+        )
+        active_ctx = ctx if use_assessment else None
+        intent = classify_intent(effective_q, has_assessment=active_ctx is not None)
         ctx_ms = round((time.perf_counter() - t_ctx) * 1000.0, 2)
 
         # Deterministic path for direct assessment-value queries (zero hallucination risk, zero LLM latency)
         is_learning_order_q = bool(
-            re.search(r"\b(?:learn\s+first|order|sequence|how\s+can\s+i\s+improve|how\s+to\s+learn)\b", effective_q, re.IGNORECASE)
-        )
-        has_any_skill_gap_info = bool(
-            ctx
-            and (
-                ctx.get("missing_required_skills")
-                or ctx.get("missing_preferred_skills")
-                or ctx.get("partial_matches")
-                or ctx.get("matched_skills")
+            re.search(
+                r"\b(?:learn\s+first|learn\s+next|order|sequence|how\s+can\s+i\s+improve|how\s+to\s+learn|"
+                r"should\s+i\s+(?:learn|study)\s+(?:first|next))\b",
+                effective_q,
+                re.IGNORECASE,
             )
         )
-        if ctx is not None and (
+        has_any_skill_gap_info = bool(
+            active_ctx
+            and (
+                active_ctx.get("missing_required_skills")
+                or active_ctx.get("missing_preferred_skills")
+                or active_ctx.get("partial_matches")
+                or active_ctx.get("matched_skills")
+            )
+        )
+        if active_ctx is not None and (
             intent in ("shap_explanation", "readiness_explanation", "compatibility_summary")
             or (intent == "missing_skills" and (not is_learning_order_q or not has_any_skill_gap_info))
         ):
-            det_answer, ass_ev = _build_deterministic_assessment_answer(ctx, intent)
-            focus_skills = (ctx.get("missing_required_skills") or [])[:5]
+            det_answer, ass_ev = _build_deterministic_assessment_answer(active_ctx, intent)
+            focus_skills = (active_ctx.get("missing_required_skills") or [])[:5]
             self.conversations.add_turn(
                 sid,
                 user_message=question,
                 assistant_message=det_answer,
                 intent=intent,
                 focus_skills=focus_skills,
+                used_assessment_context=True,
             )
             return {
                 "status": "success",
@@ -756,8 +806,8 @@ class PersonalizedCareerAssistant:
                 "structured_roadmap": None,
                 "citation_validation": {},
                 "safety": {"prompt_injection_detected": False, "signals": []},
-                "warnings": list(ctx.get("warnings") or []),
-                "limitations": _filter_relevant_limitations(ctx),
+                "warnings": list(active_ctx.get("warnings") or []),
+                "limitations": _filter_relevant_limitations(active_ctx, intent=intent),
                 "timings": {
                     "context_ms": ctx_ms,
                     "retrieval_ms": 0.0,
@@ -767,7 +817,7 @@ class PersonalizedCareerAssistant:
             }
 
         # Hybrid RAG retrieval
-        retrieval_query, filters = build_personalized_retrieval_query(effective_q, ctx, intent)
+        retrieval_query, filters = build_personalized_retrieval_query(effective_q, active_ctx, intent)
         t_ret = time.perf_counter()
         ret = self._get_retriever().retrieve(
             retrieval_query,
@@ -798,7 +848,10 @@ class PersonalizedCareerAssistant:
         warnings.extend(ret.get("warnings") or [])
 
         retrieved_chunks = ret.get("results") or []
-        if (ret.get("status") != "success" or not ret.get("sufficient_evidence")) and ctx is None:
+        if (ret.get("status") != "success" or not ret.get("sufficient_evidence")) and (
+            active_ctx is None
+            or intent not in ("missing_skills", "compatibility_summary", "readiness_explanation", "shap_explanation", "roadmap_request")
+        ):
             return {
                 "status": "insufficient_evidence",
                 "intent": intent,
@@ -833,39 +886,43 @@ class PersonalizedCareerAssistant:
         evidence_map = prompt_pkg["evidence_map"]
         supplied_sources = list(evidence_map.values())
 
-        ass_block = format_assessment_context_block(ctx, intent)
-        hist_block = self.conversations.format_history_for_prompt(sid)
+        ass_block = format_assessment_context_block(active_ctx, intent)
+        hist_block = (
+            self.conversations.format_history_for_prompt(sid)
+            if (followup_info.get("is_followup") or active_ctx is not None)
+            else ""
+        )
         augmented_user_prompt = prompt_pkg["user_prompt"]
-        if ctx is not None:
+        if active_ctx is not None:
             augmented_user_prompt = f"<ASSESSMENT_CONTEXT>\n{ass_block}\n</ASSESSMENT_CONTEXT>\n\n{augmented_user_prompt}"
         if hist_block:
             augmented_user_prompt = f"<CONVERSATION_HISTORY>\n{hist_block}\n</CONVERSATION_HISTORY>\n\n{augmented_user_prompt}"
 
         structured_roadmap: dict[str, Any] | None = None
         if intent == "roadmap_request":
-            structured_roadmap = _build_structured_roadmap(effective_q, ctx, supplied_sources)
+            structured_roadmap = _build_structured_roadmap(effective_q, active_ctx, supplied_sources)
             rm_errors = validate_structured_roadmap(structured_roadmap)
             if rm_errors:
                 warnings.extend(rm_errors)
                 return {
                     "status": "insufficient_evidence",
                     "intent": intent,
-                    "used_assessment_context": ctx is not None,
+                    "used_assessment_context": active_ctx is not None,
                     "session_id": sid,
                     "answer": (
                         "Insufficient evidence to construct a validated learning roadmap: "
                         + "; ".join(rm_errors)
                     ),
                     "assessment_evidence": {
-                        "job_title": ctx.get("job_title"),
-                        "domain": ctx.get("domain"),
-                    } if ctx else {},
+                        "job_title": active_ctx.get("job_title"),
+                        "domain": active_ctx.get("domain"),
+                    } if active_ctx else {},
                     "sources": supplied_sources,
                     "structured_roadmap": None,
                     "citation_validation": {},
                     "safety": {"prompt_injection_detected": False, "signals": []},
                     "warnings": list(dict.fromkeys(warnings)),
-                    "limitations": _filter_relevant_limitations(ctx),
+                    "limitations": _filter_relevant_limitations(active_ctx, intent=intent, sources=supplied_sources),
                     "timings": {
                         "context_ms": ctx_ms,
                         "retrieval_ms": retrieval_ms,
@@ -876,8 +933,8 @@ class PersonalizedCareerAssistant:
 
             answer_text = _format_roadmap_narrative(structured_roadmap)
             cit_val = validate_citations(answer_text, evidence_map)
-            warnings.extend(validate_assessment_consistency(answer_text, ctx))
-            focus_skills = (ctx.get("missing_required_skills") or [])[:5] if ctx else []
+            warnings.extend(validate_assessment_consistency(answer_text, active_ctx))
+            focus_skills = (active_ctx.get("missing_required_skills") or [])[:5] if active_ctx else []
             if not focus_skills:
                 for src in supplied_sources:
                     focus_skills.extend(src.get("skills") or [])
@@ -887,22 +944,23 @@ class PersonalizedCareerAssistant:
                 assistant_message=answer_text.strip(),
                 intent=intent,
                 focus_skills=focus_skills[:6],
+                used_assessment_context=active_ctx is not None,
             )
             ass_ev = (
                 {
-                    "job_title": ctx.get("job_title"),
-                    "domain": ctx.get("domain"),
-                    "missing_required_skills": ctx.get("missing_required_skills"),
-                    "partial_matches": ctx.get("partial_matches"),
-                    "missing_preferred_skills": ctx.get("missing_preferred_skills"),
+                    "job_title": active_ctx.get("job_title"),
+                    "domain": active_ctx.get("domain"),
+                    "missing_required_skills": active_ctx.get("missing_required_skills"),
+                    "partial_matches": active_ctx.get("partial_matches"),
+                    "missing_preferred_skills": active_ctx.get("missing_preferred_skills"),
                 }
-                if ctx
+                if active_ctx
                 else {}
             )
             return {
                 "status": "success",
                 "intent": intent,
-                "used_assessment_context": ctx is not None,
+                "used_assessment_context": active_ctx is not None,
                 "session_id": sid,
                 "answer": answer_text.strip(),
                 "assessment_evidence": ass_ev,
@@ -911,7 +969,7 @@ class PersonalizedCareerAssistant:
                 "citation_validation": cit_val,
                 "safety": {"prompt_injection_detected": False, "signals": []},
                 "warnings": list(dict.fromkeys(warnings)),
-                "limitations": _filter_relevant_limitations(ctx),
+                "limitations": _filter_relevant_limitations(active_ctx, intent=intent, sources=supplied_sources),
                 "timings": {
                     "context_ms": ctx_ms,
                     "retrieval_ms": retrieval_ms,
@@ -930,15 +988,15 @@ class PersonalizedCareerAssistant:
         if gen.get("status") != "success":
             warnings.append(str(gen.get("error") or "Local LLM generation unavailable."))
             # Deterministic fallback using assessment evidence + structured roadmap
-            if ctx is not None and intent in ("missing_skills", "roadmap_request"):
-                fallback_ans, ass_ev = _build_deterministic_assessment_answer(ctx, "missing_skills")
+            if active_ctx is not None and intent in ("missing_skills", "roadmap_request"):
+                fallback_ans, ass_ev = _build_deterministic_assessment_answer(active_ctx, "missing_skills")
                 if structured_roadmap is not None:
                     fallback_ans += (
                         f" Generated deterministic {structured_roadmap['estimated_duration']} roadmap "
                         f"with {len(structured_roadmap['ordered_stages'])} stages."
                     )
             else:
-                ass_ev = {"job_title": ctx.get("job_title")} if ctx else {}
+                ass_ev = {"job_title": active_ctx.get("job_title")} if active_ctx else {}
                 fallback_ans = (
                     "Local LLM generation is currently unavailable; please refer to the verified retrieved sources."
                 )
@@ -947,12 +1005,13 @@ class PersonalizedCareerAssistant:
                 user_message=question,
                 assistant_message=fallback_ans,
                 intent=intent,
-                focus_skills=(ctx.get("missing_required_skills") or [])[:5] if ctx else [],
+                focus_skills=(active_ctx.get("missing_required_skills") or [])[:5] if active_ctx else [],
+                used_assessment_context=active_ctx is not None,
             )
             return {
                 "status": "llm_unavailable" if gen.get("status") == "unavailable" else "llm_error",
                 "intent": intent,
-                "used_assessment_context": ctx is not None,
+                "used_assessment_context": active_ctx is not None,
                 "session_id": sid,
                 "answer": fallback_ans,
                 "assessment_evidence": ass_ev,
@@ -961,7 +1020,7 @@ class PersonalizedCareerAssistant:
                 "citation_validation": {},
                 "safety": {"prompt_injection_detected": False, "signals": []},
                 "warnings": list(dict.fromkeys(warnings)),
-                "limitations": _filter_relevant_limitations(ctx),
+                "limitations": _filter_relevant_limitations(active_ctx, intent=intent, sources=supplied_sources),
                 "timings": {
                     "context_ms": ctx_ms,
                     "retrieval_ms": retrieval_ms,
@@ -998,9 +1057,21 @@ class PersonalizedCareerAssistant:
                     "[unverified-url-removed]",
                     answer_text,
                 )
-        warnings.extend(validate_assessment_consistency(answer_text, ctx))
+        warnings.extend(validate_assessment_consistency(answer_text, active_ctx))
 
-        focus_skills = (ctx.get("missing_required_skills") or [])[:5] if ctx else []
+        self_insuff = admits_insufficient_evidence(answer_text) and intent not in (
+            "missing_skills",
+            "compatibility_summary",
+            "readiness_explanation",
+            "shap_explanation",
+            "roadmap_request",
+        )
+        if self_insuff:
+            warnings.append("Generated answer indicated insufficient verified evidence for this query.")
+
+        focus_skills: list[str] = (active_ctx.get("missing_required_skills") or [])[:5] if active_ctx else []
+        if not focus_skills:
+            focus_skills = list(process_query(question, expand_esco=False).get("recognized_skills") or [])
         if not focus_skills:
             for src in supplied_sources:
                 focus_skills.extend(src.get("skills") or [])
@@ -1010,30 +1081,37 @@ class PersonalizedCareerAssistant:
             assistant_message=answer_text.strip(),
             intent=intent,
             focus_skills=focus_skills[:6],
+            used_assessment_context=active_ctx is not None,
         )
 
         ass_ev = (
             {
-                "job_title": ctx.get("job_title"),
-                "domain": ctx.get("domain"),
-                "missing_required_skills": ctx.get("missing_required_skills"),
-                "partial_matches": ctx.get("partial_matches"),
-                "missing_preferred_skills": ctx.get("missing_preferred_skills"),
+                "job_title": active_ctx.get("job_title"),
+                "domain": active_ctx.get("domain"),
+                "missing_required_skills": active_ctx.get("missing_required_skills"),
+                "partial_matches": active_ctx.get("partial_matches"),
+                "missing_preferred_skills": active_ctx.get("missing_preferred_skills"),
             }
-            if ctx
+            if active_ctx
             else {}
         )
 
-        relevant_limitations = _filter_relevant_limitations(ctx)
+        final_sources = cit_val["cited_sources"] if cit_val["cited_sources"] else supplied_sources
+        relevant_limitations = _filter_relevant_limitations(active_ctx, intent=intent, sources=final_sources)
+        final_status = (
+            "insufficient_evidence"
+            if self_insuff
+            else ("success" if not warnings else "success_with_warnings")
+        )
 
         return {
-            "status": "success" if not warnings else "success_with_warnings",
+            "status": final_status,
             "intent": intent,
-            "used_assessment_context": ctx is not None,
+            "used_assessment_context": active_ctx is not None,
             "session_id": sid,
             "answer": answer_text.strip(),
             "assessment_evidence": ass_ev,
-            "sources": cit_val["cited_sources"] if cit_val["cited_sources"] else supplied_sources,
+            "sources": [] if self_insuff and not cit_val["cited_sources"] else final_sources,
             "structured_roadmap": structured_roadmap,
             "citation_validation": {
                 "citations_found": cit_val["citations_found"],

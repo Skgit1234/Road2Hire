@@ -18,6 +18,23 @@ from AI.RAG.prompt_builder import (
 MAX_QUESTION_CHARS = 2000
 _CITATION_TAG_RE = re.compile(r"\[(S\d+)\]")
 _URL_RE = re.compile(r"https?://[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s)\]>\"']*", re.IGNORECASE)
+_SELF_ADMITTED_INSUFF_RE = re.compile(
+    r"\b(?:"
+    r"available(?:\s+verified)?\s+evidence\s+(?:is\s+insufficient|does\s+not\s+(?:provide|contain|include|support))|"
+    r"provided\s+evidence\s+does\s+not\s+(?:provide|contain|include|support|answer)|"
+    r"do\s+not\s+have\s+enough\s+verified\s+evidence|"
+    r"not\s+available\s+in\s+the\s+provided\s+evidence|"
+    r"cannot\s+(?:provide|determine|answer)\b[^.\n]{0,80}\b(?:not\s+available|insufficient|does\s+not\s+(?:provide|contain))"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def admits_insufficient_evidence(answer_text: str) -> bool:
+    """Return True when generated prose explicitly states the evidence cannot answer the query."""
+    if not isinstance(answer_text, str) or not answer_text.strip():
+        return False
+    return bool(_SELF_ADMITTED_INSUFF_RE.search(answer_text))
 
 
 def validate_citations(
@@ -257,10 +274,14 @@ class RAGResponseGenerator:
         if not cit_val["has_valid_citations"]:
             warnings.append("Generated answer did not include explicit [S#] citations.")
 
+        self_insuff = admits_insufficient_evidence(answer_text)
+        if self_insuff:
+            warnings.append("Generated answer indicated insufficient verified evidence for this query.")
+
         return {
-            "status": "success" if not warnings else "success_with_warnings",
+            "status": "insufficient_evidence" if self_insuff else ("success" if not warnings else "success_with_warnings"),
             "retrieval_status": ret.get("status"),
-            "generation_status": "success",
+            "generation_status": "abstained_insufficient_evidence" if self_insuff else "success",
             "question": question,
             "answer": answer_text.strip(),
             "sources": cit_val["cited_sources"] if cit_val["cited_sources"] else supplied_sources,

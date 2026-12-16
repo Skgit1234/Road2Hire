@@ -67,15 +67,25 @@ _SHAP_RE = re.compile(
     re.IGNORECASE,
 )
 _READINESS_RE = re.compile(
-    r"\b(?:readiness|ready|abstain|abstention|ood|out[-\s]of[-\s]distribution|prediction|predicted)\b",
+    r"\b(?:readiness|ready|abstain|abstention|ood|out[-\s]of[-\s]distribution|"
+    r"(?:readiness|model|my|this)\s+prediction|predicted\s+(?:class|readiness))\b",
     re.IGNORECASE,
 )
 _MISSING_RE = re.compile(
-    r"\b(?:missing|skill\s+gaps?|gaps?|learn\s+first|improve\s+my\s+skills?|which\s+skills?|what\s+skills?\s+(?:am\s+i|do\s+i))\b",
+    r"\b(?:missing|skill\s+gaps?|gaps?|learn\s+first|learn\s+next|improve\s+my\s+skills?|"
+    r"which\s+skills?|what\s+skills?\s+(?:am\s+i|do\s+i)|"
+    r"(?:what|which\s+skills?)\s+should\s+i\s+(?:learn|study)\s+(?:next|first))\b",
     re.IGNORECASE,
 )
 _COMPAT_RE = re.compile(
-    r"\b(?:compatibility|match|fit|summary|overview|how\s+did\s+i\s+do|coverage)\b",
+    r"\b(?:compatibility|compatible|match|fit|summary|overview|how\s+did\s+i\s+do|coverage)\b",
+    re.IGNORECASE,
+)
+_PERSONAL_CONTEXT_CUE_RE = re.compile(
+    r"\b(?:my\s+(?:skills?|gaps?|missing|resume|profile|assessment|score|compatibility|readiness|job|role|target|interview)|"
+    r"am\s+i|do\s+i\s+(?:have|need|miss)|based\s+on\s+my|for\s+this\s+(?:job|role)|"
+    r"missing|skill\s+gaps?|this\s+job|that\s+job|this\s+role|that\s+role|target\s+(?:job|role)|"
+    r"resume|assessment|compatibility|compatible)\b",
     re.IGNORECASE,
 )
 
@@ -245,6 +255,66 @@ _DOMAIN_ALLOWED = {
     "cybersecurity",
     "qa_testing",
 }
+
+
+def should_use_assessment_context(
+    question: str,
+    intent: str,
+    *,
+    is_followup: bool = False,
+    prev_turn_used_assessment: bool = False,
+    has_assessment: bool = False,
+    ctx: dict[str, Any] | None = None,
+) -> bool:
+    """Decide whether a query should incorporate session assessment context.
+
+    Prevents unrelated target-job/resume contamination on general technical questions
+    (e.g., 'What is AI?', 'What is Docker?') while preserving personalization for
+    gap/compatibility/roadmap queries and assessment follow-ups.
+    """
+    if not has_assessment:
+        return False
+    q = " ".join((question or "").strip().split())
+    has_personal_cue = bool(_PERSONAL_CONTEXT_CUE_RE.search(q))
+
+    if intent in ("compatibility_summary", "readiness_explanation", "shap_explanation", "roadmap_request"):
+        return True
+    if intent == "missing_skills":
+        if is_followup and not has_personal_cue and not prev_turn_used_assessment:
+            return False
+        return True
+    if intent == "general_career":
+        if is_followup:
+            return prev_turn_used_assessment or has_personal_cue
+        return has_personal_cue
+
+    # learning_resources, project_recommendation, interview_prep
+    if is_followup:
+        return prev_turn_used_assessment or has_personal_cue
+    if has_personal_cue:
+        return True
+    # Generic requests without an outside topic ("Help me prepare for interviews.") personalize,
+    # whereas an explicit outside technical topic without personal cues stays general.
+    q_cf = q.casefold()
+    if ctx:
+        role = str(ctx.get("job_title") or "").strip().casefold()
+        if role and role in q_cf:
+            return True
+        known_skills = {
+            str(s).strip().casefold()
+            for s in (
+                (ctx.get("required_skills") or [])
+                + (ctx.get("preferred_skills") or [])
+                + (ctx.get("missing_required_skills") or [])
+            )
+            if str(s).strip()
+        }
+        if any(re.search(rf"(?<!\w){re.escape(sk)}(?!\w)", q_cf) for sk in known_skills):
+            return True
+    from AI.RAG.query_processor import process_query
+
+    rec_skills = process_query(q, expand_esco=False).get("recognized_skills") or []
+    return not bool(rec_skills)
 
 
 def build_personalized_retrieval_query(
