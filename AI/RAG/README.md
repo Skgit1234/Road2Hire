@@ -18,6 +18,22 @@ Independent RAG knowledge base preparation module for Road2Hire.
 - `keyword_retriever.py`: `BM25KeywordRetriever` with technical-term-preserving tokenization (`C++`, `C#`, `CI/CD`, `.NET`, `Node.js`).
 - `query_processor.py`: Optional bounded ESCO & verified alias query expansion (`process_query`).
 - `hybrid_retriever.py`: `HybridRetriever` with `semantic`, `keyword`, and `hybrid` (RRF) modes, metadata filtering, and `insufficient_evidence` handling.
+- `llm_client.py`: Local Ollama HTTP API client (`OllamaClient`) targeting `llama3.2:3b` (`http://localhost:11434`, `num_ctx=4096`, `temperature=0.2`, `max_tokens=512`).
+- `prompt_builder.py`: Citation-tagged grounded prompt builder (`build_grounded_prompt`) with context-budget enforcement and prompt-injection detection.
+- `response_generator.py`: End-to-end `RAGResponseGenerator` and `generate_rag_answer()` connecting `HybridRetriever` → `PromptBuilder` → `OllamaClient` → `validate_citations()`.
+
+## Local Ollama & Llama 3.2 3B Setup
+1. Install Ollama locally and pull `llama3.2:3b` (`ollama pull llama3.2:3b`).
+2. Ensure Ollama is serving at `http://localhost:11434`. If Ollama is unavailable, `RAGResponseGenerator` degrades gracefully (`status="llm_unavailable"`) and returns the verified retrieved sources.
+3. **License & Attribution**: Uses Meta Llama 3.2 (`llama3.2:3b`, Q4_K_M GGUF) under the **Llama 3.2 Community License Agreement** (September 25, 2024). Retain the license notice and *"Built with Llama"* attribution when redistributing or deploying.
+4. **Performance Note (CPU-only)**: On Intel Core i5-12500H (16 GB RAM, 100% CPU), `llama3.2:3b` runs at ~13–14.5 tokens/sec (~19–37s per grounded response with `top_k=4`).
+
+## Generate RAG Answers
+```python
+from AI.RAG import generate_rag_answer
+res = generate_rag_answer("How should I learn Docker and Kubernetes?", top_k=4)
+print(res["answer"])
+```
 
 ## Build Locally
 ```powershell
