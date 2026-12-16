@@ -23,12 +23,26 @@ from AI.RAG.embedding_generator import (
     l2_normalize,
     validate_embeddings,
 )
+from AI.RAG.hybrid_retriever import (
+    DEFAULT_RRF_K,
+    DEFAULT_SEMANTIC_MIN_SCORE,
+    VALID_RETRIEVAL_MODES,
+    HybridRetriever,
+    create_hybrid_retriever,
+    matches_metadata_filters,
+    reciprocal_rank_fusion,
+    retrieve_knowledge,
+)
 from AI.RAG.index_builder import (
     DEFAULT_INDEX_DIR,
     build_vector_index,
     load_kb_chunks,
     load_vector_index,
     search_knowledge_base,
+)
+from AI.RAG.keyword_retriever import (
+    BM25KeywordRetriever,
+    tokenize_technical_text,
 )
 from AI.RAG.knowledge_base_builder import (
     CURATED_CAREER_PATHWAYS,
@@ -48,6 +62,7 @@ from AI.RAG.knowledge_schema import (
     validate_knowledge_chunk,
     validate_knowledge_document,
 )
+from AI.RAG.query_processor import process_query
 from AI.RAG.vector_store import (
     INDEX_SCHEMA_VERSION,
     FAISSVectorStore,
@@ -55,6 +70,7 @@ from AI.RAG.vector_store import (
 )
 
 __all__ = [
+    "BM25KeywordRetriever",
     "CURATED_CAREER_PATHWAYS",
     "CURATED_OFFICIAL_DOCS",
     "DEFAULT_BATCH_SIZE",
@@ -65,12 +81,16 @@ __all__ = [
     "DEFAULT_MAX_CHUNK_TOKENS",
     "DEFAULT_MINILM_MODEL_NAME",
     "DEFAULT_OVERLAP_TOKENS",
+    "DEFAULT_RRF_K",
+    "DEFAULT_SEMANTIC_MIN_SCORE",
     "EMBEDDING_DIMENSION",
     "FAISSVectorStore",
+    "HybridRetriever",
     "INDEX_SCHEMA_VERSION",
     "RAG_KB_SCHEMA_VERSION",
     "StaleIndexError",
     "VALID_RAG_DOMAINS",
+    "VALID_RETRIEVAL_MODES",
     "VALID_SOURCE_TYPES",
     "VALID_VERIFICATION_STATUSES",
     "build_knowledge_base",
@@ -79,6 +99,7 @@ __all__ = [
     "classify_rag_domain",
     "clean_text",
     "count_tokens",
+    "create_hybrid_retriever",
     "deduplicate_documents",
     "detect_pii_signals",
     "encode_query",
@@ -91,8 +112,13 @@ __all__ = [
     "load_vector_index",
     "make_chunk_id",
     "make_doc_id",
+    "matches_metadata_filters",
     "process_documents",
+    "process_query",
+    "reciprocal_rank_fusion",
+    "retrieve_knowledge",
     "search_knowledge_base",
+    "tokenize_technical_text",
     "validate_embeddings",
     "validate_knowledge_chunk",
     "validate_knowledge_document",
