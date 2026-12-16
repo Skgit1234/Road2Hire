@@ -357,3 +357,120 @@ def test_normal_multiline_jd_preserves_title_seniority_and_classification(stub_e
     assert res["seniority"] == "mid"
     assert {"Python", "SQL"} <= {s["normalized_name"] for s in res["required_skills"]}
     assert {"Docker", "Kubernetes"} <= {s["normalized_name"] for s in res["preferred_skills"]}
+
+
+def test_data_analyst_jd_header_numbered_sections_and_categorized_skills() -> None:
+    jd = """JOB DESCRIPTION (JD)
+Position: Data Analyst
+Department: Data Analytics / Business Intelligence
+Job Type: Full-Time
+Experience: 1-3 Years
+Qualification: Bachelor's Degree
+
+1. Role Overview
+Analyze business data and build dashboards.
+
+3. Technical Skills Required
+Programming & Querying:
+- Python
+- SQL
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+
+BI & Visualization:
+- Power BI or Tableau
+- Microsoft Excel
+- Power Query
+
+Analytics & Statistics:
+- Statistical analysis
+- Hypothesis testing
+- ETL
+- Data cleaning
+- Data transformation
+- Data validation
+
+4. Preferred Qualifications
+- Experience with Airflow or dbt is a plus.
+- Familiarity with cloud platforms (AWS, Azure, GCP), Git, Machine Learning, Business Intelligence, and Data Warehousing.
+
+Tools and Technologies:
+- Docker
+"""
+    res = parse_job_description(jd, job_id="jd_da_real")
+    assert validate_jd_output(res) == []
+    assert res["job_title"] == "Data Analyst"
+    assert res["domain"] == "data_science_analytics"
+    req_names = {s["normalized_name"] for s in res["required_skills"]}
+    pref_names = {s["normalized_name"] for s in res["preferred_skills"]}
+    uncl_names = {s["normalized_name"] for s in res["unclassified_skills"]}
+    assert {"Python", "SQL", "Pandas", "NumPy", "Matplotlib", "Seaborn", "Microsoft Excel", "Power Query", "ETL"} <= req_names
+    assert "SQL Server" not in req_names  # Overlapping substring deduplicated in favor of Microsoft SQL Server
+    assert {"Airflow", "dbt", "AWS", "Azure", "GCP", "Git", "Machine Learning", "Business Intelligence", "Data Warehousing"} <= pref_names
+    assert "Docker" in uncl_names and "Docker" not in req_names
+    assert any({"Power BI", "Tableau"} == set(g["options"]) and g["requirement_category"] == "required" for g in res["alternative_requirement_groups"])
+
+    # Designation / Position Title labels also supported
+    assert parse_job_description("JOB POSTING\nDesignation: QA Engineer\nRequired: Pytest")["job_title"] == "QA Engineer"
+    assert parse_job_description("Position Title: Cloud Architect\nRequired: AWS")["job_title"] == "Cloud Architect"
+
+
+def test_requirement_precedence_and_certification_isolation() -> None:
+    from AI.Job_Matching import match_resume_to_job
+
+    jd = (
+        "Position: Data Analyst\n"
+        "2. Roles and Responsibilities\n"
+        "Develop interactive dashboards using Power BI or Tableau.\n"
+        "3. Technical Skills Required\n"
+        "Python\n"
+        "SQL\n"
+        "Microsoft Power BI\n"
+        "Tableau\n"
+        "7. Preferred Qualifications\n"
+        "Certification in Microsoft Power BI, Tableau, Python, or SQL.\n"
+        "Experience with AWS or Azure.\n"
+        "9. Tools and Technologies\n"
+        "Python, SQL, Power BI, Tableau\n"
+    )
+    res = parse_job_description(jd, job_id="jd_prec")
+    assert validate_jd_output(res) == []
+
+    req_names = [s["normalized_name"] for s in res["required_skills"]]
+    pref_names = [s["normalized_name"] for s in res["preferred_skills"]]
+    uncl_names = [s["normalized_name"] for s in res["unclassified_skills"]]
+
+    # Required skills must never be downgraded by later preferred/unclassified/certification mentions
+    for sk in ("Python", "SQL", "Power BI", "Tableau"):
+        assert sk in req_names
+        assert sk not in pref_names
+        assert sk not in uncl_names
+
+    # No duplicate requirement entries across sections
+    assert len(req_names) == len(set(req_names))
+
+    # Certification mention recorded in certifications, not as a Python/SQL technical alt group
+    assert any("Certification in Microsoft Power BI" in c["name"] for c in res["certifications"])
+    assert not any(
+        set(g["options"]) == {"Python", "SQL"}
+        for g in res["alternative_requirement_groups"]
+    )
+    # Responsibilities "Power BI or Tableau" alt group preserved as unclassified,
+    # and preferred "AWS or Azure" alt group preserved as preferred
+    assert any(
+        set(g["options"]) == {"Power BI", "Tableau"} and g["requirement_category"] == "unclassified"
+        for g in res["alternative_requirement_groups"]
+    )
+    assert any(
+        set(g["options"]) == {"AWS", "Azure"} and g["requirement_category"] == "preferred"
+        for g in res["alternative_requirement_groups"]
+    )
+
+    # Matching: Python only on resume -> 1/4 required (0.25), 0/1 preferred (0.0), no duplicate scoring
+    match_res = match_resume_to_job({"skills": ["Python"]}, res)
+    assert match_res["required_coverage"] == 0.25
+    assert match_res["preferred_coverage"] == 0.0
+    assert len(match_res["missing_required_skills"]) == 3
+    assert {m["requirement"] for m in match_res["missing_required_skills"]} == {"SQL", "Power BI", "Tableau"}

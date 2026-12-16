@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 VALID_ASSISTANT_INTENTS: tuple[str, ...] = (
+    "conversational_greeting",
     "roadmap_request",
     "project_recommendation",
     "interview_prep",
@@ -16,6 +17,39 @@ VALID_ASSISTANT_INTENTS: tuple[str, ...] = (
     "compatibility_summary",
     "general_career",
 )
+
+_TECH_OR_CAREER_TERMS_RE = re.compile(
+    r"\b(?:python|sql|docker|kubernetes|aws|azure|gcp|terraform|pandas|numpy|pytorch|"
+    r"scikit|java|javascript|c\+\+|c#|pytest|playwright|owasp|roadmap|skills?|gaps?|"
+    r"missing|readiness|shap|project|interview|resume|job|career|analyst|engineer|devops)\b",
+    re.IGNORECASE,
+)
+_GREETING_RE = re.compile(
+    r"^(?:hi+|hello+|hey+|good\s+(?:morning|afternoon|evening)|hi\s+there|hello\s+there)[!.,\s]*$",
+    re.IGNORECASE,
+)
+_THANKS_RE = re.compile(r"^(?:thanks|thank\s+you|thx|appreciate\s+it)[!.,\s]*$", re.IGNORECASE)
+_FAREWELL_RE = re.compile(r"^(?:bye|goodbye|see\s+you)[!.,\s]*$", re.IGNORECASE)
+_CAPABILITIES_RE = re.compile(
+    r"^(?:who\s+are\s+you|what\s+can\s+you\s+do|how\s+can\s+you\s+help|help)[?!.,\s]*$",
+    re.IGNORECASE,
+)
+
+
+def classify_conversational_turn(question: str) -> str | None:
+    """Conservatively detect greetings, thanks, farewells, or capability questions."""
+    q = " ".join((question or "").strip().split())
+    if not q or len(q.split()) > 6 or _TECH_OR_CAREER_TERMS_RE.search(q):
+        return None
+    if _GREETING_RE.match(q):
+        return "greeting"
+    if _THANKS_RE.match(q):
+        return "thanks"
+    if _FAREWELL_RE.match(q):
+        return "farewell"
+    if _CAPABILITIES_RE.match(q):
+        return "capabilities"
+    return None
 
 _ROADMAP_RE = re.compile(
     r"\b(?:roadmap|learning\s+plan|study\s+plan|\d+[-\s]*(?:day|week|month)s?|"
@@ -119,8 +153,12 @@ def extract_assessment_context(assessment: dict[str, Any] | None) -> dict[str, A
         "seniority": jd.get("seniority"),
         "required_skills": _extract_skill_names(jd.get("required_skills"), ("normalized_name", "original_mention")),
         "preferred_skills": _extract_skill_names(jd.get("preferred_skills"), ("normalized_name", "original_mention")),
-        "matched_skills": _extract_skill_names(sg.get("matched_skills"), ("requirement", "matched_skill")),
-        "partial_matches": _extract_skill_names(sg.get("partial_matches"), ("requirement", "matched_skill")),
+        "matched_skills": _extract_skill_names(
+            sg.get("matched_skills"), ("target_requirement", "requirement", "matched_skill", "candidate_skill")
+        ),
+        "partial_matches": _extract_skill_names(
+            sg.get("partial_matches"), ("target_requirement", "requirement", "matched_skill", "candidate_skill")
+        ),
         "missing_required_skills": _extract_skill_names(sg.get("missing_required_skills"), ("requirement",)),
         "missing_preferred_skills": _extract_skill_names(sg.get("missing_preferred_skills"), ("requirement",)),
         "required_coverage": sg.get("required_coverage"),
@@ -199,6 +237,16 @@ def classify_intent(question: str, *, has_assessment: bool = False) -> str:
     return "general_career"
 
 
+_DOMAIN_ALLOWED = {
+    "software_development",
+    "ai_ml",
+    "data_science_analytics",
+    "cloud_devops",
+    "cybersecurity",
+    "qa_testing",
+}
+
+
 def build_personalized_retrieval_query(
     question: str,
     ctx: dict[str, Any] | None,
@@ -221,24 +269,26 @@ def build_personalized_retrieval_query(
     missing_pref = list(ctx.get("missing_preferred_skills") or [])
     focus_skills = (missing_req[:4] + partial[:2] + missing_pref[:2])[:5]
     role = str(ctx.get("job_title") or "").strip()
+    domain = str(ctx.get("domain") or "").strip()
 
-    filters = None
+    filters_dict: dict[str, Any] = {}
+    if domain in _DOMAIN_ALLOWED:
+        filters_dict["domain"] = domain
     if intent == "project_recommendation":
-        filters = {"source_type": "project_recommendation"}
+        filters_dict["source_type"] = "project_recommendation"
     elif intent == "interview_prep":
-        filters = {"source_type": "interview_prep"}
+        filters_dict["source_type"] = "interview_prep"
     elif intent == "learning_resources":
-        filters = {"source_type": ["learning_resource", "official_documentation", "skill_sequence"]}
+        filters_dict["source_type"] = ["learning_resource", "official_documentation", "skill_sequence"]
     elif intent == "roadmap_request":
-        filters = {
-            "source_type": [
-                "skill_sequence",
-                "learning_resource",
-                "official_documentation",
-                "project_recommendation",
-                "career_pathway",
-            ]
-        }
+        filters_dict["source_type"] = [
+            "skill_sequence",
+            "learning_resource",
+            "official_documentation",
+            "project_recommendation",
+            "career_pathway",
+        ]
+    filters = filters_dict or None
 
     # Append focus skills if the user's question doesn't already name specific skills
     q_cf = q.casefold()

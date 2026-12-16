@@ -8,61 +8,44 @@ from typing import Any
 from AI.Job_Description_Processing.jd_schema import build_empty_jd_output
 from AI.Skill_Extraction.esco_taxonomy import get_esco_taxonomy
 from AI.Skill_Extraction.skill_extractor import (
-    SKILL_SYNONYMS,
+    CURATED_TECH_SKILLS,
+    SHARED_TECH_SKILL_SYNONYMS,
     get_skill_matcher,
-    load_esco_skill_vocabulary,
-    load_skill_vocabulary,
+    load_shared_skill_vocabulary,
 )
 from AI.Skill_Extraction.skill_taxonomy_mapper import map_skills_to_complete_esco
 
-# Curated technical aliases supplementing SKILL_SYNONYMS without modifying existing modules
-JD_SKILL_SYNONYMS: dict[str, str] = {
-    **SKILL_SYNONYMS,
-    "golang": "Go",
-    "k8s": "Kubernetes",
-    "postgres": "PostgreSQL",
-    "postgresql": "PostgreSQL",
-    "js": "JavaScript",
-    "ts": "TypeScript",
-    "tf": "TensorFlow",
-    "pytorch": "PyTorch",
-    "fastapi": "FastAPI",
-    "nextjs": "Next.js",
-    "next.js": "Next.js",
-    "nodejs": "Node.js",
-    "node.js": "Node.js",
-    "ci/cd": "CI/CD",
-}
-
-CURATED_TECH_SKILLS = [
-    "Python", "Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "Rust",
-    "R", "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Docker", "Kubernetes",
-    "AWS", "Azure", "GCP", "Terraform", "Linux", "Git", "CI/CD", "FastAPI", "Django",
-    "Flask", "React", "Next.js", "Node.js", "PyTorch", "TensorFlow", "Scikit-learn",
-    "Pandas", "NumPy", "Spark", "Airflow", "Kafka", "GraphQL", "REST API",
-    "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Cybersecurity",
-    "Selenium", "Playwright", "Pytest", "Jenkins", "Ansible",
-]
+# Reuse the shared resume/JD synonym table to prevent vocabulary drift.
+JD_SKILL_SYNONYMS: dict[str, str] = SHARED_TECH_SKILL_SYNONYMS
 
 # Section heading patterns
 _REQUIRED_HEADING_RE = re.compile(
-    r"^(?:required(?:\s+qualifications|\s+skills|\s+experience)?|must[\s-]have|minimum\s+qualifications|"
+    r"^(?:required(?:\s+technical)?(?:\s+qualifications|\s+skills|\s+experience)?|"
+    r"technical\s+skills\s+required|skills\s+required|core\s+competencies|key\s+skills|"
+    r"must[\s-]have(?:\s+skills)?|minimum\s+qualifications|"
     r"essential(?:\s+skills|\s+requirements)?|basic\s+qualifications|what\s+you\s+bring|"
     r"requirements|qualifications)\s*:?\s*$",
     re.IGNORECASE,
 )
 _PREFERRED_HEADING_RE = re.compile(
-    r"^(?:preferred(?:\s+qualifications|\s+skills)?|nice[\s-]to[\s-]have|bonus(?:\s+points|\s+skills)?|"
-    r"desirable(?:\s+skills)?|optional(?:\s+skills)?|plus)\s*:?\s*$",
+    r"^(?:preferred(?:\s+qualifications|\s+skills)?|nice[\s-]to[\s-]have|good\s+to\s+have|"
+    r"bonus(?:\s+points|\s+skills)?|desirable(?:\s+skills)?|optional(?:\s+skills)?|plus)\s*:?\s*$",
     re.IGNORECASE,
 )
 _RESP_HEADING_RE = re.compile(
     r"^(?:responsibilities|key\s+responsibilities|what\s+you['’]?ll\s+do|your\s+role|"
-    r"duties|role\s+overview|day[\s-]to[\s-]day)\s*:?\s*$",
+    r"duties|role\s+overview|job\s+summary|overview|day[\s-]to[\s-]day)\s*:?\s*$",
     re.IGNORECASE,
 )
-_EDU_HEADING_RE = re.compile(r"^(?:education|academic\s+requirements)\s*:?\s*$", re.IGNORECASE)
+_EDU_HEADING_RE = re.compile(
+    r"^(?:education|educational\s+qualifications|academic\s+requirements)\s*:?\s*$",
+    re.IGNORECASE,
+)
 _CERT_HEADING_RE = re.compile(r"^(?:certifications?|licenses?)\s*:?\s*$", re.IGNORECASE)
+_TOOLS_TABLE_HEADING_RE = re.compile(
+    r"^(?:tools\s+and\s+technologies|technologies\s+used|tech\s+stack)\s*:?\s*$",
+    re.IGNORECASE,
+)
 
 # Sentence-level classification cues
 _REQUIRED_CUE_RE = re.compile(
@@ -122,6 +105,11 @@ _CERT_PATTERNS = [
     ("PMP", re.compile(r"\bpmp\b", re.IGNORECASE)),
 ]
 
+_CERT_STATEMENT_RE = re.compile(
+    r"^\s*(?:certifications?\b|relevant\b.*\bcertifications?\b)",
+    re.IGNORECASE,
+)
+
 # Short ambiguous skill names requiring strict context
 _SHORT_AMBIGUOUS = {"c", "r", "go"}
 _GO_FALSE_CONTEXT_RE = re.compile(
@@ -135,25 +123,49 @@ _C_FALSE_CONTEXT_RE = re.compile(
 _R_FALSE_CONTEXT_RE = re.compile(r"\br\s*&\s*d\b", re.IGNORECASE)
 
 
+_EXPLICIT_TITLE_RE = re.compile(
+    r"^(?:job\s+title|position\s+title|position|role|designation|title)\s*:\s*(.+)$",
+    re.IGNORECASE,
+)
+_GENERIC_DOC_HEADER_RE = re.compile(
+    r"^(?:job\s+description(?:\s*\(jd\))?|role\s+description|job\s+posting|career\s+opportunity|position\s+overview)\s*:?\s*$",
+    re.IGNORECASE,
+)
+_METADATA_LINE_RE = re.compile(
+    r"^(?:department|job\s+type|employment\s+type|work\s+mode|location|experience|qualification|salary|compensation|reports\s+to)\s*:",
+    re.IGNORECASE,
+)
+
+
 def _infer_title(text: str, explicit_title: str | None) -> str | None:
     if explicit_title and explicit_title.strip():
         return explicit_title.strip()
-    for raw_line in text.splitlines():
-        line = raw_line.strip(" \t•-*")
+    lines = [ln.strip(" \t•-*") for ln in text.splitlines()]
+    # Pass 1: Look for explicit title labels (Position:, Job Title:, Role:, Designation:, etc.)
+    for line in lines[:15]:
         if not line:
             continue
-        m = re.match(r"^(?:job\s+title|title|role|position)\s*:\s*(.+)$", line, re.IGNORECASE)
+        m = _EXPLICIT_TITLE_RE.match(line)
         if m:
-            return m.group(1).strip()
+            candidate = m.group(1).strip()
+            if candidate and not _GENERIC_DOC_HEADER_RE.match(candidate):
+                return candidate
+    # Pass 2: Fall back to first non-generic, non-metadata, non-heading line
+    for line in lines[:10]:
+        if not line:
+            continue
         if (
-            len(line) <= 80
-            and not line.endswith(".")
-            and not _REQUIRED_HEADING_RE.match(line)
-            and not _PREFERRED_HEADING_RE.match(line)
-            and not _RESP_HEADING_RE.match(line)
-            and not _EDU_HEADING_RE.match(line)
-            and not _CERT_HEADING_RE.match(line)
+            _GENERIC_DOC_HEADER_RE.match(line)
+            or _METADATA_LINE_RE.match(line)
+            or _REQUIRED_HEADING_RE.match(line)
+            or _PREFERRED_HEADING_RE.match(line)
+            or _RESP_HEADING_RE.match(line)
+            or _EDU_HEADING_RE.match(line)
+            or _CERT_HEADING_RE.match(line)
+            or _TOOLS_TABLE_HEADING_RE.match(line)
         ):
+            continue
+        if len(line) <= 80 and not line.endswith("."):
             return line
         break
     return None
@@ -201,27 +213,11 @@ def _infer_seniority(title: str | None, text: str) -> str:
 
 
 def _build_jd_matcher(taxonomy: Any) -> Any:
-    vocab: list[str] = []
-    try:
-        vocab.extend(load_skill_vocabulary())
-    except Exception:
-        pass
-    vocab.extend(CURATED_TECH_SKILLS)
-    try:
-        esco_vocab = load_esco_skill_vocabulary(taxonomy=taxonomy, include_alt_labels=False)
-        # Include ESCO phrases >= 4 chars (or explicit short tech skills) to limit noisy 2-3 char matches
-        for s in esco_vocab:
-            if len(s) >= 4:
-                vocab.append(s)
-    except Exception:
-        pass
-    seen_cf: set[str] = set()
-    deduped: list[str] = []
-    for item in vocab:
-        s = item.strip()
-        if s and s.casefold() not in seen_cf:
-            seen_cf.add(s.casefold())
-            deduped.append(s)
+    deduped = load_shared_skill_vocabulary(
+        taxonomy=taxonomy,
+        include_alt_labels=False,
+        min_esco_length=4,
+    )
     return get_skill_matcher(deduped, synonyms=JD_SKILL_SYNONYMS)
 
 
@@ -294,7 +290,7 @@ _INLINE_HEADING_BREAK_RE = re.compile(
     re.IGNORECASE,
 )
 
-_INLINE_TITLE_PREFIX_RE = re.compile(r"^(?:job\s+title|title|role|position)\s*:\s*(.+)$", re.IGNORECASE)
+_INLINE_TITLE_PREFIX_RE = re.compile(r"^(?:job\s+title|position\s+title|title|role|position|designation)\s*:\s*(.+)$", re.IGNORECASE)
 _INLINE_SUMMARY_PREFIX_RE = re.compile(
     r"^(?:job\s+summary|summary|role\s+overview|overview|about\s+the\s+role|about\s+us)\s*:\s*(.+)$",
     re.IGNORECASE,
@@ -303,7 +299,7 @@ _INLINE_RESP_PREFIX_RE = re.compile(
     r"^(?:key\s+responsibilities|responsibilities|duties|what\s+you['’]?ll\s+do|your\s+role|day[\s-]to[\s-]day)\s*:\s*(.+)$",
     re.IGNORECASE,
 )
-_INLINE_EDU_PREFIX_RE = re.compile(r"^(?:education|academic\s+requirements)\s*:\s*(.+)$", re.IGNORECASE)
+_INLINE_EDU_PREFIX_RE = re.compile(r"^(?:education|educational\s+qualifications|qualifications?|academic\s+requirements)\s*:\s*(.+)$", re.IGNORECASE)
 _INLINE_CERT_PREFIX_RE = re.compile(r"^(?:certifications?|licenses?)\s*:\s*(.+)$", re.IGNORECASE)
 
 
@@ -324,6 +320,9 @@ def _split_segments(text: str) -> list[tuple[str, str]]:
         if not line:
             continue
         cleaned_heading = line.lstrip("•-*# ").strip()
+        cleaned_heading = re.sub(r"^\d{1,2}\s*[.)]\s+", "", cleaned_heading).strip()
+        if _GENERIC_DOC_HEADER_RE.match(cleaned_heading):
+            continue
         if _REQUIRED_HEADING_RE.match(cleaned_heading):
             section_ctx = "required"
             continue
@@ -338,6 +337,9 @@ def _split_segments(text: str) -> list[tuple[str, str]]:
             continue
         if _CERT_HEADING_RE.match(cleaned_heading):
             section_ctx = "certifications"
+            continue
+        if _TOOLS_TABLE_HEADING_RE.match(cleaned_heading):
+            section_ctx = "unclassified"
             continue
 
         # Handle inline section prefixes like "Required: Python, SQL", "Qualifications:Experience...", etc.
@@ -516,36 +518,63 @@ def extract_job_requirements(
 
         # 4. Certifications
         seg_cat = _classify_segment(seg, sec_ctx)
+        matched_cert = False
         for cert_name, pat in _CERT_PATTERNS:
-            if pat.search(seg) and cert_name not in certs_seen:
-                certs_seen.add(cert_name)
-                out["certifications"].append(
-                    {
-                        "name": cert_name,
-                        "requirement_category": seg_cat,
-                        "source_evidence": seg,
-                    }
-                )
+            if pat.search(seg):
+                matched_cert = True
+                if cert_name not in certs_seen:
+                    certs_seen.add(cert_name)
+                    out["certifications"].append(
+                        {
+                            "name": cert_name,
+                            "requirement_category": seg_cat,
+                            "source_evidence": seg,
+                        }
+                    )
+        if sec_ctx == "certifications" or _CERT_STATEMENT_RE.search(seg):
+            if not matched_cert:
+                cert_label = seg.strip().rstrip(".")
+                if cert_label and cert_label not in certs_seen:
+                    certs_seen.add(cert_label)
+                    out["certifications"].append(
+                        {
+                            "name": cert_label,
+                            "requirement_category": seg_cat,
+                            "source_evidence": seg,
+                        }
+                    )
+            continue
 
         # 5. Skills (skip negated skill statements)
         if _NEGATION_SKILL_RE.search(seg):
             continue
 
         raw_matches = resolved_matcher.find_in_text(seg)
-        valid_seg_matches: list[tuple[str, str, int, int]] = []
+        candidate_matches: list[tuple[str, str, int, int]] = []
         for canonical, occs in raw_matches.items():
             for occ in occs:
                 matched_text = occ["text"]
                 if _is_valid_short_skill_match(
                     canonical, matched_text, seg, occ["start"], occ["end"]
                 ):
-                    valid_seg_matches.append(
+                    candidate_matches.append(
                         (canonical, matched_text, occ["start"], occ["end"])
                     )
                     break
 
-        # Detect alternative groups (e.g., "Python or Java")
+        # Remove shorter overlapping substring matches (e.g. 'SQL Server' inside 'Microsoft SQL Server')
+        candidate_matches.sort(key=lambda x: (-(x[3] - x[2]), x[2]))
+        valid_seg_matches: list[tuple[str, str, int, int]] = []
+        for item in candidate_matches:
+            _, _, st, en = item
+            if any(vst <= st and en <= ven for _, _, vst, ven in valid_seg_matches):
+                continue
+            valid_seg_matches.append(item)
+        valid_seg_matches.sort(key=lambda x: x[2])
+
+        # Detect alternative groups (e.g., "Python or Java") scoped to this segment
         seg_alt_groups = _detect_alternatives(seg, valid_seg_matches)
+        seg_alt_skill_names: set[str] = set()
         for grp in seg_alt_groups:
             alt_groups.append(
                 {
@@ -554,6 +583,7 @@ def extract_job_requirements(
                     "source_evidence": seg,
                 }
             )
+            seg_alt_skill_names.update(grp)
             alt_skill_names.update(grp)
 
         # Skill-specific experience (e.g., "3+ years of Python experience")
@@ -575,8 +605,9 @@ def extract_job_requirements(
                     )
 
         for canonical, matched_text, _, _ in valid_seg_matches:
-            # Do not force alternative-only skills into mandatory required_skills bucket
-            eff_cat = "unclassified" if canonical in alt_skill_names and seg_cat == "required" else seg_cat
+            # Do not force alternative-only skills into mandatory required_skills bucket;
+            # scope alternative suppression to this segment so standalone required bullets stay required.
+            eff_cat = "unclassified" if canonical in seg_alt_skill_names and seg_cat == "required" else seg_cat
             ckey = canonical.casefold()
             existing = skill_records.get(ckey)
             if existing is None or category_rank[eff_cat] > category_rank[existing["requirement_category"]]:

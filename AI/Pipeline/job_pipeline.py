@@ -27,6 +27,11 @@ from AI.Readiness_Model.job_readiness_trainer import (
 )
 from AI.Readiness_Model.job_shap_explainer import JobReadinessSHAPExplainer
 from AI.Readiness_Model.phase8_optimizer import DEFAULT_PHASE8_EXPORT_DIR
+from AI.Skill_Extraction.skill_extractor import (
+    SHARED_TECH_SKILL_SYNONYMS,
+    extract_skills,
+    load_shared_skill_vocabulary,
+)
 
 JOB_PIPELINE_SCHEMA_VERSION = "2.0.0"
 JOB_PIPELINE_VERSION = "2.0.0"
@@ -122,9 +127,40 @@ def _extract_candidate_from_pdf(
         raise ResumeValidationError(str(res.get("error") or "Resume extraction failed."))
 
     profile = res.get("candidate_profile") or {}
+    base_skills = list(res.get("esco_mapped_skills") or res.get("extracted_skills") or [])
+    sections = res.get("sections") or {}
+    if isinstance(sections, dict) and sections:
+        taxonomy = getattr(pipe.model, "_taxonomy", None)
+        shared_vocab = load_shared_skill_vocabulary(taxonomy=taxonomy, include_alt_labels=True)
+        shared_extracted = extract_skills(
+            {"sections": sections},
+            vocabulary=shared_vocab,
+            synonyms=SHARED_TECH_SKILL_SYNONYMS,
+        )
+        seen_names = {
+            (
+                item.get("esco_preferred_label")
+                or item.get("ESCO_Skill_Name")
+                or item.get("skill")
+                or ""
+            ).strip().casefold()
+            for item in base_skills
+            if isinstance(item, dict)
+        }
+        seen_names.update(
+            item.strip().casefold()
+            for item in base_skills
+            if isinstance(item, str) and item.strip()
+        )
+        for extra in shared_extracted.get("skills") or []:
+            sname = str(extra.get("skill") or "").strip()
+            if sname and sname.casefold() not in seen_names:
+                seen_names.add(sname.casefold())
+                base_skills.append(extra)
+
     return {
         "candidate_id": profile.get("candidate_id"),
-        "skills": res.get("esco_mapped_skills") or res.get("extracted_skills") or [],
+        "skills": base_skills,
         "work_experience": profile.get("experience") or [],
         "experience_duration_years": profile.get("total_experience_years"),
         "education_level": profile.get("education_level"),
