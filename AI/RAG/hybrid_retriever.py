@@ -287,11 +287,13 @@ class HybridRetriever:
         has_dual_support = any(len(r.get("retrieval_sources") or []) >= 2 for r in results)
 
         if use_semantic and use_keyword:
-            sufficient = bool(results) and (max_sem >= min_semantic_score or has_dual_support)
+            sufficient = bool(results) and max_sem >= min_semantic_score
         elif use_semantic:
             sufficient = bool(results) and max_sem >= min_semantic_score
         else:
-            sufficient = bool(results) and max_bm25 > 0.0
+            corpus_size = len(self.keyword_retriever.chunks) if self.keyword_retriever else 0
+            bm25_floor = 10.0 if corpus_size >= 50 else 0.0
+            sufficient = bool(results) and max_bm25 > bm25_floor
         status = "success" if sufficient else "insufficient_evidence"
         if not sufficient:
             warnings.append(
