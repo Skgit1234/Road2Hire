@@ -251,3 +251,35 @@ def test_real_engine_end_to_end_and_backward_compatibility() -> None:
     from AI.Pipeline import Road2HirePipeline, process_resume
     assert hasattr(Road2HirePipeline, "run")
     assert callable(process_resume)
+
+
+def test_compatibility_score_preferred_only_and_empty_requirements() -> None:
+    from AI.Job_Matching import match_resume_to_job
+
+    cand = {"candidate_id": "c_edge", "skills": [{"skill": "Docker"}]}
+    # Preferred-only requirements -> emits explicit warning
+    jd_pref_only = {
+        "job_title": "Data Analyst",
+        "required_skills": [],
+        "preferred_skills": [{"normalized_name": "Docker", "esco_skill_uri": None}],
+        "unclassified_skills": [],
+        "alternative_requirement_groups": [],
+    }
+    res_pref = match_resume_to_job(cand, jd_pref_only)
+    assert res_pref["required_coverage"] is None
+    assert res_pref["preferred_coverage"] == 1.0
+    assert res_pref["overall_skill_compatibility"] == 1.0
+    assert any("preferred skills only" in w.casefold() for w in res_pref["matching_warnings"])
+
+    # Empty requirements -> overall_skill_compatibility is None (unavailable), not 1.0
+    jd_empty = {
+        "job_title": "Data Analyst",
+        "required_skills": [],
+        "preferred_skills": [],
+        "unclassified_skills": [],
+        "alternative_requirement_groups": [],
+    }
+    res_empty = match_resume_to_job(cand, jd_empty)
+    assert res_empty["required_coverage"] is None
+    assert res_empty["preferred_coverage"] is None
+    assert res_empty["overall_skill_compatibility"] is None

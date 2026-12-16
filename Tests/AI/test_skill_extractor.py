@@ -302,3 +302,71 @@ def test_large_vocabulary_performance_benchmark():
 
     assert elapsed < 0.05, f"Cached skill extraction took {elapsed:.4f}s, expected < 0.05s"
     assert result["skill_count"] > 0
+
+
+def test_shared_resume_jd_vocabulary_consistency():
+    """Verify resume and JD extraction share curated technical skills and aliases across all 6 domains."""
+    from AI.Job_Description_Processing import parse_job_description
+    from AI.Job_Description_Processing.requirement_extractor import JD_SKILL_SYNONYMS
+    from AI.Job_Matching import match_resume_to_job
+    from AI.Skill_Extraction.esco_taxonomy import get_esco_taxonomy
+    from AI.Skill_Extraction.skill_extractor import (
+        SHARED_TECH_SKILL_SYNONYMS,
+        extract_skills,
+        load_shared_skill_vocabulary,
+    )
+
+    assert JD_SKILL_SYNONYMS is SHARED_TECH_SKILL_SYNONYMS
+
+    shared_vocab = load_shared_skill_vocabulary(taxonomy=get_esco_taxonomy(), include_alt_labels=True)
+    da_skills = [
+        "Power BI", "Tableau", "Power Query", "ETL", "Hypothesis testing",
+        "Data cleaning", "Data transformation", "Data validation",
+        "Business intelligence", "Data warehousing", "Cloud computing",
+        "Python", "SQL", "Pandas", "NumPy", "Excel",
+    ]
+    domain_skills = [
+        "Java", "Spring Boot", "TypeScript", "React", "REST API",
+        "PyTorch", "Scikit-learn", "MLflow", "FastAPI",
+        "AWS", "Kubernetes", "Terraform", "Docker", "CI/CD", "Linux", "Prometheus",
+        "Network Security", "SIEM", "Penetration Testing", "OWASP", "Vulnerability Assessment", "Incident Response",
+        "Selenium", "Playwright", "Pytest", "Test Automation", "API Testing", "JIRA",
+    ]
+    all_skills = da_skills + domain_skills
+
+    resume_data = {"sections": {"skills": ", ".join(all_skills)}}
+    extracted = extract_skills(
+        resume_data,
+        vocabulary=shared_vocab,
+        synonyms=SHARED_TECH_SKILL_SYNONYMS,
+    )
+    extracted_names = [item["skill"] for item in extracted["skills"]]
+    assert "Microsoft Excel" in extracted_names
+
+    jd_text = "Position: Data Analyst\nTechnical Skills Required:\n" + "\n".join(f"- {s}" for s in da_skills)
+    jd_req = parse_job_description(jd_text)
+    match_res = match_resume_to_job({"skills": extracted_names}, jd_req)
+
+    assert match_res["required_coverage"] == 1.0
+    assert match_res["missing_required_skills"] == []
+
+
+def test_missing_skills_wording_not_definitive_proof():
+    """Verify unextracted resume skills are not phrased as definitive proof of lacking ability."""
+    from AI.RAG.career_assistant import _build_deterministic_assessment_answer
+
+    ctx = {
+        "job_title": "Data Analyst",
+        "domain": "data_science_analytics",
+        "required_coverage": 0.5,
+        "preferred_coverage": None,
+        "overall_skill_compatibility": 0.5,
+        "matched_skills": ["Python"],
+        "partial_matches": [],
+        "missing_required_skills": ["Power BI"],
+        "missing_preferred_skills": [],
+    }
+    answer, _ = _build_deterministic_assessment_answer(ctx, "missing_skills")
+    assert "Confirmed missing required skills" not in answer
+    assert "not found in extracted resume evidence" in answer
+    assert "do not definitively prove" in answer

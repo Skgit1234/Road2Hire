@@ -20,7 +20,7 @@ SKILL_SECTIONS = {
 }
 
 
-# Explicit aliases for normalizing common skill-name variations.
+# Explicit aliases for normalizing common skill-name variations (legacy API).
 SKILL_SYNONYMS = {
     "python": "Python",
     "ml": "Machine Learning",
@@ -31,6 +31,57 @@ SKILL_SYNONYMS = {
     "numpy": "NumPy",
     "pandas": "Pandas",
 }
+
+# Shared aliases for V2 resume-vs-JD extraction consistency.
+SHARED_TECH_SKILL_SYNONYMS = {
+    **SKILL_SYNONYMS,
+    "golang": "Go",
+    "k8s": "Kubernetes",
+    "postgres": "PostgreSQL",
+    "postgresql": "PostgreSQL",
+    "js": "JavaScript",
+    "ts": "TypeScript",
+    "tf": "TensorFlow",
+    "pytorch": "PyTorch",
+    "fastapi": "FastAPI",
+    "nextjs": "Next.js",
+    "next.js": "Next.js",
+    "nodejs": "Node.js",
+    "node.js": "Node.js",
+    "ci/cd": "CI/CD",
+    "excel": "Microsoft Excel",
+    "ms excel": "Microsoft Excel",
+    "powerbi": "Power BI",
+    "mssql": "Microsoft SQL Server",
+    "sql server": "Microsoft SQL Server",
+    "statistical analysis": "Statistical Analysis",
+    "hypothesis testing": "Hypothesis Testing",
+    "data cleaning": "Data Cleaning",
+    "data transformation": "Data Transformation",
+    "data validation": "Data Validation",
+    "data warehouse": "Data Warehousing",
+    "data warehouses": "Data Warehousing",
+    "data warehousing": "Data Warehousing",
+    "business intelligence": "Business Intelligence",
+    "cloud platforms": "Cloud Computing",
+}
+
+CURATED_TECH_SKILLS = [
+    "Python", "Java", "JavaScript", "TypeScript", "C", "C++", "C#", "Go", "Rust",
+    "R", "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Docker", "Kubernetes",
+    "AWS", "Azure", "GCP", "Cloud Computing", "Terraform", "Linux", "Git", "CI/CD", "FastAPI", "Django",
+    "Flask", "React", "Next.js", "Node.js", "Spring Boot", "PyTorch", "TensorFlow", "Scikit-learn",
+    "Pandas", "NumPy", "Matplotlib", "Seaborn", "Power BI", "Tableau",
+    "Microsoft Excel", "Power Query", "Microsoft SQL Server", "dbt", "Looker",
+    "Snowflake", "BigQuery", "Statistical Analysis", "Hypothesis Testing", "ETL",
+    "Data Cleaning", "Data Transformation", "Data Validation", "Data Warehousing",
+    "Business Intelligence", "Spark", "Airflow", "Kafka", "GraphQL", "REST API",
+    "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "MLflow",
+    "Cybersecurity", "Network Security", "SIEM", "Penetration Testing", "OWASP",
+    "Vulnerability Assessment", "Incident Response",
+    "Selenium", "Playwright", "Pytest", "Test Automation", "API Testing", "JIRA",
+    "Jenkins", "Ansible", "Prometheus",
+]
 
 
 class SkillMatcher:
@@ -196,6 +247,41 @@ def load_esco_skill_vocabulary(
     return tax.get_vocabulary(include_alt_labels=include_alt_labels)
 
 
+def load_shared_skill_vocabulary(
+    taxonomy: Any = None,
+    include_alt_labels: bool = True,
+    min_esco_length: int = 1,
+) -> list[str]:
+    """Load the shared resume/JD vocabulary combining graph, curated tech, and ESCO terms."""
+    vocab: list[str] = []
+    try:
+        vocab.extend(load_skill_vocabulary())
+    except Exception:
+        pass
+    vocab.extend(CURATED_TECH_SKILLS)
+    try:
+        esco_vocab = load_esco_skill_vocabulary(
+            taxonomy=taxonomy,
+            include_alt_labels=include_alt_labels,
+        )
+        for skill in esco_vocab:
+            if len(skill) >= min_esco_length:
+                vocab.append(skill)
+    except Exception:
+        pass
+
+    seen_cf: set[str] = set()
+    deduped: list[str] = []
+    for item in vocab:
+        if not isinstance(item, str):
+            continue
+        cleaned = item.strip()
+        if cleaned and cleaned.casefold() not in seen_cf:
+            seen_cf.add(cleaned.casefold())
+            deduped.append(cleaned)
+    return deduped
+
+
 def _find_skill_occurrences(
     text: str,
     skill: str,
@@ -231,6 +317,7 @@ def _get_skill_variations(canonical_name: str) -> list[str]:
 def extract_skills(
     resume_data: dict[str, Any],
     vocabulary: list[str] | None = None,
+    synonyms: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
     Extract vocabulary-based skill matches from processed resume data.
@@ -249,7 +336,7 @@ def extract_skills(
     if vocabulary is None:
         vocabulary = load_skill_vocabulary()
 
-    matcher = get_skill_matcher(vocabulary)
+    matcher = get_skill_matcher(vocabulary, synonyms=synonyms)
     extracted: dict[str, dict[str, Any]] = {}
 
     for section_name, section_text in sections.items():

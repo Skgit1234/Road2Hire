@@ -502,24 +502,31 @@ class HybridJobMatcher:
             elif cat == "preferred":
                 pref_unit_credits.append(credit_val)
 
-        # Deduplicate standalone skills against alt groups & already-seen skills
-        seen_targets: set[str] = set()
-        for cat in ("required", "preferred", "unclassified"):
-            seen_targets.update(alt_option_names_by_cat[cat])
+        # Deduplicate standalone skills against alt groups of the same/higher precedence
+        # without letting preferred/unclassified alt groups remove required skills.
+        seen_targets: set[str] = set(alt_option_names_by_cat["required"])
 
-        def _filter_standalone(raw_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        def _filter_standalone(raw_list: list[dict[str, Any]], extra_exclude: set[str] | None = None) -> list[dict[str, Any]]:
             out: list[dict[str, Any]] = []
+            excluded = seen_targets | (extra_exclude or set())
             for s in raw_list:
                 nm = _canonical_alias(s.get("normalized_name") or s.get("original_mention") or "")
-                if not nm or nm.casefold() in seen_targets:
+                if not nm or nm.casefold() in excluded:
                     continue
                 seen_targets.add(nm.casefold())
+                excluded.add(nm.casefold())
                 out.append(s)
             return out
 
         req_targets = _filter_standalone(job_requirements.get("required_skills") or [])
-        pref_targets = _filter_standalone(job_requirements.get("preferred_skills") or [])
-        uncl_targets = _filter_standalone(job_requirements.get("unclassified_skills") or [])
+        pref_targets = _filter_standalone(
+            job_requirements.get("preferred_skills") or [],
+            extra_exclude=alt_option_names_by_cat["preferred"],
+        )
+        uncl_targets = _filter_standalone(
+            job_requirements.get("unclassified_skills") or [],
+            extra_exclude=alt_option_names_by_cat["unclassified"],
+        )
 
         # 2. Required skills
         req_full, req_part, req_miss = self._match_target_list(
@@ -585,6 +592,9 @@ class HybridJobMatcher:
         elif pref_cov is not None:
             overall = round(min(1.0, max(0.0, pref_cov)), 4)
             weights_used = {"required": 0.0, "preferred": 1.0}
+            warnings.append(
+                "No required skills were extracted; overall_skill_compatibility reflects preferred skills only."
+            )
         else:
             overall = None
             weights_used = {"required": 0.0, "preferred": 0.0}

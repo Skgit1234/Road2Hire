@@ -210,7 +210,7 @@ def test_personalized_query_construction_and_intent_routing() -> None:
     assert classify_intent("Explain the SHAP factors influencing my score.", has_assessment=True) == "shap_explanation"
     q, flt = build_personalized_retrieval_query("How can I improve my skills?", ctx, "missing_skills")
     assert "Docker" in q and "Kubernetes" in q
-    assert flt is None
+    assert flt == {"domain": "cloud_devops"}
 
 
 def test_deterministic_readiness_abstention_and_shap_consistency() -> None:
@@ -282,7 +282,7 @@ def test_ollama_unavailable_fallback_and_insufficient_evidence() -> None:
     insuff = assistant.ask("What is the best recipe for sourdough pizza crust?")
     assert insuff["status"] == "insufficient_evidence"
 
-    # Ollama unavailable during roadmap request still returns deterministic structured roadmap
+    # Deterministic roadmap succeeds without calling Ollama; non-roadmap LLM query falls back cleanly
     with patch.object(
         client,
         "generate",
@@ -294,8 +294,12 @@ def test_ollama_unavailable_fallback_and_insufficient_evidence() -> None:
             "timings": {"wall_latency_ms": 5.0},
             "error": "Connection refused",
         },
-    ):
-        down = assistant.ask("Create a 30-day roadmap for Docker and Kubernetes.", assessment=_sample_assessment())
-        assert down["status"] == "llm_unavailable"
-        assert down["structured_roadmap"] is not None
-        assert "30 days" in down["structured_roadmap"]["estimated_duration"]
+    ) as mock_gen:
+        rm_down = assistant.ask("Create a 30-day roadmap for Docker and Kubernetes.", assessment=_sample_assessment())
+        mock_gen.assert_not_called()
+        assert rm_down["status"] == "success"
+        assert rm_down["structured_roadmap"] is not None
+        assert "30 days" in rm_down["structured_roadmap"]["estimated_duration"]
+
+        llm_down = assistant.ask("What free learning resources do you recommend for Docker?", assessment=_sample_assessment())
+        assert llm_down["status"] == "llm_unavailable"

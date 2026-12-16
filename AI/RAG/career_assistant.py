@@ -8,6 +8,7 @@ from typing import Any
 
 from AI.RAG.context_builder import (
     build_personalized_retrieval_query,
+    classify_conversational_turn,
     classify_intent,
     extract_assessment_context,
     format_assessment_context_block,
@@ -22,6 +23,7 @@ from AI.RAG.prompt_builder import (
     detect_prompt_injection,
     detect_unsupported_request,
 )
+from AI.RAG.rag_schema import validate_structured_roadmap
 from AI.RAG.response_generator import MAX_QUESTION_CHARS, validate_citations
 
 _WORD_NUMS = {
@@ -38,21 +40,62 @@ _STUDY_TIME_RE = re.compile(
 )
 
 
-def _parse_duration_and_study_time(question: str) -> tuple[str, str]:
+def _parse_duration_and_study_time(question: str) -> tuple[str, str, float | None]:
     q = question or ""
     dur = "4 weeks (estimated)"
+    total_days: float = 28.0
+    total_weeks: float = 4.0
     m_dur = _DURATION_RE.search(q)
     if m_dur:
         raw_n = m_dur.group(1).casefold()
-        n = int(raw_n) if raw_n.isdigit() else _WORD_NUMS.get(raw_n, 4)
+        n = float(raw_n) if raw_n.isdigit() else float(_WORD_NUMS.get(raw_n, 4))
         unit = m_dur.group(2).casefold()
-        dur = f"{n} {unit}{'s' if n != 1 else ''} (requested; estimated pacing)"
+        n_disp = int(n) if n.is_integer() else n
+        dur = f"{n_disp} {unit}{'s' if n != 1 else ''} (requested; estimated pacing)"
+        if unit == "day":
+            total_days = n
+            total_weeks = n / 7.0
+        elif unit == "week":
+            total_weeks = n
+            total_days = n * 7.0
+        elif unit == "month":
+            total_weeks = n * 4.0
+            total_days = n * 30.0
 
     study = "1-2 hours daily (assumed default)"
+    total_hours: float | None = None
     m_st = _STUDY_TIME_RE.search(q)
     if m_st:
-        study = f"{m_st.group(0)} (user-specified)"
-    return dur, study
+        raw_h = m_st.group(1).casefold()
+        hrs = float(raw_h) if raw_h.replace(".", "", 1).isdigit() else float(_WORD_NUMS.get(raw_h, 2))
+        unit_st = m_st.group(0).casefold()
+        if "week" in unit_st:
+            total_hours = round(hrs * total_weeks, 1)
+        else:
+            total_hours = round(hrs * total_days, 1)
+        study = f"{m_st.group(0)} (user-specified; {total_hours:g} hours total)"
+    return dur, study, total_hours
+
+
+def _filter_relevant_limitations(ctx: dict[str, Any] | None) -> list[str]:
+    """Filter out experimental readiness disclaimers when readiness is disabled."""
+    if not ctx:
+        return []
+    limitations = list(ctx.get("limitations") or [])
+    if (ctx.get("readiness_prediction") or {}).get("enabled"):
+        return limitations
+    filtered: list[str] = []
+    for lim in limitations:
+        cf = lim.casefold()
+        if (
+            "experimental job-specific readiness" in cf
+            or "weak-supervision" in cf
+            or "class probabilities" in cf
+            or "uncalibrated model scores" in cf
+        ):
+            continue
+        filtered.append(lim)
+    return filtered
 
 
 def _build_deterministic_assessment_answer(ctx: dict[str, Any], intent: str) -> tuple[str, dict[str, Any]]:
@@ -141,12 +184,129 @@ def _build_deterministic_assessment_answer(ctx: dict[str, Any], intent: str) -> 
     ov_txt = f"{overall:.1%}" if isinstance(overall, (int, float)) else "unavailable"
     lines = [
         f"Assessment Summary for {role}: Required skill coverage is {req_txt}, preferred coverage is {pref_txt}, and overall skill compatibility is {ov_txt}.",
-        f"Matched skills ({len(matched)}): {', '.join(matched) if matched else 'None'}.",
-        f"Partial matches ({len(partial)}): {', '.join(partial) if partial else 'None'}.",
-        f"Missing required skills ({len(miss_req)}): {', '.join(miss_req) if miss_req else 'None'}.",
-        f"Missing preferred skills ({len(miss_pref)}): {', '.join(miss_pref) if miss_pref else 'None'}.",
+        f"Confirmed matched skills ({len(matched)}): {', '.join(matched) if matched else 'None'}.",
+        f"Partially matched skills ({len(partial)}): {', '.join(partial) if partial else 'None'}.",
+        f"Required skills not found in extracted resume evidence ({len(miss_req)}): {', '.join(miss_req) if miss_req else 'None'}.",
+        f"Preferred skills not found in extracted resume evidence ({len(miss_pref)}): {', '.join(miss_pref) if miss_pref else 'None'}.",
     ]
+    if miss_req or miss_pref:
+        lines.append(
+            "Note: Skills listed as not found in extracted resume evidence reflect what was parsed from the resume and do not definitively prove the candidate lacks those abilities."
+        )
+    if not matched and not partial and not miss_req and not miss_pref:
+        lines.append(
+            "Unavailable assessment evidence: no required or preferred skill gaps were extracted from the job description, "
+            "so missing skills could not be determined from this assessment."
+        )
+    elif not miss_req and req_cov is None:
+        lines.append(
+            "Limitation: no required skills were extracted from the job description; compatibility reflects preferred skills only."
+        )
     return " ".join(lines), evidence
+
+
+_SKILL_LEARNING_TIER: dict[str, int] = {
+    # Tier 1: Core foundations (languages, SQL/database basics, spreadsheets, core stats, Git/OS)
+    "python": 1,
+    "sql": 1,
+    "database": 1,
+    "databases": 1,
+    "database design": 1,
+    "microsoft excel": 1,
+    "excel": 1,
+    "statistics": 1,
+    "statistical analysis": 1,
+    "probability": 1,
+    "descriptive statistics": 1,
+    "git": 1,
+    "linux": 1,
+    "java": 1,
+    "javascript": 1,
+    "typescript": 1,
+    # Tier 2: Dependent libraries, specific RDBMS engines, intermediate querying & stats
+    "mysql": 2,
+    "postgresql": 2,
+    "microsoft sql server": 2,
+    "sql server": 2,
+    "numpy": 2,
+    "pandas": 2,
+    "power query": 2,
+    "inferential statistics": 2,
+    "hypothesis testing": 2,
+    "data analysis": 2,
+    "data analytics": 2,
+    "business analytics": 2,
+    "react": 2,
+    "fastapi": 2,
+    "spring boot": 2,
+    "docker": 2,
+    # Tier 3: Data preparation, integration, ETL, engineering
+    "data cleaning": 3,
+    "data transformation": 3,
+    "data validation": 3,
+    "etl": 3,
+    "data engineering": 3,
+    "data warehousing": 3,
+    "rest api": 3,
+    "api testing": 3,
+    "test automation": 3,
+    "network security": 3,
+    "owasp": 3,
+    "terraform": 3,
+    # Tier 4: Visualization, BI, cloud platforms, ML & advanced workflows
+    "matplotlib": 4,
+    "seaborn": 4,
+    "power bi": 4,
+    "tableau": 4,
+    "business intelligence": 4,
+    "machine learning": 4,
+    "deep learning": 4,
+    "nlp": 4,
+    "pytorch": 4,
+    "scikit-learn": 4,
+    "mlflow": 4,
+    "aws": 4,
+    "azure": 4,
+    "gcp": 4,
+    "cloud computing": 4,
+    "kubernetes": 4,
+    "ci/cd": 4,
+    "ansible": 4,
+    "prometheus": 4,
+    "siem": 4,
+    "penetration testing": 4,
+    "vulnerability assessment": 4,
+    "incident response": 4,
+    "selenium": 4,
+    "playwright": 4,
+    "pytest": 4,
+    "jira": 4,
+}
+
+
+def _order_skills_by_prerequisites(
+    skills: list[str],
+    question: str,
+    retrieved_sources: list[dict[str, Any]],
+) -> list[str]:
+    """Order skills by foundational prerequisite tiers and KB sequence cues, with stable fallback."""
+    q_cf = (question or "").casefold()
+    kb_text = " ".join(
+        f"{s.get('title', '')} {s.get('snippet', '')} {s.get('text', '')}"
+        for s in (retrieved_sources or [])
+    ).casefold()
+
+    indexed = list(enumerate(skills))
+
+    def _sort_key(pair: tuple[int, str]) -> tuple[int, int, int, int]:
+        idx, sk = pair
+        cf = sk.casefold()
+        tier = _SKILL_LEARNING_TIER.get(cf, 5)
+        in_q = 0 if cf in q_cf else 1
+        in_kb_prereq = 0 if ("prerequisite" in kb_text and cf in kb_text) else 1
+        return (tier, in_q, in_kb_prereq, idx)
+
+    return [sk for _, sk in sorted(indexed, key=_sort_key)]
 
 
 def _build_structured_roadmap(
@@ -155,15 +315,17 @@ def _build_structured_roadmap(
     retrieved_sources: list[dict[str, Any]],
 ) -> dict[str, Any]:
     """Build a validated, deterministic personalized roadmap grounded in assessment + RAG sources."""
-    duration, study_time = _parse_duration_and_study_time(question)
+    duration, study_time, total_hours = _parse_duration_and_study_time(question)
     role = (ctx or {}).get("job_title") or "Target Technical Role"
     miss_req = list((ctx or {}).get("missing_required_skills") or [])
     partial = list((ctx or {}).get("partial_matches") or [])
     miss_pref = list((ctx or {}).get("missing_preferred_skills") or [])
+    has_confirmed_gaps = bool(miss_req or partial or miss_pref)
+    roadmap_type = "personalized_skill_gap_roadmap" if has_confirmed_gaps else "general_role_roadmap"
 
-    # Check if user asked to focus on a specific skill mentioned in retrieved sources or question
-    q_cf = (question or "").casefold()
-    prioritized_req = sorted(miss_req, key=lambda s: (0 if s.casefold() in q_cf else 1, s.casefold()))
+    prioritized_req = _order_skills_by_prerequisites(miss_req, question, retrieved_sources)
+    ordered_partial = _order_skills_by_prerequisites(partial, question, retrieved_sources)
+    ordered_pref = _order_skills_by_prerequisites(miss_pref, question, retrieved_sources)
 
     def _matching_resources(skills: list[str], limit: int = 3) -> list[dict[str, Any]]:
         sk_cf = {s.casefold() for s in skills}
@@ -216,42 +378,42 @@ def _build_structured_roadmap(
             }
         )
 
-    if partial:
+    if ordered_partial:
         stages.append(
             {
                 "stage_number": len(stages) + 1,
                 "title": "Stage 2: Strengthen Partially Matched Skills",
-                "skills_covered": partial[:5],
+                "skills_covered": ordered_partial[:5],
                 "learning_objectives": [
-                    f"Deepen applied depth in {', '.join(partial[:4])} to close partial skill gaps."
+                    f"Deepen applied depth in {', '.join(ordered_partial[:4])} to close partial skill gaps."
                 ],
-                "recommended_resources": _matching_resources(partial[:5]),
+                "recommended_resources": _matching_resources(ordered_partial[:5]),
                 "practical_exercises": [
                     f"Refactor an existing script or service to incorporate production practices for {sk}."
-                    for sk in partial[:2]
+                    for sk in ordered_partial[:2]
                 ],
-                "milestones": [f"Verify improved fluency across {', '.join(partial[:3])} via timed practice tasks."],
+                "milestones": [f"Verify improved fluency across {', '.join(ordered_partial[:3])} via timed practice tasks."],
             }
         )
 
-    if miss_pref:
+    if ordered_pref:
         stages.append(
             {
                 "stage_number": len(stages) + 1,
                 "title": "Stage 3: Preferred & Differentiating Skills",
-                "skills_covered": miss_pref[:5],
+                "skills_covered": ordered_pref[:5],
                 "learning_objectives": [
-                    f"Explore preferred role differentiators: {', '.join(miss_pref[:4])}."
+                    f"Explore preferred role differentiators: {', '.join(ordered_pref[:4])}."
                 ],
-                "recommended_resources": _matching_resources(miss_pref[:5]),
+                "recommended_resources": _matching_resources(ordered_pref[:5]),
                 "practical_exercises": [
-                    f"Build a focused prototype integrating {miss_pref[0]} with your core stack."
+                    f"Build a focused prototype integrating {ordered_pref[0]} with your core stack."
                 ],
-                "milestones": [f"Document architecture trade-offs for {miss_pref[0]} in project notes."],
+                "milestones": [f"Document architecture trade-offs for {ordered_pref[0]} in project notes."],
             }
         )
 
-    capstone_skills = (prioritized_req[:3] + partial[:2] + miss_pref[:1])[:4]
+    capstone_skills = (prioritized_req[:3] + ordered_partial[:2] + ordered_pref[:1])[:4]
     capstone = {
         "title": f"{role} End-to-End Portfolio Capstone",
         "skills_applied": capstone_skills,
@@ -262,29 +424,118 @@ def _build_structured_roadmap(
     }
 
     if not stages:
+        fallback_skills = list((ctx or {}).get("matched_skills") or [])[:4]
+        if not fallback_skills:
+            for src in retrieved_sources:
+                for sk in src.get("skills") or []:
+                    if sk not in fallback_skills:
+                        fallback_skills.append(sk)
+                    if len(fallback_skills) >= 5:
+                        break
+        if not fallback_skills:
+            fallback_skills = [f"{role} Core Fundamentals"]
         stages.append(
             {
                 "stage_number": 1,
                 "title": f"Stage 1: Core Competency & Portfolio Verification for {role}",
-                "skills_covered": list((ctx or {}).get("matched_skills") or [])[:4],
+                "skills_covered": fallback_skills,
                 "learning_objectives": [f"Consolidate core competencies and interview readiness for {role}."],
-                "recommended_resources": _matching_resources([]),
+                "recommended_resources": _matching_resources(fallback_skills),
                 "practical_exercises": [f"Implement a tested end-to-end project aligned with {role}."],
                 "milestones": ["Complete code review checklist and mock technical interview."],
             }
         )
 
+    disclaimer = (
+        "Advisory learning plan derived from confirmed assessment skill gaps and verified Road2Hire knowledge sources. "
+        if has_confirmed_gaps
+        else f"General role roadmap for {role} (confirmed skill gaps were unavailable in this assessment). "
+    ) + "Estimated durations are approximate and do not guarantee mastery of all listed skills, employment, or readiness improvement."
+
+    # Build explicit weekly schedule when weeks/days are requested
+    num_weeks = 4
+    m_wk = _DURATION_RE.search(question or "")
+    if m_wk:
+        raw_n = m_wk.group(1).casefold()
+        n_val = int(raw_n) if raw_n.isdigit() else int(_WORD_NUMS.get(raw_n, 4))
+        unit = m_wk.group(2).casefold()
+        if unit == "week":
+            num_weeks = max(1, min(12, n_val))
+        elif unit == "day":
+            num_weeks = max(1, min(12, round(n_val / 7.0) or 1))
+        elif unit == "month":
+            num_weeks = max(1, min(12, n_val * 4))
+
+    ordered_skills_pool = (
+        prioritized_req + ordered_partial + ordered_pref
+        if has_confirmed_gaps
+        else [s for st in stages for s in st.get("skills_covered") or []]
+    )
+    if not ordered_skills_pool:
+        ordered_skills_pool = [f"{role} Core Fundamentals"]
+
+    weekly_hours = round(total_hours / num_weeks, 1) if total_hours is not None else None
+    ordered_weeks: list[dict[str, Any]] = []
+    chunk_sz = max(1, (len(ordered_skills_pool) + num_weeks - 1) // num_weeks)
+    for w_idx in range(num_weeks):
+        w_skills = ordered_skills_pool[w_idx * chunk_sz: (w_idx + 1) * chunk_sz]
+        if not w_skills:
+            w_skills = [capstone["title"]]
+        alloc = (
+            round(total_hours - sum(w["allocated_hours"] for w in ordered_weeks), 1)
+            if (total_hours is not None and w_idx == num_weeks - 1)
+            else weekly_hours
+        )
+        is_final_week = w_idx == num_weeks - 1
+        goal = (
+            f"Practice {', '.join(w_skills[:3])} and integrate {capstone['title']} within the stated study budget."
+            if is_final_week and w_skills != [capstone["title"]]
+            else (
+                f"Integrate skills into {capstone['title']} within the stated study budget."
+                if w_skills == [capstone["title"]]
+                else f"Practice {', '.join(w_skills[:3])} and complete verified exercises."
+            )
+        )
+        ordered_weeks.append(
+            {
+                "week_number": w_idx + 1,
+                "focus_skills": w_skills[:5],
+                "allocated_hours": alloc,
+                "goal": goal,
+            }
+        )
+
     return {
+        "roadmap_type": roadmap_type,
         "target_role": role,
         "estimated_duration": duration,
         "study_time_assumptions": study_time,
+        "total_study_hours": total_hours,
         "ordered_stages": stages,
+        "ordered_weeks": ordered_weeks,
         "capstone_project": capstone,
-        "advisory_disclaimer": (
-            "Advisory learning plan derived from assessment skill gaps and verified Road2Hire knowledge sources. "
-            "Estimated durations are approximate and do not guarantee mastery, employment, or readiness improvement."
-        ),
+        "advisory_disclaimer": disclaimer,
     }
+
+
+def _format_roadmap_narrative(roadmap: dict[str, Any]) -> str:
+    """Render a complete, single-source-of-truth narrative directly from structured_roadmap."""
+    lines = [
+        f"{roadmap.get('target_role')} Learning Plan ({roadmap.get('estimated_duration')} | {roadmap.get('study_time_assumptions')}):"
+    ]
+    for wk in roadmap.get("ordered_weeks") or []:
+        hrs = f" ({wk['allocated_hours']}h)" if wk.get("allocated_hours") is not None else ""
+        lines.append(f"- Week {wk.get('week_number')}{hrs}: {', '.join(wk.get('focus_skills') or [])} — {wk.get('goal')}")
+    for st in roadmap.get("ordered_stages") or []:
+        skills_str = ", ".join(st.get("skills_covered") or [])
+        cits = " ".join(f"[{r['citation_id']}]" for r in (st.get("recommended_resources") or []) if r.get("citation_id"))
+        cit_suffix = f" {cits}" if cits else ""
+        lines.append(f"- {st.get('title')}: {skills_str}.{cit_suffix}")
+    cap = roadmap.get("capstone_project") or {}
+    if cap.get("title"):
+        lines.append(f"- Capstone: {cap['title']} — {cap.get('deliverable', '')}")
+    lines.append(str(roadmap.get("advisory_disclaimer") or ""))
+    return "\n".join(lines)
 
 
 def validate_assessment_consistency(
@@ -376,6 +627,42 @@ class PersonalizedCareerAssistant:
                 "timings": {"total_ms": round((time.perf_counter() - t_start) * 1000.0, 2)},
             }
 
+        # 0. Deterministic conversational greeting / thanks / farewell / capabilities
+        conv_kind = classify_conversational_turn(question)
+        if conv_kind is not None:
+            conv_replies = {
+                "greeting": (
+                    "Hello! I am the Road2Hire Career Assistant. Ask me about technical skills, "
+                    "learning resources, portfolio projects, interview prep, or your resume assessment."
+                ),
+                "thanks": "You're welcome! Let me know if you'd like help with skills, projects, or roadmaps.",
+                "farewell": "Goodbye! Good luck with your learning and career preparation.",
+                "capabilities": (
+                    "I can answer technical career questions using verified Road2Hire knowledge sources, "
+                    "explain your resume-to-JD skill gaps and SHAP/readiness results, and build personalized learning roadmaps."
+                ),
+            }
+            return {
+                "status": "success",
+                "intent": "conversational_greeting",
+                "used_assessment_context": False,
+                "session_id": session_id,
+                "answer": conv_replies[conv_kind],
+                "assessment_evidence": {},
+                "sources": [],
+                "structured_roadmap": None,
+                "citation_validation": {},
+                "safety": {"prompt_injection_detected": False, "signals": []},
+                "warnings": [],
+                "limitations": [],
+                "timings": {
+                    "context_ms": 0.0,
+                    "retrieval_ms": 0.0,
+                    "generation_ms": 0.0,
+                    "total_ms": round((time.perf_counter() - t_start) * 1000.0, 2),
+                },
+            }
+
         q_inj = detect_prompt_injection(question)
         if q_inj:
             return {
@@ -433,10 +720,21 @@ class PersonalizedCareerAssistant:
         ctx_ms = round((time.perf_counter() - t_ctx) * 1000.0, 2)
 
         # Deterministic path for direct assessment-value queries (zero hallucination risk, zero LLM latency)
-        if ctx is not None and intent in (
-            "shap_explanation",
-            "readiness_explanation",
-            "compatibility_summary",
+        is_learning_order_q = bool(
+            re.search(r"\b(?:learn\s+first|order|sequence|how\s+can\s+i\s+improve|how\s+to\s+learn)\b", effective_q, re.IGNORECASE)
+        )
+        has_any_skill_gap_info = bool(
+            ctx
+            and (
+                ctx.get("missing_required_skills")
+                or ctx.get("missing_preferred_skills")
+                or ctx.get("partial_matches")
+                or ctx.get("matched_skills")
+            )
+        )
+        if ctx is not None and (
+            intent in ("shap_explanation", "readiness_explanation", "compatibility_summary")
+            or (intent == "missing_skills" and (not is_learning_order_q or not has_any_skill_gap_info))
         ):
             det_answer, ass_ev = _build_deterministic_assessment_answer(ctx, intent)
             focus_skills = (ctx.get("missing_required_skills") or [])[:5]
@@ -459,7 +757,7 @@ class PersonalizedCareerAssistant:
                 "citation_validation": {},
                 "safety": {"prompt_injection_detected": False, "signals": []},
                 "warnings": list(ctx.get("warnings") or []),
-                "limitations": list(ctx.get("limitations") or []),
+                "limitations": _filter_relevant_limitations(ctx),
                 "timings": {
                     "context_ms": ctx_ms,
                     "retrieval_ms": 0.0,
@@ -478,15 +776,24 @@ class PersonalizedCareerAssistant:
             expand_esco=expand_esco,
             filters=filters,
         )
-        # If strict source_type filter yields insufficient evidence, retry unfiltered once
+        # If strict source_type+domain filter yields insufficient evidence, keep domain filter first before going unfiltered
         if (ret.get("status") != "success" or not ret.get("sufficient_evidence")) and filters is not None:
-            ret = self._get_retriever().retrieve(
-                retrieval_query,
-                mode=mode,
-                top_k=top_k,
-                expand_esco=expand_esco,
-                filters=None,
-            )
+            if isinstance(filters, dict) and "domain" in filters and len(filters) > 1:
+                ret = self._get_retriever().retrieve(
+                    retrieval_query,
+                    mode=mode,
+                    top_k=top_k,
+                    expand_esco=expand_esco,
+                    filters={"domain": filters["domain"]},
+                )
+            if ret.get("status") != "success" or not ret.get("sufficient_evidence"):
+                ret = self._get_retriever().retrieve(
+                    retrieval_query,
+                    mode=mode,
+                    top_k=top_k,
+                    expand_esco=expand_esco,
+                    filters=None,
+                )
         retrieval_ms = round((time.perf_counter() - t_ret) * 1000.0, 2)
         warnings.extend(ret.get("warnings") or [])
 
@@ -537,6 +844,81 @@ class PersonalizedCareerAssistant:
         structured_roadmap: dict[str, Any] | None = None
         if intent == "roadmap_request":
             structured_roadmap = _build_structured_roadmap(effective_q, ctx, supplied_sources)
+            rm_errors = validate_structured_roadmap(structured_roadmap)
+            if rm_errors:
+                warnings.extend(rm_errors)
+                return {
+                    "status": "insufficient_evidence",
+                    "intent": intent,
+                    "used_assessment_context": ctx is not None,
+                    "session_id": sid,
+                    "answer": (
+                        "Insufficient evidence to construct a validated learning roadmap: "
+                        + "; ".join(rm_errors)
+                    ),
+                    "assessment_evidence": {
+                        "job_title": ctx.get("job_title"),
+                        "domain": ctx.get("domain"),
+                    } if ctx else {},
+                    "sources": supplied_sources,
+                    "structured_roadmap": None,
+                    "citation_validation": {},
+                    "safety": {"prompt_injection_detected": False, "signals": []},
+                    "warnings": list(dict.fromkeys(warnings)),
+                    "limitations": _filter_relevant_limitations(ctx),
+                    "timings": {
+                        "context_ms": ctx_ms,
+                        "retrieval_ms": retrieval_ms,
+                        "generation_ms": 0.0,
+                        "total_ms": round((time.perf_counter() - t_start) * 1000.0, 2),
+                    },
+                }
+
+            answer_text = _format_roadmap_narrative(structured_roadmap)
+            cit_val = validate_citations(answer_text, evidence_map)
+            warnings.extend(validate_assessment_consistency(answer_text, ctx))
+            focus_skills = (ctx.get("missing_required_skills") or [])[:5] if ctx else []
+            if not focus_skills:
+                for src in supplied_sources:
+                    focus_skills.extend(src.get("skills") or [])
+            self.conversations.add_turn(
+                sid,
+                user_message=question,
+                assistant_message=answer_text.strip(),
+                intent=intent,
+                focus_skills=focus_skills[:6],
+            )
+            ass_ev = (
+                {
+                    "job_title": ctx.get("job_title"),
+                    "domain": ctx.get("domain"),
+                    "missing_required_skills": ctx.get("missing_required_skills"),
+                    "partial_matches": ctx.get("partial_matches"),
+                    "missing_preferred_skills": ctx.get("missing_preferred_skills"),
+                }
+                if ctx
+                else {}
+            )
+            return {
+                "status": "success",
+                "intent": intent,
+                "used_assessment_context": ctx is not None,
+                "session_id": sid,
+                "answer": answer_text.strip(),
+                "assessment_evidence": ass_ev,
+                "sources": supplied_sources,
+                "structured_roadmap": structured_roadmap,
+                "citation_validation": cit_val,
+                "safety": {"prompt_injection_detected": False, "signals": []},
+                "warnings": list(dict.fromkeys(warnings)),
+                "limitations": _filter_relevant_limitations(ctx),
+                "timings": {
+                    "context_ms": ctx_ms,
+                    "retrieval_ms": retrieval_ms,
+                    "generation_ms": 0.0,
+                    "total_ms": round((time.perf_counter() - t_start) * 1000.0, 2),
+                },
+            }
 
         # Local LLM generation
         gen = self.llm_client.generate(
@@ -579,7 +961,7 @@ class PersonalizedCareerAssistant:
                 "citation_validation": {},
                 "safety": {"prompt_injection_detected": False, "signals": []},
                 "warnings": list(dict.fromkeys(warnings)),
-                "limitations": list(ctx.get("limitations") or []) if ctx else [],
+                "limitations": _filter_relevant_limitations(ctx),
                 "timings": {
                     "context_ms": ctx_ms,
                     "retrieval_ms": retrieval_ms,
@@ -589,6 +971,20 @@ class PersonalizedCareerAssistant:
             }
 
         answer_text = gen["text"]
+        answer_text = re.sub(r"the\s+provided\s*<EVIDENCE>", "the retrieved Road2Hire sources", answer_text, flags=re.IGNORECASE)
+        answer_text = re.sub(r"<EVIDENCE>", "the retrieved Road2Hire sources", answer_text, flags=re.IGNORECASE)
+        answer_text = re.sub(r"<ASSESSMENT_CONTEXT>", "your assessment summary", answer_text, flags=re.IGNORECASE)
+
+        # Single source of truth for roadmap requests: ensure narrative matches structured_roadmap
+        if intent == "roadmap_request" and structured_roadmap is not None:
+            comp_tokens = int((gen.get("usage") or {}).get("completion_tokens") or 0)
+            looks_truncated = (
+                comp_tokens >= (self.llm_client.max_tokens - 5)
+                or (bool(answer_text.strip()) and answer_text.strip()[-1] not in ".!?]*)\"'")
+            )
+            if looks_truncated:
+                warnings.append("LLM roadmap narrative appeared truncated; replaced with complete validated roadmap summary.")
+            answer_text = _format_roadmap_narrative(structured_roadmap)
         cit_val = validate_citations(answer_text, evidence_map)
         if cit_val["invalid_citations"]:
             warnings.append(f"Removed fabricated citation tags: {cit_val['invalid_citations']}")
@@ -597,7 +993,11 @@ class PersonalizedCareerAssistant:
         if cit_val["fabricated_urls"]:
             warnings.append(f"Removed fabricated URLs: {cit_val['fabricated_urls']}")
             for bad_url in cit_val["fabricated_urls"]:
-                answer_text = answer_text.replace(bad_url, "[unverified-url-removed]")
+                answer_text = re.sub(
+                    rf"{re.escape(bad_url)}(?=$|[\s.,;:)\]>\"'])",
+                    "[unverified-url-removed]",
+                    answer_text,
+                )
         warnings.extend(validate_assessment_consistency(answer_text, ctx))
 
         focus_skills = (ctx.get("missing_required_skills") or [])[:5] if ctx else []
@@ -624,6 +1024,8 @@ class PersonalizedCareerAssistant:
             else {}
         )
 
+        relevant_limitations = _filter_relevant_limitations(ctx)
+
         return {
             "status": "success" if not warnings else "success_with_warnings",
             "intent": intent,
@@ -649,7 +1051,7 @@ class PersonalizedCareerAssistant:
                 "usage": gen.get("usage"),
             },
             "warnings": list(dict.fromkeys(warnings)),
-            "limitations": list(ctx.get("limitations") or []) if ctx else [],
+            "limitations": relevant_limitations,
             "timings": {
                 "context_ms": ctx_ms,
                 "retrieval_ms": retrieval_ms,
