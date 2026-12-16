@@ -21,6 +21,9 @@ Independent RAG knowledge base preparation module for Road2Hire.
 - `llm_client.py`: Local Ollama HTTP API client (`OllamaClient`) targeting `llama3.2:3b` (`http://localhost:11434`, `num_ctx=4096`, `temperature=0.2`, `max_tokens=512`).
 - `prompt_builder.py`: Citation-tagged grounded prompt builder (`build_grounded_prompt`) with context-budget enforcement and prompt-injection detection.
 - `response_generator.py`: End-to-end `RAGResponseGenerator` and `generate_rag_answer()` connecting `HybridRetriever` → `PromptBuilder` → `OllamaClient` → `validate_citations()`.
+- `context_builder.py`: Read-only assessment context extractor (`extract_assessment_context`) with PII stripping, deterministic intent routing (`classify_intent`), and personalized retrieval query builder.
+- `conversation_manager.py`: In-memory session-isolated `ConversationManager` with bounded history, follow-up resolution, and automatic stale-history clearing on assessment change.
+- `career_assistant.py`: `PersonalizedCareerAssistant` supporting general & assessment-aware Q&A, deterministic assessment/SHAP explanations, structured personalized roadmaps, and factual consistency validation.
 
 ## Local Ollama & Llama 3.2 3B Setup
 1. Install Ollama locally and pull `llama3.2:3b` (`ollama pull llama3.2:3b`).
