@@ -24,6 +24,7 @@ os.environ["SECRET_KEY"] = "database-independent-test-key-for-tests-only-2026"
 
 from Api import jobs as jobs_api  # noqa: E402
 from Api import resume as resume_api  # noqa: E402
+from Services import assistant_service  # noqa: E402
 from Api.profile import get_current_user  # noqa: E402
 from Core.database import get_db  # noqa: E402
 from Main import app  # noqa: E402
@@ -191,6 +192,14 @@ def test_resume_upload_validates_file_type_signature_size_and_required_file(clie
         "/resume/upload",
         files={"file": ("resume.pdf", b"not a PDF", "application/pdf")},
     )
+    empty_upload = client.post(
+        "/resume/upload",
+        files={"file": ("resume.pdf", b"", "application/pdf")},
+    )
+    overlong_filename = client.post(
+        "/resume/upload",
+        files={"file": ("x" * 252 + ".pdf", b"%PDF-test", "application/pdf")},
+    )
     too_large = client.post(
         "/resume/upload",
         files={"file": ("resume.pdf", b"%PDF-" + b"x" * (5 * 1024 * 1024), "application/pdf")},
@@ -199,6 +208,8 @@ def test_resume_upload_validates_file_type_signature_size_and_required_file(clie
     assert unsupported.status_code == 400
     assert invalid_content_type.status_code == 400
     assert bad_signature.status_code == 400
+    assert empty_upload.status_code == 400
+    assert overlong_filename.status_code == 400
     assert too_large.status_code == 413
     assert missing.status_code == 422
 
@@ -237,6 +248,44 @@ def test_upload_storage_errors_return_generic_response(client, monkeypatch):
     )
     assert response.status_code == 500
     assert "sensitive filesystem detail" not in response.text
+
+
+def test_resume_upload_database_commit_failure_removes_only_uploaded_file(
+    client,
+    monkeypatch,
+    tmp_path,
+):
+    from sqlalchemy.exc import SQLAlchemyError
+    from Services import file_service
+
+    authenticate_as(client)
+    unrelated_file = tmp_path / "keep-this-file.txt"
+    unrelated_file.write_text("unrelated content", encoding="utf-8")
+    monkeypatch.setattr(file_service, "UPLOAD_DIRECTORY", tmp_path)
+
+    class FailingCommitDatabase(EmptyDatabase):
+        rollback_count = 0
+
+        def commit(self):
+            raise SQLAlchemyError("private database detail")
+
+        def rollback(self):
+            self.rollback_count += 1
+
+    db = FailingCommitDatabase()
+    app.dependency_overrides[get_db] = lambda: db
+
+    response = client.post(
+        "/resume/upload",
+        files={"file": ("resume.pdf", b"%PDF-test content", "application/pdf")},
+    )
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Could not save resume metadata"}
+    assert "private database detail" not in response.text
+    assert db.rollback_count == 1
+    assert unrelated_file.read_text(encoding="utf-8") == "unrelated content"
+    assert list(tmp_path.iterdir()) == [unrelated_file]
 
 
 @pytest.mark.parametrize("error_type", [ValueError, TypeError])
@@ -359,23 +408,103 @@ def test_cors_preflight_allows_configured_origins_methods_and_headers(client, or
     allowed_headers = response.headers["access-control-allow-headers"].lower()
     assert all(value in allowed_headers for value in ["authorization", "content-type", "accept"])
 
-def test_assistant_returns_documented_unavailable_response(client):
+def test_assistant_route_returns_mocked_rag_success(client, monkeypatch):
+    from AI.RAG.rag_schema import build_canonical_rag_response
+
+    class FakeRAG:
+        def start_session(self, *, assessment=None):
+            return "api-test-session"
+
+        def ask(self, _message, *, session_id):
+            return build_canonical_rag_response(
+                status="success",
+                session_id=session_id,
+                intent="general_career",
+                answer="A mocked career response.",
+                used_assessment_context=False,
+            )
+
+        def close_session(self, _session_id):
+            return True
+
+    monkeypatch.setattr(assistant_service, "get_rag_pipeline", lambda: FakeRAG())
     authenticate_as(client)
     message = "Help me prepare for a Python interview."
 
     response = client.post("/assistant/messages", json={"message": message})
 
+    assert response.status_code == 200
+    assert response.json()["answer"] == "A mocked career response."
+    assert response.json()["session_id"] == "api-test-session"
+
+
+def test_assistant_route_maps_rag_initialization_failure_to_503(client, monkeypatch):
+    def fail_initialization():
+        raise RuntimeError("private initialization detail")
+
+    monkeypatch.setattr(assistant_service, "get_rag_pipeline", fail_initialization)
+    authenticate_as(client)
+
+    response = client.post(
+        "/assistant/messages",
+        json={"message": "Help me plan my career."},
+    )
+
     assert response.status_code == 503
     assert response.json() == {
-        "detail": {
-            "message": "Career assistant is not configured.",
-            "reason": (
-                "The repository contains a skill knowledge graph and embedding "
-                "helper, but no retrieval corpus, RAG/chat pipeline, or "
-                "configured local language model."
-            ),
-            "accepted_message_length": len(message),
-        }
+        "detail": "The career assistant is temporarily unavailable."
+    }
+    assert "private initialization detail" not in response.text
+
+
+def test_assistant_route_maps_rag_generation_failure_to_503(client, monkeypatch):
+    class FailingRAG:
+        def start_session(self, *, assessment=None):
+            return "api-test-session"
+
+        def ask(self, _message, *, session_id):
+            raise RuntimeError("private generation detail")
+
+        def close_session(self, _session_id):
+            return True
+
+    monkeypatch.setattr(assistant_service, "get_rag_pipeline", lambda: FailingRAG())
+    authenticate_as(client)
+
+    response = client.post(
+        "/assistant/messages",
+        json={"message": "Help me plan my career."},
+    )
+
+    assert response.status_code == 503
+    assert response.json() == {
+        "detail": "The career assistant could not generate a response."
+    }
+    assert "private generation detail" not in response.text
+
+
+def test_assistant_route_maps_malformed_rag_response_to_502(client, monkeypatch):
+    class MalformedRAG:
+        def start_session(self, *, assessment=None):
+            return "api-test-session"
+
+        def ask(self, _message, *, session_id):
+            return {"status": "success"}
+
+        def close_session(self, _session_id):
+            return True
+
+    monkeypatch.setattr(assistant_service, "get_rag_pipeline", lambda: MalformedRAG())
+    authenticate_as(client)
+
+    response = client.post(
+        "/assistant/messages",
+        json={"message": "Help me plan my career."},
+    )
+
+    assert response.status_code == 502
+    assert response.json() == {
+        "detail": "The career assistant returned an invalid response."
     }
 
 
