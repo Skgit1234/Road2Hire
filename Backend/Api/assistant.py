@@ -1,38 +1,23 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 
 from Api.profile import get_current_user
+from Core.database import get_db
 from Models.user import User
 from Schemas.assistant import AssistantMessageRequest
+from Services.assistant_service import send_message
 
 
 router = APIRouter(prefix="/assistant", tags=["Career Assistant"])
 
 
-@router.post(
-    "/messages",
-    status_code=503,
-    responses={
-        503: {
-            "description": (
-                "Assistant is unavailable because the project has no RAG "
-                "retrieval pipeline or configured local language model."
-            )
-        }
-    },
-)
+@router.post("/messages")
 def send_assistant_message(
     request: AssistantMessageRequest,
     user: User = Depends(get_current_user),
+    db=Depends(get_db),
 ):
-    raise HTTPException(
-        status_code=503,
-        detail={
-            "message": "Career assistant is not configured.",
-            "reason": (
-                "The repository contains a skill knowledge graph and embedding "
-                "helper, but no retrieval corpus, RAG/chat pipeline, or "
-                "configured local language model."
-            ),
-            "accepted_message_length": len(request.message),
-        },
+    return send_message(
+        request=request,
+        user=user,
+        db=db,
     )

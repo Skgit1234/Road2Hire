@@ -107,20 +107,15 @@ Roadmap item progress is unique within a run by `(pipeline_run_id, logical_item_
 
 | Area | Responsibility |
 |---|---|
-| `Backend/Main.py` | Creates the FastAPI application and registers API routers |
-| `Backend/Api/profile.py` | Authentication, registration/login and user profile operations |
-| `Backend/Api/resume.py` | Resume upload, ownership-aware retrieval and legacy analysis |
-| `Backend/Api/skill_gaps.py` | Unified analysis requests, run history/results, skill evidence and graph-summary view |
-| `Backend/Api/jobs.py` | User-owned job records, occupation matches and job-targeted pipeline runs |
-| `Backend/Api/career_insights.py` | Saved readiness/SHAP results, recommendations, roadmap, resources and task progress |
-| `Backend/Api/dashboard.py`, `Backend/Api/activity.py` | Dashboard and activity views over backend records |
-| `Backend/Api/assistant.py` | Authenticated request validation; no functioning RAG/chat engine is currently connected |
-| `Backend/Services/pipeline_service.py` | Ownership/file checks, AI invocation, run lifecycle, canonical persistence and failure handling |
-| `Backend/Services/file_service.py` | Safe uploaded-file storage and removal |
+| `Backend/Main.py` | FastAPI application and router registration |
+| `Backend/Api/` | Authentication, profile, resume, analysis, jobs, insights, dashboard, activity and assistant routes |
+| `Backend/Services/pipeline_service.py` | Resume ownership/file checks, AI invocation, run lifecycle and canonical-result persistence |
+| `Backend/Services/assistant_service.py` | Assistant sessions, assessment ownership and validated RAG responses |
+| `Backend/Services/file_service.py` | Safe resume storage and removal |
 | `Backend/Schemas/` | Pydantic request/response validation and serialization |
-| `Backend/Core/` | Database session/base configuration and authentication/security utilities |
+| `Backend/Core/` | Database and authentication/security configuration |
 
-For exact routes, request/response schemas, status codes, and frontend examples, see [API_INTEGRATION_GUIDE.md](./API_INTEGRATION_GUIDE.md).
+For endpoint paths, payloads, status codes and frontend examples, use [API_INTEGRATION_GUIDE.md](./API_INTEGRATION_GUIDE.md).
 
 ## 6. External AI resources and dependencies
 
@@ -155,43 +150,28 @@ These files are runtime inputs, not migrations or database seed data. Keep taxon
 
 ## 7. Implemented behavior and limitations
 
-**Implemented:** authenticated ownership checks for user resources and pipeline runs; unified run creation and persisted lifecycle; canonical-result retrieval; occupation recommendations; matched/partial/missing skill evidence; readiness and explanations from saved output; roadmap retrieval and resources from saved output; task progress updates; basic dashboard/activity APIs.
+**Implemented:** authenticated ownership checks; unified pipeline-run creation and lifecycle persistence; canonical-result retrieval; occupation recommendations and skill-gap evidence; saved readiness/explanations and roadmap results; learning-task progress; dashboard/activity APIs; and a RAG-based Career Assistant for general questions and owned, completed job assessments.
 
-**Limitations to remember:**
+**Limitations:**
 
-- Career readiness is experimental, based on a pilot dataset, and must not be presented as a validated hiring decision. Prediction probabilities and explanations inherit model/data limitations.
-- AI stages can be incomplete or warning-producing; readiness, SHAP, graph, or roadmap data may be absent from an otherwise completed run.
-- The knowledge-graph API returns the saved summary and a derived skill-match view, not a complete persisted graph topology.
-- Job-specific `required_skills` are stored but matching uses the target ESCO occupation, not an independent comparison against those custom skills. The jobs table is not a job-board feed.
+- Career readiness is experimental (71 pilot training samples), not a validated hiring decision. Prediction probabilities and explanations inherit the model and dataset limitations.
+- AI stages may produce warnings or omit optional sections even when a run is `completed`.
+- The knowledge-graph API returns saved summary information and a derived skill-match view, not a complete persisted graph topology.
+- Job `required_skills` are stored, but matching targets the selected ESCO occupation; they are not independently evaluated. The `jobs` table is not a job-board feed.
 - Resume processing has no OCR fallback for image-only PDFs.
-- Career Assistant currently returns an unavailable response (503); authentication and request validation do not imply that retrieval-augmented chat is implemented.
-- `candidate_profiles.resume_id` is optional; the profile model does not itself enforce that the referenced resume is owned by the same user. Run-to-resume ownership is enforced separately by the composite foreign key and service checks.
+- `candidate_profiles.resume_id` is optional and does not itself enforce same-user resume ownership. Pipeline-run-to-resume ownership is enforced separately.
+- RAG assistant sessions are user-bound and expire after inactivity. The assistant uses local Ollama generation; the frontend should call the backend API, not Ollama directly.
 
-The readiness metadata reports 71 training samples, and the saved estimator is experimental rather than a production-calibrated classifier. Historical model compatibility was not proven by reading metadata alone; upgrading scientific Python packages should be treated as an artifact compatibility change and validated against the actual saved model before deployment.
-
-### Integration boundaries to preserve
-
-- Bearer-token authentication is enforced by the API layer. The pipeline service additionally validates that the user owns the resume; a numeric resume or run ID is never authorization by itself.
-- `PipelineRun.canonical_output` may contain extracted candidate-profile information. Treat it as user-sensitive data and return it only through ownership-checked routes.
-- The legacy candidate-profile path and the unified pipeline path have different purposes. Avoid silently changing a profile endpoint to trigger AI analysis or to return a pipeline snapshot.
-- The AI package returns a result object; backend routers expose selected typed response models for common views. The full saved run is available separately, so a response projection is not a second canonical contract.
-- Error handling should preserve the difference between pipeline failure and absence of an optional output. Do not convert an unavailable readiness or explanation into a fabricated default prediction.
+Treat the saved readiness estimator as an exploratory artifact. Changes to scientific Python dependencies should be checked for compatibility with the actual model before deployment.
 
 ## 8. Decisions and context for future work
 
-- Treat `PipelineRun` as the record of every unified AI execution. Use `canonical_output` for detailed historical results and the run columns for lifecycle and query-friendly summaries.
-- Do not rerun AI to retrieve an existing result. A new analysis is a new run.
-- Keep mutable roadmap progress in `learning_tasks`; do not overwrite the roadmap snapshot in canonical output when a user changes progress.
-- Do not add result tables or duplicate full canonical sections without a concrete query, relationship, or lifecycle requirement.
-- Backend development has kept `AI/` read-only. Changes to the AI output contract, taxonomy assets, or readiness artifact require coordinated integration and compatibility review.
-- Backend tests belong under `Tests/Backend/`; AI assets/tests are separate and should remain untouched during backend-only changes.
-- Database reference documentation is in `Database/`; the frontend API handoff is [API_INTEGRATION_GUIDE.md](./API_INTEGRATION_GUIDE.md). Prefer those sources for schema/setup and endpoint details rather than duplicating them here.
-- When changing the canonical result shape, update the AI output contract, backend consumers/schemas, and representative saved-result tests together. Preserve optionality: not every run has every section.
-- When adding a relational projection, identify its query or lifecycle need and define how it remains consistent with the canonical snapshot. Avoid treating duplicated summary data as a second source of truth.
-- Distinguish the two matching concepts: occupation recommendations come from ESCO-based resume analysis, while a saved `Job` is a user-owned target used to request matching against that target occupation.
-- Do not describe Career Assistant as retrieval-augmented until a real retrieval/chat implementation is connected and its behavior has been validated.
-- Keep operational setup and table-level DDL in `Database/DATABASE_SETUP.md` and `Database/schema.sql`; those references should be checked against the current models and Alembic chain when the schema changes.
-- SQLAlchemy model registration is centralized through `Backend/Models/__init__.py`, which is imported by Alembic configuration so model metadata is available to migrations.
-- The pipeline/roadmap redesign intentionally replaced legacy skill-gap and task fields. Existing records were test data and did not impose a backward-compatibility requirement; schema evolution should continue through Alembic rather than a parallel database implementation.
-- Keep endpoint count/path verification tied to the live OpenAPI document. Router aliases may exist for compatibility even when only one route is intentionally documented.
-- Test ordinary backend behavior with isolated database fixtures and mocks for expensive model inference. Do not make routine API tests depend on downloading AI models or using production data.
+- Treat `PipelineRun` as the record of each unified AI execution. `canonical_output` is the detailed historical snapshot; run columns support lifecycle and common queries.
+- Do not rerun AI to retrieve an existing result. A new analysis creates a new run.
+- Keep mutable roadmap progress in `learning_tasks`; do not overwrite the generated roadmap in `canonical_output` when progress changes.
+- Add relational projections only when a query or lifecycle need justifies them. Keep them consistent with the canonical snapshot rather than treating duplicated summaries as a second source of truth.
+- Preserve optional AI output. A missing readiness or explanation is not a zero prediction and should not be fabricated.
+- Keep the legacy candidate-profile flow separate from unified pipeline results. The two matching concepts also remain distinct: ESCO occupation recommendations versus a user-owned `Job` target.
+- Changes to the AI output contract, taxonomy assets or readiness artifact require coordinated integration and compatibility review. Backend tests belong under `Tests/Backend/`; avoid coupling routine backend tests to model downloads or production data.
+- Use `API_INTEGRATION_GUIDE.md` for frontend contracts, `Database/DATABASE_SETUP.md` and `Database/schema.sql` for database references, and the live `/openapi.json` to verify registered routes.
+- SQLAlchemy model registration is centralized in `Backend/Models/__init__.py`, which Alembic imports to load model metadata. Evolve the schema through Alembic migrations.

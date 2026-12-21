@@ -12,6 +12,7 @@ from Api.tasks import router as tasks_router
 from Api.dashboard import router as dashboard_router
 from Api.jobs import router as jobs_router
 from Api.assistant import router as assistant_router
+from Api.assessments import router as assessments_router
 
 app = FastAPI(
     title="Road2Hire API",
@@ -43,6 +44,7 @@ app.include_router(tasks_router)
 app.include_router(dashboard_router)
 app.include_router(jobs_router)
 app.include_router(assistant_router)
+app.include_router(assessments_router)
 
 @app.get("/")
 def root():

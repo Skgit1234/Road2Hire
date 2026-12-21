@@ -1,65 +1,32 @@
 # Road2Hire PostgreSQL setup
 
-The backend uses PostgreSQL. SQLAlchemy runtime connection configuration is read from `DATABASE_URL`. Alembic's online migration connection is read from `Backend/alembic.ini` (`sqlalchemy.url`), unless `ALEMBIC_TEST_URL` is explicitly set. Configure both to point at the same database when running the application and migrations.
-
-## 1. Create a database
-
-Create a PostgreSQL database using your local PostgreSQL role, for example:
+The backend uses PostgreSQL through SQLAlchemy. Create a local database and configure `Backend/.env` from `Backend/.env.example` with `DATABASE_URL` and `SECRET_KEY`. Keep credentials local and out of version control.
 
 ```sql
 CREATE DATABASE road2hire;
 ```
 
-Alternatively, use PostgreSQL's `createdb road2hire` command. Choose database and role names according to your environment; do not commit credentials.
+## Database URLs
 
-## 2. Configure environment and migration URL
+`Backend/Core/database.py` reads `DATABASE_URL` for the application. `Backend/alembic/env.py` uses `ALEMBIC_TEST_URL` when that environment variable is set; otherwise it uses `DATABASE_URL`. Alembic does not use the `sqlalchemy.url` value in `Backend/alembic.ini` for this connection. Set the selected URL deliberately before running migrations, and use an isolated target for tests.
 
-Copy `Backend/.env.example` to `Backend/.env` and set the variables locally:
+## Migrations
 
-```dotenv
-DATABASE_URL=postgresql+psycopg://<database-user>:<database-password>@localhost:5432/road2hire
-SECRET_KEY=<locally-managed-secret>
-```
-
-`SECRET_KEY` is used by application authentication and is not a database credential. Do not put real secrets in documentation or commit them.
-
-The current `Backend/alembic/env.py` does not read `DATABASE_URL` as its migration URL. Set the `sqlalchemy.url` entry in your local `Backend/alembic.ini` to the same PostgreSQL DSN, or use `ALEMBIC_TEST_URL` when intentionally using that environment override. Keep local credentials out of tracked files.
-
-## 3. Apply migrations
-
-From the repository root in PowerShell:
+From the repository root in PowerShell, with the backend environment and database URL configured:
 
 ```powershell
-cd Backend
-.\.venv\Scripts\python.exe -m alembic -c alembic.ini upgrade head
+Set-Location Backend
+..\.venv\Scripts\python.exe -m alembic -c alembic.ini upgrade head
 ```
 
-From a POSIX shell:
+Alembic owns schema creation and upgrades; `Database/schema.sql` is a reference snapshot, not a migration mechanism. Do not run migrations against a shared or production database without authorization.
 
-```sh
-cd Backend
-python -m alembic -c alembic.ini upgrade head
-```
+## Verify migration state
 
-Use the project's backend environment so the installed PostgreSQL driver and Alembic dependencies are available. Do not use `Database/schema.sql` as a migration mechanism; Alembic owns schema creation and upgrades.
-
-## 4. Inspect the migration revision
-
-From `Backend/`, display the revision recorded by the connected database:
+From `Backend/`, inspect the connected database revision and repository history:
 
 ```powershell
 .\.venv\Scripts\python.exe -m alembic -c alembic.ini current
-```
-
-The current repository migration head is `a41c9e76bd20`. To inspect available revisions and the head without checking a database connection:
-
-```powershell
 .\.venv\Scripts\python.exe -m alembic -c alembic.ini heads
-.\.venv\Scripts\python.exe -m alembic -c alembic.ini history --verbose
-```
-
-The database stores its applied revision in Alembic's `alembic_version` table. It can also be inspected with:
-
-```sql
-SELECT version_num FROM alembic_version;
+.\.venv\Scripts\python.exe -m alembic -c alembic.ini history
 ```

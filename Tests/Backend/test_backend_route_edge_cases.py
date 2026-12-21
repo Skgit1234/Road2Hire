@@ -188,16 +188,6 @@ def test_career_assistant_authentication_and_request_validation(
     )
     assert invalid_token.status_code == 401
 
-    accepted_request = api_client.post(
-        "/assistant/messages",
-        headers=headers,
-        json={"message": "Help me plan my career"},
-    )
-    assert accepted_request.status_code == 503
-    assert accepted_request.json()["detail"]["message"] == (
-        "Career assistant is not configured."
-    )
-
     with pytest.raises(ValidationError):
         AssistantMessageRequest(message="x" * 4001)
 

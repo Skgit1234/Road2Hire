@@ -1,11 +1,13 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
+from jose import jwt
 
 from Api import profile as profile_api
 from Api import resume as resume_api
+from Core.security import ALGORITHM, SECRET_KEY
 from Models import CandidateProfile, Resume, User
 
 
@@ -38,6 +40,72 @@ def test_authentication_accepts_valid_token_and_rejects_invalid_token(
     assert missing.status_code == 401
 
 
+def _signed_auth_headers(payload, *, secret=SECRET_KEY):
+    token = jwt.encode(payload, secret, algorithm=ALGORITHM)
+    return {"Authorization": f"Bearer {token}"}
+
+
+def test_expired_jwt_is_rejected(api_client):
+    token = _signed_auth_headers(
+        {"sub": "candidate@example.test", "exp": datetime.now(timezone.utc) - timedelta(seconds=1)}
+    )
+
+    response = api_client.get("/profile", headers=token)
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Invalid or expired token"}
+
+
+@pytest.mark.parametrize(
+    ("payload", "expected_detail"),
+    [
+        ({}, "Invalid token"),
+        ({"sub": "   "}, "Invalid token"),
+        # python-jose rejects non-string `sub` while decoding the JWT.
+        ({"sub": 42}, "Invalid or expired token"),
+    ],
+    ids=("missing-subject", "blank-subject", "non-string-subject"),
+)
+def test_missing_or_malformed_jwt_subject_is_rejected(
+    api_client,
+    payload,
+    expected_detail,
+):
+    response = api_client.get("/profile", headers=_signed_auth_headers(payload))
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": expected_detail}
+
+
+def test_valid_token_for_nonexistent_user_is_rejected(api_client):
+    response = api_client.get(
+        "/profile",
+        headers=_signed_auth_headers({"sub": "does-not-exist@example.test"}),
+    )
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": "User not found"}
+
+
+def test_token_with_invalid_signature_is_rejected(api_client):
+    headers = _signed_auth_headers(
+        {"sub": "candidate@example.test"},
+        secret="wrong-signing-secret-that-is-not-the-configured-key",
+    )
+
+    response = api_client.get("/profile", headers=headers)
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Invalid or expired token"}
+
+
+@pytest.mark.parametrize("authorization", ["Bearer", "Basic abc.def.ghi", "not-a-bearer-token"])
+def test_malformed_bearer_headers_are_rejected(api_client, authorization):
+    response = api_client.get("/profile", headers={"Authorization": authorization})
+
+    assert response.status_code == 401
+
+
 def test_profile_retrieval_and_update_are_persisted(
     api_client,
     sqlite_session,
@@ -61,6 +129,35 @@ def test_profile_retrieval_and_update_are_persisted(
 
     empty_update = api_client.patch("/profile", headers=headers, json={})
     assert empty_update.status_code == 400
+
+
+def test_profile_commit_failure_rolls_back_database_changes(sqlite_session):
+    from sqlalchemy.exc import SQLAlchemyError
+
+    user = _create_user(sqlite_session, "profile-rollback@example.test")
+    rollback_calls = []
+    original_rollback = sqlite_session.rollback
+
+    def fail_commit():
+        raise SQLAlchemyError("private profile database detail")
+
+    def track_rollback():
+        rollback_calls.append(True)
+        original_rollback()
+
+    sqlite_session.commit = fail_commit
+    sqlite_session.rollback = track_rollback
+
+    with pytest.raises(SQLAlchemyError):
+        profile_api.update_profile(
+            details=profile_api.ProfileUpdate(name="Changed Name"),
+            user=user,
+            db=sqlite_session,
+        )
+
+    sqlite_session.commit = lambda: None
+    assert rollback_calls == [True]
+    assert sqlite_session.query(User).filter(User.id == user.id).first().name == "Candidate"
 
 
 def test_resume_upload_persists_metadata(
@@ -91,6 +188,33 @@ def test_resume_upload_persists_metadata(
     assert payload["resume"]["original_name"] == "resume.pdf"
     assert sqlite_session.query(Resume).filter_by(user_id=user.id).count() == 1
     assert saved_file.read_bytes().startswith(b"%PDF-")
+
+
+def test_upload_accepts_signature_valid_content_without_pdf_structure_validation(
+    api_client,
+    sqlite_session,
+    auth_headers,
+    monkeypatch,
+    tmp_path,
+):
+    user = _create_user(sqlite_session, "signature-only-upload@example.test")
+    saved_file = tmp_path / "signature-only.pdf"
+
+    def save_resume(contents):
+        saved_file.write_bytes(contents)
+        return saved_file.name, str(saved_file)
+
+    monkeypatch.setattr(resume_api, "save_resume_file", save_resume)
+    contents = b"%PDF-this is not a structurally valid PDF document"
+    response = api_client.post(
+        "/resume/upload",
+        headers=auth_headers(user.email),
+        files={"file": ("resume.pdf", contents, "application/pdf")},
+    )
+
+    assert response.status_code == 200
+    assert saved_file.read_bytes() == contents
+    assert sqlite_session.query(Resume).filter_by(user_id=user.id).count() == 1
 
 
 @pytest.mark.parametrize(
